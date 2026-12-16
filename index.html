@@ -394,7 +394,7 @@ document.getElementById('send').onclick=function(){
 if(!cart.length){alert('Agrega al menos una prenda a tu bolsa');return}
 var tot=0,l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' (talla '+c.t+') — S/ '+(c.p*c.q)}).join('\n');
 var nom=document.getElementById('nom').value.trim();
-var msg='Hola Nativa 🛍️, quiero hacer este pedido:\n'+l+'\n*Total:* S/ '+tot+'\n*Entrega:* '+document.getElementById('ent').value+(nom?'\n*Nombre:* '+nom:'')+'\n\n(Pedido enviado desde la demo de nuByte)';
+var msg='Hola Nativa, quiero hacer este pedido:\n'+l+'\n*Total:* S/ '+tot+'\n*Entrega:* '+document.getElementById('ent').value+(nom?'\n*Nombre:* '+nom:'')+'\n\n(Pedido enviado desde la demo de nuByte)';
 window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank')};
 render();
 
