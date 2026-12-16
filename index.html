@@ -392,10 +392,10 @@ document.getElementById('cartBtn').onclick=function(){openCart(true)};
 document.getElementById('close').onclick=ov.onclick=function(){openCart(false)};
 document.getElementById('send').onclick=function(){
 if(!cart.length){alert('Agrega al menos una prenda a tu bolsa');return}
-var q=encodeURIComponent,tot=0,l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' (talla '+c.t+') — S/ '+(c.p*c.q)}).join('%0A');
-var nom=document.getElementById('nom').value;
-var msg='Hola Nativa 🛍️, quiero hacer este pedido:%0A'+l.split('%0A').map(q).join('%0A')+'%0A*Total:* S/ '+tot+'%0A*Entrega:* '+q(document.getElementById('ent').value)+(nom?'%0A*Nombre:* '+q(nom):'')+'%0A%0A(Pedido enviado desde la demo de nuByte)';
-window.open('https://wa.me/51900202072?text='+msg,'_blank')};
+var tot=0,l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' (talla '+c.t+') — S/ '+(c.p*c.q)}).join('\n');
+var nom=document.getElementById('nom').value.trim();
+var msg='Hola Nativa 🛍️, quiero hacer este pedido:\n'+l+'\n*Total:* S/ '+tot+'\n*Entrega:* '+document.getElementById('ent').value+(nom?'\n*Nombre:* '+nom:'')+'\n\n(Pedido enviado desde la demo de nuByte)';
+window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank')};
 render();
 
 document.getElementById('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filtrar(b.dataset.f)});
