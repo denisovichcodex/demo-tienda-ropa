@@ -8,14 +8,26 @@
 <title>Nativa — Tienda de ropa en Huánuco (demo)</title>
 <meta name="description" content="Nativa, tienda de ropa en Huánuco (página de demostración): elige tus prendas y tu talla y pide por WhatsApp con delivery en Huánuco. Hecha por nuByte, agencia digital.">
 <link rel="canonical" href="https://nativa-demo.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nativa">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://nativa-demo.vercel.app/">
 <meta property="og:title" content="Nativa — Moda en Huánuco">
 <meta property="og:description" content="Elige tus prendas, tu talla y pide por WhatsApp. Delivery en Huánuco.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&q=75">
+<meta property="og:image" content="https://nativa-demo.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nativa, tienda de ropa en Huánuco: Ropa que va contigo, a todas partes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nativa — Moda en Huánuco">
+<meta name="twitter:description" content="Elige tus prendas, tu talla y pide por WhatsApp. Delivery en Huánuco.">
+<meta name="twitter:image" content="https://nativa-demo.vercel.app/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=1000&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.4&q=62&auto=format" media="(max-width:560px)">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1920&q=60&auto=format" media="(min-width:561px)">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=1000&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.4&q=62&auto=format" media="(max-width:560px)">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1920&q=60&auto=format" media="(min-width:561px)">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1C1917;--mut:#6B635D;--bg:#FBF8F3;--sand:#F1EADF;--line:#E7DFD2;--acc:#B4532A;--acc2:#93421F;--ok:#3F6B4E;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -457,9 +469,13 @@ html{scroll-behavior:auto}
 *,*:before,*:after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 .rv{opacity:1;transform:none}
 }
+.i{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.i.s{width:15px;height:15px;vertical-align:-2px;margin-right:2px}
+.info .ic .i{width:24px;height:24px}.info .ic .i,.trust b .i{color:var(--acc)}.sub .i.s{color:#B7791F}.ticker .i{width:14px;height:14px;vertical-align:-2px}.toast:after,#fxAdd.ok:after{content:"";display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.lr{border:0;border-radius:22px;padding:30px 26px 24px;max-width:min(420px,calc(100vw - 40px));background:#FBF8F3;color:#1C1917;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);text-align:center}.lr::backdrop{background:rgba(10,12,14,.6)}.lr .ico{width:54px;height:54px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:color-mix(in srgb,#B4532A 14%,transparent);color:#B4532A}.lr .ico .i{width:26px;height:26px}.lr h3{margin:0 0 8px;font-size:21px;line-height:1.25;color:#1C1917}.lr p{margin:0 0 20px;font-size:16px;line-height:1.55;opacity:.85}.lr button{min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#B4532A;color:#fff;font:inherit;font-weight:700;cursor:pointer}.lr button:focus-visible{outline:3px solid #B4532A;outline-offset:3px}@media (prefers-reduced-motion:no-preference){.lr[open]{animation:lrIn .25s cubic-bezier(.2,.8,.2,1)}@keyframes lrIn{from{opacity:0;transform:translateY(12px) scale(.97)}}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22"/><path d="M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2 2 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.7a2 2 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2 2 0 0 0-2 0L6.4 21a.5.5 0 0 1-.8-.6l.9-5.1a2 2 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.1-.7a2 2 0 0 0 1.6-1.2z"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol></defs></svg>
 
 <div class="demo-bar">Esta es una <b>página de demostración</b> con un negocio inventado. ¿Quieres una así para tu tienda? <a href="https://denis-tumbay-web.vercel.app">Habla con nuByte</a></div>
 
@@ -491,13 +507,13 @@ html{scroll-behavior:auto}
 <a class="btn btn-c" href="#catalogo">Ver catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <a class="btn btn-g" href="#comprar">¿Cómo comprar?</a>
 </div>
-<div class="perks rv d3"><span><i>🚚</i>Delivery el mismo día</span><span><i>📲</i>Yape y Plin</span><span><i>🔄</i>Cambios 7 días</span></div>
+<div class="perks rv d3"><span><i><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></i>Delivery el mismo día</span><span><i><svg class="i" aria-hidden="true"><use href="#i-mobile"/></svg></i>Yape y Plin</span><span><i><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg></i>Cambios 7 días</span></div>
 </div>
 <div class="sticker" aria-hidden="true"><small>hasta</small><b>-30%</b><small>en verano</small></div>
 <span class="scroll-hint" aria-hidden="true"></span>
 </div>
 
-<div class="ticker" aria-hidden="true"><div><span>✦ Delivery GRATIS en Huánuco desde S/ 150</span><span>✦ Paga con Yape o Plin</span><span>✦ Cambios hasta 7 días</span><span>✦ Separa tu prenda por 24 h</span><span>✦ Delivery GRATIS en Huánuco desde S/ 150</span><span>✦ Paga con Yape o Plin</span><span>✦ Cambios hasta 7 días</span><span>✦ Separa tu prenda por 24 h</span></div></div>
+<div class="ticker" aria-hidden="true"><div><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Delivery GRATIS en Huánuco desde S/ 150</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Paga con Yape o Plin</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Cambios hasta 7 días</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Separa tu prenda por 24 h</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Delivery GRATIS en Huánuco desde S/ 150</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Paga con Yape o Plin</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Cambios hasta 7 días</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Separa tu prenda por 24 h</span></div></div>
 
 <section id="categorias">
 <div class="wrap">
@@ -545,7 +561,7 @@ html{scroll-behavior:auto}
 <div class="st rv d2"><div class="n">03</div><h3>Paga con Yape o Plin</h3><p>Te confirmamos stock y el total.</p></div>
 <div class="st wide rv d3"><div class="n">04</div><h3>Recíbelo en casa</h3><p>Delivery gratis en Huánuco desde S/ 150, o recojo en tienda.</p></div>
 </div>
-<div class="trust rv"><span><b>🔄 Cambios en 7 días</b>Talla o color, con la etiqueta puesta</span><span><b>🔒 Pago seguro</b>Yape, Plin, transferencia o efectivo</span><span><b>⏳ Separa por 24 h</b>Te guardamos la prenda sin pagar</span><span><b>📕 Libro de reclamaciones</b>Disponible en tienda</span></div>
+<div class="trust rv"><span><b><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg> Cambios en 7 días</b>Talla o color, con la etiqueta puesta</span><span><b><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg> Pago seguro</b>Yape, Plin, transferencia o efectivo</span><span><b><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg> Separa por 24 h</b>Te guardamos la prenda sin pagar</span><span><b><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Libro de reclamaciones</b>Disponible en tienda</span></div>
 </div>
 </section>
 
@@ -566,11 +582,11 @@ html{scroll-behavior:auto}
 
 <section class="sand">
 <div class="wrap">
-<div class="head"><div><span class="kick rv">Opiniones</span><h2 class="h2 rv d1">Clientes felices</h2><p class="sub rv d2">4.8 ★★★★★ · 74 reseñas en Google</p></div></div>
+<div class="head"><div><span class="kick rv">Opiniones</span><h2 class="h2 rv d1">Clientes felices</h2><p class="sub rv d2">4.8 <svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg> · 74 reseñas en Google</p></div></div>
 <div class="reviews">
-<div class="r rv"><span class="stars">★★★★★</span><p>“Pedí por WhatsApp en la mañana y en la tarde ya tenía mi chompa en casa. Súper rápido.”</p><small>— Daniela, cliente</small></div>
-<div class="r rv d1"><span class="stars">★★★★★</span><p>“Me quedó grande la casaca y me la cambiaron sin problema. Muy buena atención.”</p><small>— Jorge, cliente</small></div>
-<div class="r rv d2"><span class="stars">★★★★★</span><p>“La calidad de los polos es buenísima para el precio. Ya compré tres colores.”</p><small>— Fiorella, cliente</small></div>
+<div class="r rv"><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><p>“Pedí por WhatsApp en la mañana y en la tarde ya tenía mi chompa en casa. Súper rápido.”</p><small>— Daniela, cliente</small></div>
+<div class="r rv d1"><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><p>“Me quedó grande la casaca y me la cambiaron sin problema. Muy buena atención.”</p><small>— Jorge, cliente</small></div>
+<div class="r rv d2"><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><p>“La calidad de los polos es buenísima para el precio. Ya compré tres colores.”</p><small>— Fiorella, cliente</small></div>
 </div>
 <p class="note-ex">Opiniones de ejemplo para esta demostración.</p>
 </div>
@@ -582,10 +598,10 @@ html{scroll-behavior:auto}
 <span class="kick rv">Visítanos</span>
 <h2 class="h2 rv d1" style="margin-bottom:26px">Nuestra tienda</h2>
 <div class="info rv d2">
-<div><span class="ic">📍</span><span><b>Dirección</b>Jr. Ejemplo 654, Huánuco (dirección de muestra)</span></div>
-<div><span class="ic">🕙</span><span><b>Horario</b>Lun–Sáb: 10:00 a. m. – 9:00 p. m. · Dom: 11:00 a. m. – 6:00 p. m.</span></div>
-<div><span class="ic">🚚</span><span><b>Delivery</b>S/ 5 en Huánuco centro · S/ 8 Amarilis y Pillco Marca</span></div>
-<div><span class="ic">📞</span><span><b>WhatsApp</b>999 999 999 (número de muestra)</span></div>
+<div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Dirección</b>Jr. Ejemplo 654, Huánuco (dirección de muestra)</span></div>
+<div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span><b>Horario</b>Lun–Sáb: 10:00 a. m. – 9:00 p. m. · Dom: 11:00 a. m. – 6:00 p. m.</span></div>
+<div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></span><span><b>Delivery</b>S/ 5 en Huánuco centro · S/ 8 Amarilis y Pillco Marca</span></div>
+<div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>WhatsApp</b>999 999 999 (número de muestra)</span></div>
 </div>
 </div>
 <iframe class="map rv d2" loading="lazy" title="Mapa de Huánuco" src="https://www.google.com/maps?q=Plaza%20de%20Armas%2C%20Hu%C3%A1nuco%2C%20Per%C3%BA&output=embed"></iframe>
@@ -600,7 +616,7 @@ html{scroll-behavior:auto}
 <div><h4>Horario</h4>Lun–Sáb: 10 a. m. – 9 p. m.<br>Dom: 11 a. m. – 6 p. m.</div>
 <div><h4>Contacto</h4>Jr. Ejemplo 654, Huánuco<br>WhatsApp 999 999 999</div>
 </div>
-<div class="credit"><a href="#tienda">📕 Libro de reclamaciones</a> · Página de demostración con un negocio inventado. Fotos: Unsplash. Diseñada por <a href="https://denis-tumbay-web.vercel.app">nuByte</a> · Agencia digital</div>
+<div class="credit"><a href="#libro-de-reclamaciones" role="button" aria-haspopup="dialog" data-lr><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Libro de reclamaciones</a> · Página de demostración con un negocio inventado. Fotos: Unsplash. Diseñada por <a href="https://denis-tumbay-web.vercel.app">nuByte</a> · Agencia digital</div>
 </div>
 </footer>
 
@@ -618,7 +634,7 @@ html{scroll-behavior:auto}
 <p class="note">Demo: el pedido llega a nuByte, la agencia que creó esta página.</p>
 </div>
 </aside>
-<div class="toast" id="toast" role="status" aria-live="polite">Agregado a tu bolsa ✓</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Agregado a tu bolsa</div>
 
 <!-- ficha de producto: se llena desde la lista de prendas -->
 <div class="fx" id="fx" role="dialog" aria-modal="true" aria-labelledby="fxN" hidden>
@@ -842,7 +858,7 @@ function addToCart(x,t,col){
 var it=cart.find(function(c){return c.id===x.id&&c.t===t&&c.col===col});
 if(it)it.q++;else cart.push({id:x.id,n:x.n,cod:x.cod,p:x.p,img:x.fotos[0],t:t,col:col,q:1});
 render();var cb=document.getElementById('cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
-var to=document.getElementById('toast');to.textContent=x.n+' (talla '+t+') agregado ✓';to.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){to.classList.remove('on')},1800)}
+var to=document.getElementById('toast');to.textContent=x.n+' (talla '+t+') agregado';to.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){to.classList.remove('on')},1800)}
 
 document.addEventListener('click',function(e){
 var op=e.target.closest('[data-open]');
@@ -924,7 +940,7 @@ fxS.addEventListener('pointermove',function(e){var fig=e.target.closest('.fx-sl.
 $f('fxCo').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;curCol=+b.dataset.c;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$f('fxCn').textContent=cur.colores[curCol][0]});
 $f('fxT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;curT=b.dataset.t;sizeState()});
 fxG.onclick=function(){var v=fxGuide.hidden;fxGuide.hidden=!v;fxG.setAttribute('aria-expanded',v)};
-fxAdd.onclick=function(){if(!curT)return;addToCart(cur,curT,cur.colores[curCol][0]);fxAdd.classList.add('ok');fxAdd.textContent='Agregado a tu bolsa ✓';setTimeout(function(){fxAdd.classList.remove('ok');sizeState()},1400)};
+fxAdd.onclick=function(){if(!curT)return;addToCart(cur,curT,cur.colores[curCol][0]);fxAdd.classList.add('ok');fxAdd.textContent='Agregado a tu bolsa';setTimeout(function(){fxAdd.classList.remove('ok');sizeState()},1400)};
 fxWa.onclick=function(){var x=cur,col=x.colores[curCol][0],msg;
 if(!total(x))msg='Hola Nativa, quiero que me avisen cuando llegue esta prenda:\n• '+x.n+' ('+x.cod+'), color '+col.toLowerCase()+'\n\n(Mensaje enviado desde la demo de nuByte)';
 else msg='Hola Nativa, quiero pedir esta prenda:\n• '+x.n+' ('+x.cod+')\n*Color:* '+col+'\n*Talla:* '+curT+'\n*Precio:* S/ '+x.p+'\n\n(Pedido enviado desde la demo de nuByte)';
@@ -998,6 +1014,19 @@ requestAnimationFrame(revealVisible);addEventListener('load',revealVisible);
 </script>
 <script>
 if(/[?&]static/.test(location.search)){addEventListener('load',function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.cnt').forEach(function(e){var v=+e.dataset.to;e.textContent=(e.dataset.pre||'')+v.toLocaleString('es-PE')+(e.dataset.suf||'')})});document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'})}
+/* Libro de reclamaciones: aviso de demo */
+document.addEventListener('click',function(e){var a=e.target.closest('[data-lr]');if(!a)return;e.preventDefault();var lr=document.getElementById('libro-de-reclamaciones');if(lr.showModal)lr.showModal();else alert(lr.querySelector('p').textContent)});
+document.addEventListener('click',function(e){if(e.target.id==='libro-de-reclamaciones')e.target.close()});
+/* anclas: la sección aterriza con su título visible bajo el menú fijo, aunque carguen fotos en el camino */
+(function(){
+var H=function(){var s=document.querySelector('section');return parseFloat(s&&getComputedStyle(s).scrollMarginTop)||64};
+function ir(el){var beh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',n=0,last=-1,quieto=0,t0=Date.now();
+function y(){var m=Math.max(parseFloat(getComputedStyle(el).scrollMarginTop)||0,H());return Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-m))}
+scrollTo({top:y(),behavior:beh});
+var t=setInterval(function(){if(Math.abs(scrollY-last)<1){if(++quieto>=2){if(Math.abs(y()-scrollY)>3&&n<5){n++;quieto=0;scrollTo({top:y(),behavior:beh})}else clearInterval(t)}}else quieto=0;last=scrollY;if(Date.now()-t0>7000)clearInterval(t)},120)}
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey)return;var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var el;try{el=document.querySelector(id)}catch(_){return}if(!el)return;e.preventDefault();history.pushState(null,'',id);requestAnimationFrame(function(){ir(el)})});
+})();
 </script>
+<dialog class="lr" id="libro-de-reclamaciones" aria-labelledby="lrT"><div class="ico"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div><h3 id="lrT">Libro de reclamaciones</h3><p>Aquí va el Libro de reclamaciones virtual de tu negocio. Lo incluimos en tu página real.</p><form method="dialog"><button>Entendido</button></form></dialog>
 </body>
 </html>
