@@ -6,7 +6,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nativa — Tienda de ropa en Huánuco (demo)</title>
-<meta name="description" content="Página de demostración de una tienda de ropa en Huánuco, hecha por nuByte, agencia digital.">
+<meta name="description" content="Nativa, tienda de ropa en Huánuco (página de demostración): elige tus prendas y tu talla y pide por WhatsApp con delivery en Huánuco. Hecha por nuByte, agencia digital.">
+<link rel="canonical" href="https://nativa-demo.vercel.app/">
 <meta property="og:title" content="Nativa — Moda en Huánuco">
 <meta property="og:description" content="Elige tus prendas, tu talla y pide por WhatsApp. Delivery en Huánuco.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&q=75">
@@ -161,13 +162,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .drawer.on{transform:none}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
 .dh h3{margin:0;font-size:26px}
-.x{border:0;background:var(--sand);width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.x{border:0;background:var(--sand);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
 .items{flex:1;overflow:auto;padding:10px 22px}
 .ci{display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .ci img{width:68px;height:84px;object-fit:cover;border-radius:10px;background:var(--sand)}
 .ci b{display:block;font-size:15px}.ci small{color:var(--mut)}
 .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
-.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.qty button{position:relative;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.qty button:after{content:"";position:absolute;inset:-9px}
+.sizes button,.add,.filters button{min-height:44px}
 .empty{text-align:center;color:var(--mut);padding:50px 10px}
 .empty b{display:block;font-family:Fraunces,serif;font-size:24px;color:var(--ink);margin-bottom:6px;font-weight:500}
 .df{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
@@ -207,7 +210,7 @@ section{padding:60px 0}
 
 <header>
 <div class="wrap nav">
-<a class="logo" href="#">nativa<b>.</b></a>
+<a class="logo" href="/" aria-label="Nativa, inicio">nativa<b>.</b></a>
 <nav class="links"><a href="#categorias">Categorías</a><a href="#catalogo">Catálogo</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a></nav>
 <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Mi bolsa <span class="n" id="cartN">0</span></button>
 </div>
@@ -240,10 +243,10 @@ section{padding:60px 0}
 <div class="wrap">
 <div class="head"><div><span class="kick rv">Categorías</span><h2 class="h2 rv d1">Encuentra tu estilo</h2></div></div>
 <div class="cats">
-<a class="cat rv" href="#catalogo" data-go="mujer"><img loading="lazy" src="https://images.unsplash.com/photo-1547069553-12f23c839aaa?w=600&q=70" alt="Mujer"><span>Mujer<small>Blusas, chompas, conjuntos</small></span></a>
-<a class="cat rv d1" href="#catalogo" data-go="hombre"><img loading="lazy" src="https://images.unsplash.com/photo-1586231912972-d0970f9ce787?w=600&q=70" alt="Hombre"><span>Hombre<small>Camisas, polos, casacas</small></span></a>
-<a class="cat rv d2" href="#catalogo" data-go="basicos"><img loading="lazy" src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=600&q=70" alt="Básicos"><span>Básicos<small>Polos y esenciales</small></span></a>
-<a class="cat rv d3" href="#catalogo" data-go="oferta"><img loading="lazy" src="https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?w=600&q=70" alt="Ofertas"><span>Ofertas<small>Hasta -30%</small></span></a>
+<a class="cat rv" href="#catalogo" data-go="mujer"><img loading="lazy" src="https://images.unsplash.com/photo-1547069553-12f23c839aaa?w=600&q=70" alt="Ropa de mujer"><span>Mujer<small>Blusas, chompas, conjuntos</small></span></a>
+<a class="cat rv d1" href="#catalogo" data-go="hombre"><img loading="lazy" src="https://images.unsplash.com/photo-1586231912972-d0970f9ce787?w=600&q=70" alt="Ropa de hombre"><span>Hombre<small>Camisas, polos, casacas</small></span></a>
+<a class="cat rv d2" href="#catalogo" data-go="basicos"><img loading="lazy" src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=600&q=70" alt="Polos y prendas básicas"><span>Básicos<small>Polos y esenciales</small></span></a>
+<a class="cat rv d3" href="#catalogo" data-go="oferta"><img loading="lazy" src="https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?w=600&q=70" alt="Chompas de colores en oferta"><span>Ofertas<small>Hasta -30%</small></span></a>
 </div>
 </div>
 </section>
@@ -384,9 +387,9 @@ it.innerHTML=cart.map(function(c,i){return '<div class="ci"><img src="'+U+c.img+
 document.getElementById('items').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var c=cart[b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.i,1);render()});
 
 var dr=document.getElementById('drawer'),ov=document.getElementById('ov');
-function open(v){dr.classList.toggle('on',v);ov.classList.toggle('on',v);document.body.classList.toggle('lock',v)}
-document.getElementById('cartBtn').onclick=function(){open(true)};
-document.getElementById('close').onclick=ov.onclick=function(){open(false)};
+function openCart(v){dr.classList.toggle('on',v);ov.classList.toggle('on',v);document.body.classList.toggle('lock',v)}
+document.getElementById('cartBtn').onclick=function(){openCart(true)};
+document.getElementById('close').onclick=ov.onclick=function(){openCart(false)};
 document.getElementById('send').onclick=function(){
 if(!cart.length){alert('Agrega al menos una prenda a tu bolsa');return}
 var q=encodeURIComponent,tot=0,l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' (talla '+c.t+') — S/ '+(c.p*c.q)}).join('%0A');
