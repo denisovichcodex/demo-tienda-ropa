@@ -896,9 +896,9 @@ g.insertAdjacentHTML('beforeend','<div class="pd rv'+(out?' isout':'')+'" data-c
 var DESC=0.10;
 var LOOKS=[
 {k:'finde',n:'Fin de semana',d:'Color, jean ancho y un básico que salva todo. Para el mercado, el café o el paseo.',foto:1,items:[[1,0],[12,0],[3,0]]},
-{k:'oficina',n:'Oficina',d:'Blusa fluida y palazzo cómodo; la chompa tejida para las mañanas frías de Huánuco.',foto:9,items:[[9,0],[13,0],[16,1]]},
-{k:'noche',n:'Salida de noche',d:'Casaca negra, polo negro y cargo gris: sencillo, abrigador y con estilo.',foto:2,items:[[2,0],[3,1],[14,1]]},
-{k:'frio',n:'Tarde de frío',d:'Casaca acolchada con gorro, jogger y polo oversize. Abriga sin pesar.',foto:8,items:[[8,0],[15,1],[6,1]]}
+{k:'oficina',n:'Oficina',d:'Blusa fluida y palazzo cómodo; la chompa tejida para las mañanas frías de Huánuco.',foto:13,items:[[9,0],[13,0],[16,0]]},
+{k:'noche',n:'Salida de noche',d:'Casaca negra, polo blanco y cargo verde militar: sencillo, abrigador y con estilo.',foto:2,items:[[2,0],[3,0],[14,0]]},
+{k:'frio',n:'Tarde de frío',d:'Casaca roja acolchada, jogger gris y polo oversize verde salvia. Abriga sin pesar.',foto:8,items:[[8,0],[15,0],[6,0]]}
 ];
 function lookBy(k){return LOOKS.find(function(L){return L.k===k})}
 function lookSum(L){return L.items.reduce(function(a,it){return a+byId(it[0]).p},0)}
