@@ -1,17 +1,17 @@
-﻿id,nombre,precio,precio_antes,categoria,tallas,tallas_agotadas,foto,disponible,etiqueta,orden
-NAT-001,Polera verde neón,95,,mujer,"S,M,L,XL",XL,https://images.unsplash.com/photo-1547069553-12f23c839aaa,si,Nuevo,10
-NAT-002,Casaca negra urbana,149,,hombre,"S,M,L,XL",S,https://images.unsplash.com/photo-1586231912972-d0970f9ce787,si,,20
-NAT-003,Polo básico blanco,35,,basicos,"S,M,L,XL",,https://images.unsplash.com/photo-1467043237213-65f2da53396f,si,Top ventas,30
-NAT-004,Conjunto urbano,129,159,mujer,"S,M,L,XL",XL,https://images.unsplash.com/photo-1761167474127-1c6e596ecea6,si,,40
-NAT-005,Camisa blanca clásica,69,,hombre,"S,M,L,XL",,https://images.unsplash.com/photo-1612541122840-bf7071c968a2,si,,50
-NAT-006,Polo oversize,39,,basicos,"S,M,L,XL",,https://images.unsplash.com/photo-1566496895609-ee140c9796cf,si,,60
-NAT-007,Chompas de colores,62,89,oferta,"S,M,L,XL","M,L,XL",https://images.unsplash.com/photo-1636378182489-7ae32027df88,si,,70
-NAT-008,Casaca roja con gorro,139,,hombre,"S,M,L,XL",,https://images.unsplash.com/photo-1762743412345-a31d94cd5a88,si,Nuevo,80
-NAT-009,Blusa estampada,59,,mujer,"S,M,L,XL",XL,https://images.unsplash.com/photo-1763719161785-b6716eb6362b,si,,90
-NAT-010,Pack casual,99,139,oferta,"S,M,L,XL",,https://images.unsplash.com/photo-1556905055-8f358a7a47b2,si,,100
-NAT-011,Camisas de colores,65,,hombre,"S,M,L,XL","S,M,L,XL",https://images.unsplash.com/photo-1532453288672-3a27e9be9efd,no,,110
-NAT-012,Jean wide leg celeste,119,,mujer,"26,28,30,32",,https://images.unsplash.com/photo-1683126257977-5142e52acc7e,si,Nuevo,120
-NAT-013,Pantalón palazzo verde,89,,mujer,"S,M,L,XL",L,https://images.unsplash.com/photo-1687825515654-23620796760c,si,,130
-NAT-014,Pantalón cargo,115,,hombre,"28,30,32,34",,https://images.unsplash.com/photo-1548883354-7622d03aca27,si,,140
-NAT-015,Jogger básico gris,55,,basicos,"S,M,L,XL",,https://images.unsplash.com/photo-1602573991155-21f0143bb45c,si,,150
-NAT-016,Chompa tejida marrón,85,,mujer,"S,M,L,XL",,https://images.unsplash.com/photo-1773747310662-e7cc9e681226,si,,160
+﻿id,nombre,precio,precio_antes,categoria,tallas,tallas_agotadas,foto,disponible,etiqueta,orden,look
+NAT-001,Polera verde neón,95,,mujer,"S,M,L,XL",XL,https://images.unsplash.com/photo-1547069553-12f23c839aaa,si,Nuevo,10,
+NAT-002,Casaca negra urbana,149,,hombre,"S,M,L,XL",S,https://images.unsplash.com/photo-1586231912972-d0970f9ce787,si,,20,
+NAT-003,Polo básico blanco,35,,basicos,"S,M,L,XL",,https://images.unsplash.com/photo-1467043237213-65f2da53396f,si,Top ventas,30,2
+NAT-004,Conjunto urbano,129,159,mujer,"S,M,L,XL",XL,https://images.unsplash.com/photo-1761167474127-1c6e596ecea6,si,,40,
+NAT-005,Camisa blanca clásica,69,,hombre,"S,M,L,XL",,https://images.unsplash.com/photo-1612541122840-bf7071c968a2,si,,50,
+NAT-006,Polo oversize,39,,basicos,"S,M,L,XL",,https://images.unsplash.com/photo-1566496895609-ee140c9796cf,si,,60,3
+NAT-007,Chompas de colores,62,89,oferta,"S,M,L,XL","M,L,XL",https://images.unsplash.com/photo-1636378182489-7ae32027df88,si,,70,
+NAT-008,Casaca roja con gorro,139,,hombre,"S,M,L,XL",,https://images.unsplash.com/photo-1762743412345-a31d94cd5a88,si,Nuevo,80,2
+NAT-009,Blusa estampada,59,,mujer,"S,M,L,XL",XL,https://images.unsplash.com/photo-1763719161785-b6716eb6362b,si,,90,
+NAT-010,Pack casual,99,139,oferta,"S,M,L,XL",,https://images.unsplash.com/photo-1556905055-8f358a7a47b2,si,,100,
+NAT-011,Camisas de colores,65,,hombre,"S,M,L,XL","S,M,L,XL",https://images.unsplash.com/photo-1532453288672-3a27e9be9efd,no,,110,
+NAT-012,Jean wide leg celeste,119,,mujer,"26,28,30,32",,https://images.unsplash.com/photo-1683126257977-5142e52acc7e,si,Nuevo,120,1 y 4
+NAT-013,Pantalón palazzo verde,89,,mujer,"S,M,L,XL",L,https://images.unsplash.com/photo-1687825515654-23620796760c,si,,130,
+NAT-014,Pantalón cargo,115,,hombre,"28,30,32,34",,https://images.unsplash.com/photo-1548883354-7622d03aca27,si,,140,
+NAT-015,Jogger básico gris,55,,basicos,"S,M,L,XL",,https://images.unsplash.com/photo-1602573991155-21f0143bb45c,si,,150,
+NAT-016,Chompa tejida marrón,85,,mujer,"S,M,L,XL",,https://images.unsplash.com/photo-1773747310662-e7cc9e681226,si,,160,4
