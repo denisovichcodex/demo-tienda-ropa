@@ -208,6 +208,11 @@ section{padding:100px 0;scroll-margin-top:60px}
 .pd:hover .ph img{transform:scale(1.06)}
 .pd .tag{position:absolute;left:12px;top:12px;background:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
 .pd .tag.sale{background:var(--acc);color:#fff}.tag.out{background:#1C1917;color:#fff}
+.pd .tag.t2{top:48px}.gi .tag.t2{top:52px}
+.nofoto{display:flex;align-items:center;justify-content:center;width:100%;height:100%;box-sizing:border-box;padding:12px;background:#E7E0D6;color:#6B625B;font-size:14px;font-weight:700;line-height:1.3;text-align:center;border-radius:inherit;overflow:hidden}
+.pd .ph .nofoto{border-radius:18px}.ci .nofoto{width:68px;height:84px;border-radius:10px;font-size:0;padding:0}.fx-sl .nofoto{font-size:20px}
+.vacio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 10px}
+.ci-aviso{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FEF3C7;color:#78350F;font-size:13px;font-weight:600;line-height:1.4}
 .stock{position:absolute;right:12px;top:12px;background:#B91C1C;color:#fff;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px}
 .isout .ph img{filter:grayscale(1);opacity:.6}.add[disabled]{background:#E7E5E4!important;color:#57534E!important;cursor:default}
 .save{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);margin-left:4px}
@@ -315,6 +320,7 @@ footer h4{color:#fff;margin:0 0 12px;font-family:'Bodoni Moda',serif;font-weight
 footer a{text-decoration:none;display:inline-block;padding:3px 0}footer a:hover{color:#fff}
 .credit{border-top:1px solid #44403C;margin-top:34px;padding-top:20px;font-size:14px;text-align:center}
 .credit a{color:#F4C9A8;font-weight:700}
+.sheet-note{margin:10px 0 0;font-size:12px;text-align:center;opacity:.7}
 
 /* carrito */
 .ov{position:fixed;inset:0;background:rgba(28,25,23,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:70}
@@ -669,6 +675,7 @@ html{scroll-behavior:auto}
 <div><h4>Contacto</h4>Jr. Ejemplo 654, Huánuco<br>WhatsApp 999 999 999</div>
 </div>
 <div class="credit"><a href="#libro-de-reclamaciones" role="button" aria-haspopup="dialog" data-lr><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Libro de reclamaciones</a> · Página de demostración con un negocio inventado. Fotos: Unsplash. Diseñada por <a href="https://denis-tumbay-web.vercel.app">nuByte</a> · Agencia digital</div>
+<p class="sheet-note">Demo: este catálogo se actualiza desde una hoja de Google Sheets.</p>
 </div>
 </footer>
 
@@ -738,6 +745,9 @@ html{scroll-behavior:auto}
    - medidas: centímetros por talla, en el orden de la guía.
    - stock: unidades por talla (0 = agotada).
    - look: ids de 2 prendas que combinan.
+   OJO: nombre, precio, precio anterior, categoría, tallas, tallas agotadas, foto principal,
+   disponible, etiqueta y orden los manda la hoja de Google Sheets (ver "CATÁLOGO DESDE GOOGLE SHEETS").
+   Lo de aquí se usa solo si la hoja no carga y nunca cargó en ese navegador.
    ===================================================================== */
 var GUIA={sup:['Pecho','Largo','Manga'],pant:['Cintura','Cadera','Largo']};
 var P=[
@@ -873,22 +883,117 @@ var P=[
 /* galería de temporada (en este orden) */
 var GALERIA=[1,4,8,12,2,9,14,16];
 
-var U='https://images.unsplash.com/photo-',cart=[];
+/* ===== CATÁLOGO DESDE GOOGLE SHEETS =====
+   La hoja manda en: nombre, precio, precio_antes, categoria, tallas, tallas_agotadas, foto, disponible, etiqueta y orden.
+   Lo demás (colores, otras fotos, ficha, guía de tallas, looks, galería) sale de la lista P de arriba, unido por id (NAT-001 = prenda 1).
+   Si la hoja no carga: último catálogo guardado en el navegador y, si no hay, la lista P. */
+var SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRXjpkOKggMn6F6UtCkuyh0G_SAgSSXmV0-WrEFVqd-FBxr4XNPFACbz58j_RSLCPi0pl1DsbpsHqLH/pub?gid=493965349&single=true&output=csv';
+var U='https://images.unsplash.com/photo-',cart=[],BASE=P,cartAviso='';
+/* prueba local: ?csv=archivo.csv (solo archivos de esta misma página) */
+var csvPrueba=(location.search.match(/[?&]csv=([\w\-\/]+\.csv)(?:&|$)/)||[])[1];
+var CACHE='nativa-catalogo-v1'+(csvPrueba?'-prueba':'');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function soles(n){n=Math.round(n*100)/100;return 'S/ '+(n%1?n.toFixed(2):n)}
 function byId(id){return P.find(function(p){return p.id==id})}
-function foto(f,w){var src=/^https?:/.test(f.id)?f.id:U+f.id;if(/^https?:/.test(f.id))return src;
-return src+'?w='+w+(f.zoom?'&h='+Math.round(w*4/3)+'&fit=crop&crop=focalpoint&fp-x='+f.zoom[0]+'&fp-y='+f.zoom[1]+'&fp-z=2.4':'')+'&q=62&auto=format'}
+function vis(x){return !!x&&!x.hidden}
+function pct(x){return x.o>x.p?Math.round((1-x.p/x.o)*100):0}
+function norm(s){return String(s==null?'':s).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')}
+/* lector de CSV: aguanta comas y saltos de línea dentro de comillas, "" como comilla, BOM y ; como separador */
+function parseCSV(t){t=String(t).replace(/^\uFEFF/,'');var l1=t.split(/\r?\n/)[0],sep=l1.indexOf(',')<0&&l1.indexOf(';')>-1?';':',';
+var rows=[],row=[],f='',q=false,c;
+for(var i=0;i<t.length;i++){c=t[i];
+if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+else if(c==='"'&&f==='')q=true;
+else if(c===sep){row.push(f);f=''}
+else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+else f+=c}
+if(f!==''||row.length){row.push(f);rows.push(row)}
+return rows}
+/* "S/ 95,50" → 95.5 · "1.200" → 1200 · texto sin número → NaN */
+function num(s){s=String(s==null?'':s).replace(/s\/\.?|pen|soles?/gi,'').replace(/[^\d.,]/g,'');if(!s)return NaN;
+var c=s.lastIndexOf(','),d=s.lastIndexOf('.');
+if(c>-1&&d>-1)s=c>d?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+else if(c>-1)s=/^\d*,\d{1,2}$/.test(s)?s.replace(',','.'):s.replace(/,/g,'');
+else if(d>-1&&(/\.\d{3}$/.test(s)||s.split('.').length>2))s=s.replace(/\./g,'');
+return parseFloat(s)}
+function siNo(s,def){s=norm(s).replace(/[.!]/g,'');if(!s)return def;
+if(/^(si|s|x|1|yes|y|true|verdadero|ok|✓|✔)$/.test(s))return true;
+if(/^(no|n|0|false|falso|-)$/.test(s))return false;return def}
+function tallasDe(s){s=String(s||'').replace(/^\s*tallas?\s*:?\s*/i,'');var a=s.split(/[,;\/|]+/),out=[];if(a.length===1)a=a[0].trim().split(/\s+/);
+a.forEach(function(t){t=t.trim().toUpperCase();if(!t)return;if(/^(UNICA|ÚNICA|U|STD|ESTANDAR|ESTÁNDAR)$/.test(t))t='Única';if(out.indexOf(t)<0)out.push(t)});return out}
+function catDe(s){s=norm(s);var m={mujer:'mujer',mujeres:'mujer',dama:'mujer',damas:'mujer',hombre:'hombre',hombres:'hombre',caballero:'hombre',caballeros:'hombre',basico:'basicos',basicos:'basicos',oferta:'oferta',ofertas:'oferta'};return m[s]||s.replace(/[^a-z0-9]+/g,'-')}
+/* foto: id de Unsplash, link normal de imagen o link compartido de Google Drive */
+function normFoto(s){s=String(s||'').trim();if(!s)return '';
+var m=s.match(/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=|thumbnail\?(?:.*&)?id=)([\w-]{20,})/)||s.match(/googleusercontent\.com\/d\/([\w-]{20,})/);
+if(m)return 'drive:'+m[1];
+m=s.match(/^https?:\/\/images\.unsplash\.com\/photo-([\w-]+)/i);if(m)return m[1];
+if(/^https?:\/\/\S+$/i.test(s)||/^[\w-]+$/.test(s)||/^[\w\-\/]+\.(jpe?g|png|webp|avif|gif)$/i.test(s))return s;
+return ''}
+function foto(f,w){var s=f&&f.id||'';if(!s)return '';
+if(s.indexOf('drive:')===0)return 'https://lh3.googleusercontent.com/d/'+s.slice(6)+'=w'+w;
+if(/^https?:/.test(s)||/[.\/]/.test(s))return s;
+return U+s+'?w='+w+(f.zoom?'&h='+Math.round(w*4/3)+'&fit=crop&crop=focalpoint&fp-x='+f.zoom[0]+'&fp-y='+f.zoom[1]+'&fp-z=2.4':'')+'&q=62&auto=format'}
+/* foto rota o vacía: cuadro gris con el nombre */
+function noFoto(img){if(img.classList.contains('b')){img.remove();return}
+var d=document.createElement('span'),t=img.getAttribute('data-nf')||img.alt||'';d.className=(img.className+' nofoto').trim();d.textContent=t;
+if(t){d.setAttribute('role','img');d.setAttribute('aria-label',t)}else d.setAttribute('aria-hidden','true');img.replaceWith(d)}
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')noFoto(t)},true);
+function imgTag(f,w,attrs,nf){var s=foto(f,w);return s?'<img src="'+esc(s)+'" '+attrs+(nf?' data-nf="'+esc(nf)+'"':'')+'>':'<span class="nofoto" role="img" aria-label="'+esc(nf||'Foto no disponible')+'">'+esc(nf||'')+'</span>'}
+
+var ALIAS={codigo:'id',cod:'id',prenda:'nombre',precio_anterior:'precio_antes',antes:'precio_antes',precio_normal:'precio_antes',categorias:'categoria',talla:'tallas',agotadas:'tallas_agotadas',talla_agotada:'tallas_agotadas',tallas_agotada:'tallas_agotadas',imagen:'foto',fotos:'foto',foto_url:'foto',visible:'disponible',activo:'disponible',etiquetas:'etiqueta',posicion:'orden'};
+function idKey(s){return String(s==null?'':s).trim().toUpperCase().replace(/\s+/g,'')}
+/* lee el texto de la hoja; devuelve las filas buenas o null si no sirve */
+function leerHoja(t){var r=parseCSV(t);if(r.length<2)return null;
+var h=r[0].map(function(x){var k=norm(x).replace(/[\s-]+/g,'_');return ALIAS[k]||k});
+function col(n){return h.indexOf(n)}
+if(col('id')<0||col('nombre')<0||col('precio')<0){console.warn('Catálogo: a la hoja le faltan las columnas id, nombre o precio.');return null}
+var vistos={},out=[];
+r.slice(1).forEach(function(c,i){function g(n){var j=col(n);return j<0||c[j]==null?'':String(c[j]).trim()}
+if(!c.join('').trim())return;
+var id=idKey(g('id')),n=g('nombre').replace(/\s+/g,' ').slice(0,80),p=num(g('precio')),fila=i+2;
+if(!id||!n||!(p>0)){console.warn('Catálogo: la fila '+fila+' no tiene id, nombre o precio válido; no se muestra.');return}
+if(vistos[id]){console.warn('Catálogo: el id '+id+' está repetido (fila '+fila+'); se usa la primera fila.');return}vistos[id]=1;
+var o=num(g('precio_antes')),ts=tallasDe(g('tallas'));if(!ts.length)ts=['Única'];
+var ag=tallasDe(g('tallas_agotadas')).filter(function(t){return ts.indexOf(t)>-1}),ord=num(g('orden'));
+var et=g('etiqueta').replace(/\s+/g,' ').slice(0,24);if(/^-?\s*\d+\s*%$/.test(et))et='';
+out.push({id:id,n:n,p:Math.round(p*100)/100,o:o>p?Math.round(o*100)/100:0,c:catDe(g('categoria')),t:ts,a:ag,f:normFoto(g('foto')),d:siNo(g('disponible'),true),e:et,ord:isFinite(ord)?ord:1e9,i:i})});
+return out.length?out:null}
+function baseDe(id){var b=BASE.find(function(x){return x.cod===id}),m;if(b)return b;m=id.match(/^(?:NAT-?)?0*(\d+)$/);return m?BASE.find(function(x){return x.id==+m[1]}):null}
+/* une las filas de la hoja con los datos de la web */
+function armar(rows){var usados={},lista=[];
+rows.slice().sort(function(a,b){return a.ord-b.ord||a.i-b.i}).forEach(function(r){
+var b=baseDe(r.id);if(b&&usados[b.id]){console.warn('Catálogo: '+r.id+' repite una prenda que ya está en la hoja.');return}
+var x=b?Object.assign({},b):{id:r.id,cod:r.id,colores:[['Único','#D6CDBF']],look:[],nueva:1};
+x.n=r.n;x.p=r.p;x.o=r.o;x.c=r.c;x.tag=r.e;x.tallas=r.t;x.stock={};x.hidden=!r.d;
+r.t.forEach(function(t){x.stock[t]=r.a.indexOf(t)<0?1:0});
+if(b){usados[b.id]=1;if(r.f&&r.f!==b.fotos[0].id)x.fotos=[{id:r.f,v:'Frente'}]}else x.fotos=[{id:r.f,v:'Frente'}];
+lista.push(x)});
+BASE.forEach(function(b){if(!usados[b.id])lista.push(Object.assign({},b,{hidden:true}))});
+return lista}
+/* datos de la web convertidos al mismo formato de la hoja */
+var baseRows=BASE.map(function(b,i){return {id:b.cod,n:b.n,p:b.p,o:b.o||0,c:b.c,t:b.tallas,a:b.tallas.filter(function(t){return !(b.stock[t]>0)}),f:b.fotos[0].id,d:true,e:/%$/.test(b.tag||'')?'':b.tag||'',ord:i,i:i}});
+function guardado(){try{var c=JSON.parse(localStorage.getItem(CACHE));if(c&&c.rows&&c.rows.length&&c.rows.every(function(r){return r.id&&r.n&&r.p>0&&r.t&&r.a}))return c.rows}catch(e){}return null}
+P=armar(guardado()||baseRows);
+
 function total(x){return x.tallas.reduce(function(a,t){return a+(x.stock[t]||0)},0)}
 function firstSize(x){return x.tallas.find(function(t){return x.stock[t]>0})}
-function sizesHTML(x){var f=firstSize(x);return '<div class="sizes" role="group" aria-label="Talla">'+x.tallas.map(function(t){var out=!(x.stock[t]>0),on=t===f;return '<button type="button"'+(on?' class="on" aria-pressed="true"':' aria-pressed="false"')+(out?' disabled aria-label="Talla '+t+' agotada"':'')+'>'+t+'</button>'}).join('')+'</div>'}
-function badge(x){var n=total(x);if(!n)return '<span class="tag out">Agotado</span>';var s=x.tag?'<span class="tag'+(x.sale?' sale':'')+'">'+x.tag+'</span>':'';return s+(n<=3?'<span class="stock">'+(n===1?'Última':'Quedan '+n)+'</span>':'')}
-function phHTML(x,w){return '<div class="ph"><img class="a" loading="lazy" src="'+foto(x.fotos[0],w)+'" alt="'+x.n+'"><img class="b" alt="" aria-hidden="true" data-src="'+foto(x.fotos[1]||x.fotos[0],w)+'"><button class="open" type="button" data-open="'+x.id+'" aria-label="Ver ficha de '+x.n+'"></button>'}
+function sizesHTML(x){var f=firstSize(x);return '<div class="sizes" role="group" aria-label="Talla">'+x.tallas.map(function(t){var out=!(x.stock[t]>0),on=t===f;return '<button type="button"'+(on?' class="on" aria-pressed="true"':' aria-pressed="false"')+(out?' disabled aria-label="Talla '+esc(t)+' agotada"':'')+'>'+esc(t)+'</button>'}).join('')+'</div>'}
+function tagsHTML(x){if(!total(x))return '<span class="tag out">Agotado</span>';var d=pct(x);
+return (d?'<span class="tag sale">-'+d+'%</span>':'')+(x.tag?'<span class="tag'+(d?' t2':'')+'">'+esc(x.tag)+'</span>':'')}
+function priceHTML(x){return soles(x.p)+(pct(x)?' <s>'+soles(x.o)+'</s> <span class="save">Ahorras '+soles(x.o-x.p)+'</span>':'')}
+function phHTML(x,w){return '<div class="ph">'+imgTag(x.fotos[0],w,'class="a" loading="lazy" alt="'+esc(x.n)+'"',x.n).replace('class="nofoto"','class="a nofoto"')+
+(x.fotos[1]?'<img class="b" alt="" aria-hidden="true" data-src="'+esc(foto(x.fotos[1],w))+'">':'')+'<button class="open" type="button" data-open="'+esc(x.id)+'" aria-label="Ver ficha de '+esc(x.n)+'"></button>'}
 
 /* catálogo */
-var g=document.getElementById('grid');
-P.forEach(function(x){var out=!total(x);
-g.insertAdjacentHTML('beforeend','<div class="pd rv'+(out?' isout':'')+'" data-c="'+x.c+'">'+phHTML(x,600)+badge(x)+
-'<div class="quick">'+sizesHTML(x)+'<button class="add pick" type="button" data-open="'+x.id+'">'+(out?'Ver prenda':'Elegir talla')+'</button>'+(out?'<button class="add" type="button" data-open="'+x.id+'">Avísame cuando llegue</button>':'<button class="add" type="button" data-id="'+x.id+'">Agregar a mi bolsa</button>')+'</div></div>'+
-'<h3><button class="nm" type="button" data-open="'+x.id+'">'+x.n+'</button></h3><div class="pr">S/ '+x.p+(x.o?' <s>S/ '+x.o+'</s> <span class="save">Ahorras S/ '+(x.o-x.p)+'</span>':'')+'</div><div class="colors">'+x.colores.map(function(c){return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'}).join('')+'</div></div>')});
+var g=document.getElementById('grid'),pintado=false;
+function cardHTML(x){var out=!total(x),id=esc(x.id),n=esc(x.n);
+return '<div class="pd rv'+(out?' isout':'')+'" data-c="'+esc(x.c)+'">'+phHTML(x,600)+tagsHTML(x)+
+'<div class="quick">'+sizesHTML(x)+'<button class="add pick" type="button" data-open="'+id+'">'+(out?'Ver prenda':'Elegir talla')+'</button>'+(out?'<button class="add" type="button" data-open="'+id+'">Avísame cuando llegue</button>':'<button class="add" type="button" data-id="'+id+'">Agregar a mi bolsa</button>')+'</div></div>'+
+'<h3><button class="nm" type="button" data-open="'+id+'">'+n+'</button></h3><div class="pr">'+priceHTML(x)+'</div><div class="colors">'+x.colores.map(function(c){return '<i style="background:'+esc(c[1])+'" title="'+esc(c[0])+'"></i>'}).join('')+'</div></div>'}
+function drawGrid(){var on=document.querySelector('#filters .on'),f=on?on.dataset.f:'todo',vs=P.filter(vis);
+g.innerHTML=vs.length?vs.map(cardHTML).join(''):'<p class="vacio">Estamos renovando el catálogo. Escríbenos por WhatsApp y te contamos qué prendas hay.</p>';
+g.querySelectorAll('.pd').forEach(function(p){if(pintado)p.classList.add('in');p.classList.toggle('hide',f!=='todo'&&p.dataset.c!==f)})}
+drawGrid();
 
 /* ===== ARMA EL LOOK (edítalo aquí) =====
    items: [id de la prenda, número de color]. foto: id de la prenda cuya foto se muestra grande.
@@ -912,15 +1017,15 @@ return {L:L,sets:sets,amt:sets*lookSave(L)}}).filter(Boolean)}
 var lkTabs=document.getElementById('lkTabs'),lkPanel=document.getElementById('lkPanel'),lkCur=LOOKS[0];
 lkTabs.innerHTML=LOOKS.map(function(L,i){return '<button type="button" role="tab" id="lkt-'+L.k+'" aria-controls="lkPanel" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-k="'+L.k+'">'+L.n+'</button>'}).join('');
 function drawLook(L,anim){lkCur=L;
-var f=byId(L.foto),sum=lookSum(L),sv=lookSave(L),agot=L.items.some(function(it){return !total(byId(it[0]))});
+var f=byId(L.foto),sum=lookSum(L),sv=lookSave(L),agot=L.items.some(function(it){var x=byId(it[0]);return !vis(x)||!total(x)});
 lkPanel.setAttribute('aria-labelledby','lkt-'+L.k);
-lkPanel.innerHTML='<figure class="lk-ph"><img src="'+foto(f.fotos[0],900)+'" alt="Look '+L.n+': '+f.n+'" loading="lazy"><figcaption><span>Look '+L.n+'</span>'+L.items.length+' prendas · S/ '+(sum-sv)+'</figcaption></figure>'+
+lkPanel.innerHTML='<figure class="lk-ph">'+imgTag(f.fotos[0],900,'alt="Look '+L.n+': '+esc(f.n)+'" loading="lazy"','Look '+L.n)+'<figcaption><span>Look '+L.n+'</span>'+L.items.length+' prendas · '+soles(sum-sv)+'</figcaption></figure>'+
 '<div class="lk-side"><h3>'+L.n+'</h3><p class="lk-d">'+L.d+'</p><p class="lk-lb">Prendas del look</p><ol class="lk-items">'+
-L.items.map(function(it){var x=byId(it[0]),col=x.colores[it[1]][0],out=!total(x);
-return '<li class="lk-it" data-id="'+x.id+'" data-col="'+it[1]+'"><button type="button" class="lk-th" data-open="'+x.id+'" aria-label="Ver ficha de '+x.n+'"><img src="'+foto(x.fotos[0],200)+'" alt="" loading="lazy"></button><div><div class="top"><b>'+x.n+'</b><span class="pz">S/ '+x.p+'</span></div><small>'+(out?'Agotada por ahora':'Color '+col.toLowerCase()+' · elige tu talla')+'</small>'+
-'<div class="sizes" role="group" aria-label="Talla de '+x.n+'">'+x.tallas.map(function(t){var o=!(x.stock[t]>0);return '<button type="button" aria-pressed="false"'+(o?' disabled aria-label="Talla '+t+' agotada"':'')+'>'+t+'</button>'}).join('')+'</div></div></li>'}).join('')+
-'</ol><div class="lk-sum"><div><div class="was">Por separado <s>S/ '+sum+'</s></div><span class="sv">Ahorras S/ '+sv+'</span></div><div class="now">S/ '+(sum-sv)+'</div></div>'+
-'<button type="button" class="btn lk-go" id="lkGo"'+(agot?' disabled':'')+'>'+(agot?'Una prenda de este look está agotada':'Llevar el look completo')+'</button>'+
+L.items.map(function(it){var x=byId(it[0]),col=x.colores[it[1]][0],nv=!vis(x),out=nv||!total(x),th=imgTag(x.fotos[0],200,'alt="" loading="lazy"');
+return '<li class="lk-it" data-id="'+esc(x.id)+'" data-col="'+it[1]+'">'+(nv?'<span class="lk-th">'+th+'</span>':'<button type="button" class="lk-th" data-open="'+esc(x.id)+'" aria-label="Ver ficha de '+esc(x.n)+'">'+th+'</button>')+'<div><div class="top"><b>'+esc(x.n)+'</b><span class="pz">'+soles(x.p)+'</span></div><small>'+(nv?'No disponible por ahora':out?'Agotada por ahora':'Color '+col.toLowerCase()+' · elige tu talla')+'</small>'+
+'<div class="sizes" role="group" aria-label="Talla de '+esc(x.n)+'">'+x.tallas.map(function(t){var o=nv||!(x.stock[t]>0);return '<button type="button" aria-pressed="false"'+(o?' disabled aria-label="Talla '+esc(t)+' agotada"':'')+'>'+esc(t)+'</button>'}).join('')+'</div></div></li>'}).join('')+
+'</ol><div class="lk-sum"><div><div class="was">Por separado <s>'+soles(sum)+'</s></div><span class="sv">Ahorras '+soles(sv)+'</span></div><div class="now">'+soles(sum-sv)+'</div></div>'+
+'<button type="button" class="btn lk-go" id="lkGo"'+(agot?' disabled':'')+'>'+(agot?'Una prenda está agotada':'Llevar el look completo')+'</button>'+
 '<p class="lk-msg" id="lkMsg" aria-live="polite"></p><p class="lk-note">Looks y descuento de ejemplo para esta demo.</p></div>';
 if(anim){lkPanel.classList.remove('swap');void lkPanel.offsetWidth;lkPanel.classList.add('swap')}}
 function pickTab(b,focus){lkTabs.querySelectorAll('button').forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});if(focus)b.focus();drawLook(lookBy(b.dataset.k),true)}
@@ -930,6 +1035,7 @@ var j=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i-1+bs.length)%b
 lkPanel.addEventListener('click',function(e){
 var sb=e.target.closest('.sizes button');if(sb){var li=sb.closest('.lk-it');li.classList.remove('need');li.querySelector('small').textContent='Color '+byId(li.dataset.id).colores[+li.dataset.col][0].toLowerCase()+' · talla '+sb.textContent;document.getElementById('lkMsg').textContent='';return}
 var go=e.target.closest('#lkGo');if(!go||go.disabled)return;
+if(lkCur.items.some(function(it){var x=byId(it[0]);return !vis(x)||!total(x)})){drawLook(lkCur);return}
 var rows=[].slice.call(lkPanel.querySelectorAll('.lk-it')),falta=rows.filter(function(r){return !r.querySelector('.sizes .on')}),msg=document.getElementById('lkMsg');
 if(falta.length){falta.forEach(function(r){r.classList.add('need');r.querySelector('small').textContent='Elige tu talla'});
 var nombres=falta.map(function(r){return byId(r.dataset.id).n});
@@ -937,15 +1043,17 @@ msg.className='lk-msg';msg.textContent='Falta elegir la talla de: '+(nombres.len
 var fb=falta[0].querySelector('.sizes button:not(:disabled)');if(fb)fb.focus();return}
 rows.forEach(function(r){var x=byId(r.dataset.id);addToCart(x,r.querySelector('.sizes .on').textContent,x.colores[+r.dataset.col][0],lkCur.k,true)});
 go.disabled=true;setTimeout(function(){go.disabled=false},900);
-msg.className='lk-msg ok';msg.textContent='Look '+lkCur.n+' en tu bolsa. Ahorras S/ '+lookSave(lkCur)+'.';
+msg.className='lk-msg ok';msg.textContent='Look '+lkCur.n+' en tu bolsa. Ahorras '+soles(lookSave(lkCur))+'.';
 var to=document.getElementById('toast');to.textContent='Look '+lkCur.n+' agregado: '+rows.length+' prendas, -10%';to.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){to.classList.remove('on')},2200)});
 drawLook(LOOKS[0]);
 
 /* galería de temporada: mismas prendas del catálogo */
-var tr=document.getElementById('track'),k=0;
-GALERIA.forEach(function(id){var x=byId(id);k++;
-tr.insertAdjacentHTML('beforeend','<article class="gi">'+phHTML(x,700)+(x.tag?'<span class="tag'+(x.sale?' sale':'')+'">'+x.tag+'</span>':'')+'<span class="num" aria-hidden="true">'+(k<10?'0':'')+k+'</span></div><h3><button class="nm" type="button" data-open="'+x.id+'">'+x.n+'</button></h3><div class="pr">S/ '+x.p+(x.o?' <s>S/ '+x.o+'</s>':'')+'</div><div class="quick">'+sizesHTML(x)+'<button class="add" type="button" data-id="'+x.id+'" aria-label="Agregar '+x.n+' a mi bolsa">Agregar</button></div></article>')});
-tr.insertAdjacentHTML('beforeend','<div class="hs-end"><b>¿Buscas algo más?</b><a class="btn btn-c" href="#catalogo">Ver todo el catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>');
+var tr=document.getElementById('track');
+function drawGal(){var k=0,h='';
+GALERIA.map(byId).filter(vis).forEach(function(x){k++;var out=!total(x);
+h+='<article class="gi">'+phHTML(x,700)+tagsHTML(x)+'<span class="num" aria-hidden="true">'+(k<10?'0':'')+k+'</span></div><h3><button class="nm" type="button" data-open="'+esc(x.id)+'">'+esc(x.n)+'</button></h3><div class="pr">'+soles(x.p)+(pct(x)?' <s>'+soles(x.o)+'</s>':'')+'</div><div class="quick">'+sizesHTML(x)+(out?'<button class="add" type="button" data-open="'+esc(x.id)+'">Ver prenda</button>':'<button class="add" type="button" data-id="'+esc(x.id)+'" aria-label="Agregar '+esc(x.n)+' a mi bolsa">Agregar</button>')+'</div></article>'});
+tr.innerHTML=h+'<div class="hs-end"><b>¿Buscas algo más?</b><a class="btn btn-c" href="#catalogo">Ver todo el catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>'}
+drawGal();
 
 /* segunda foto: con el mouse encima, o manteniendo el dedo en el celular */
 function loadB(ph){var b=ph&&ph.querySelector('.b');if(b&&!b.src&&b.dataset.src)b.src=b.dataset.src}
@@ -958,11 +1066,12 @@ document.addEventListener('touchend',lpEnd);document.addEventListener('touchcanc
 document.addEventListener('contextmenu',function(e){if(e.target.closest('.ph')&&lpEl)e.preventDefault()});
 
 function addToCart(x,t,col,lk,silent){
-var it=cart.find(function(c){return c.id===x.id&&c.t===t&&c.col===col&&c.lk===lk});
+cartAviso='';var it=cart.find(function(c){return c.id===x.id&&c.t===t&&c.col===col&&c.lk===lk});
 if(it)it.q++;else cart.push({id:x.id,n:x.n,cod:x.cod,p:x.p,img:x.fotos[0],t:t,col:col,q:1,lk:lk});
 render();var cb=document.getElementById('cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
 if(silent)return;
-var to=document.getElementById('toast');to.textContent=x.n+' (talla '+t+') agregado';to.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){to.classList.remove('on')},1800)}
+aviso(x.n+' (talla '+t+') agregado',1800)}
+function aviso(txt,ms){var to=document.getElementById('toast');to.textContent=txt;to.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){to.classList.remove('on')},ms)}
 
 document.addEventListener('click',function(e){
 var op=e.target.closest('[data-open]');
@@ -970,18 +1079,25 @@ if(op){if(Date.now()-lpUsed<600){e.preventDefault();return}openFx(op.dataset.ope
 var sb=e.target.closest('.sizes button');
 if(sb){sb.parentNode.querySelectorAll('button').forEach(function(b){var on=b===sb;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
 var ad=e.target.closest('.add[data-id]');if(!ad)return;
-var x=byId(ad.dataset.id),sel=ad.parentNode.querySelector('.sizes .on');if(!sel)return;
+var x=byId(ad.dataset.id),sel=ad.parentNode.querySelector('.sizes .on');if(!vis(x)||!sel||sel.disabled)return;
 addToCart(x,sel.textContent,x.colores[0][0]);
 ad.classList.add('ok');setTimeout(function(){ad.classList.remove('ok')},900)});
 
 function render(){
 var n=cart.reduce(function(a,c){return a+c.q},0),ds=lookDiscounts(),tot=cart.reduce(function(a,c){return a+c.q*c.p},0)-ds.reduce(function(a,d){return a+d.amt},0);
-document.getElementById('cartN').textContent=n;document.getElementById('tot').textContent='S/ '+tot;
-var it=document.getElementById('items');
-if(!cart.length){it.innerHTML='<div class="empty"><b>Tu bolsa está vacía</b>Agrega prendas desde el catálogo.</div>';return}
-it.innerHTML=cart.map(function(c,i){return '<div class="ci"><img src="'+foto(c.img,200)+'" alt=""><div><b>'+c.n+'</b><small>'+c.cod+' · '+c.col+' · Talla '+c.t+' · S/ '+c.p+'</small>'+(c.lk?'<span class="lt">Look '+lookBy(c.lk).n+'</span>':'')+'<div class="qty"><button data-i="'+i+'" data-d="-1" aria-label="Quitar uno">−</button>'+c.q+'<button data-i="'+i+'" data-d="1" aria-label="Agregar uno">+</button></div></div><b>S/ '+(c.p*c.q)+'</b></div>'}).join('')+
-ds.map(function(d){return d.sets?'<div class="ci-disc"><span>Look completo: '+d.L.n+' (-10%)'+(d.sets>1?' ×'+d.sets:'')+'</span><span>− S/ '+d.amt+'</span></div>':'<div class="ci-disc off"><span>Look '+d.L.n+' incompleto: sin descuento</span></div>'}).join('')}
-document.getElementById('items').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var c=cart[b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.i,1);render()});
+document.getElementById('cartN').textContent=n;document.getElementById('tot').textContent=soles(tot);
+var it=document.getElementById('items'),av=cartAviso?'<p class="ci-aviso" role="status">'+esc(cartAviso)+'</p>':'';
+if(!cart.length){it.innerHTML=av+'<div class="empty"><b>Tu bolsa está vacía</b>Agrega prendas desde el catálogo.</div>';return}
+it.innerHTML=av+cart.map(function(c,i){return '<div class="ci">'+imgTag(c.img,200,'alt=""')+'<div><b>'+esc(c.n)+'</b><small>'+esc(c.cod)+' · '+esc(c.col)+' · Talla '+esc(c.t)+' · '+soles(c.p)+'</small>'+(c.lk?'<span class="lt">Look '+lookBy(c.lk).n+'</span>':'')+'<div class="qty"><button data-i="'+i+'" data-d="-1" aria-label="Quitar uno">−</button>'+c.q+'<button data-i="'+i+'" data-d="1" aria-label="Agregar uno">+</button></div></div><b>'+soles(c.p*c.q)+'</b></div>'}).join('')+
+ds.map(function(d){return d.sets?'<div class="ci-disc"><span>Look completo: '+d.L.n+' (-10%)'+(d.sets>1?' ×'+d.sets:'')+'</span><span>− '+soles(d.amt)+'</span></div>':'<div class="ci-disc off"><span>Look '+d.L.n+' incompleto: sin descuento</span></div>'}).join('')}
+/* si la hoja cambió: precio nuevo en la bolsa y fuera lo que ya no está disponible */
+function syncCart(){if(!cart.length)return;var fuera=[],cambio=[];
+cart=cart.filter(function(c){var x=byId(c.id);
+if(!vis(x)||!(x.stock[c.t]>0)){if(fuera.indexOf(c.n)<0)fuera.push(c.n+' (talla '+c.t+')');return false}
+if(x.p!==c.p&&cambio.indexOf(x.n)<0)cambio.push(x.n);c.p=x.p;c.n=x.n;c.img=x.fotos[0];return true});
+cartAviso=[fuera.length?'Ya no está disponible: '+fuera.join(', ')+'. La quitamos de tu bolsa.':'',cambio.length?'Actualizamos el precio de: '+cambio.join(', ')+'.':''].join(' ').trim();
+render();if(cartAviso)aviso(cartAviso,4500)}
+document.getElementById('items').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;cartAviso='';var c=cart[b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.i,1);render()});
 
 var dr=document.getElementById('drawer'),ov=document.getElementById('ov');
 function openCart(v){dr.classList.toggle('on',v);ov.classList.toggle('on',v);document.body.classList.toggle('lock',v);if(v)setTimeout(function(){document.getElementById('close').focus()},50)}
@@ -990,10 +1106,10 @@ document.getElementById('close').onclick=ov.onclick=function(){openCart(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))openCart(false)});
 document.getElementById('send').onclick=function(){
 if(!cart.length){alert('Agrega al menos una prenda a tu bolsa');return}
-var tot=0,ds=lookDiscounts(),l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' ('+c.cod+'), color '+c.col.toLowerCase()+', talla '+c.t+' — S/ '+(c.p*c.q)+(c.lk?' [look '+lookBy(c.lk).n+']':'')}).join('\n');
-ds.forEach(function(d){if(d.sets){tot-=d.amt;l+='\n*Look completo: '+d.L.n+' (-10%)*'+(d.sets>1?' ×'+d.sets:'')+': − S/ '+d.amt}});
+var tot=0,ds=lookDiscounts(),l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' ('+c.cod+'), color '+c.col.toLowerCase()+', talla '+c.t+' — '+soles(c.p*c.q)+(c.lk?' [look '+lookBy(c.lk).n+']':'')}).join('\n');
+ds.forEach(function(d){if(d.sets){tot-=d.amt;l+='\n*Look completo: '+d.L.n+' (-10%)*'+(d.sets>1?' ×'+d.sets:'')+': − '+soles(d.amt)}});
 var nom=document.getElementById('nom').value.trim();
-var msg='Hola Nativa, quiero hacer este pedido:\n'+l+'\n*Total:* S/ '+tot+'\n*Entrega:* '+document.getElementById('ent').value+(nom?'\n*Nombre:* '+nom:'')+'\n\n(Pedido enviado desde la demo de nuByte)';
+var msg='Hola Nativa, quiero hacer este pedido:\n'+l+'\n*Total:* '+soles(tot)+'\n*Entrega:* '+document.getElementById('ent').value+(nom?'\n*Nombre:* '+nom:'')+'\n\n(Pedido enviado desde la demo de nuByte)';
 window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank')};
 render();
 
@@ -1006,28 +1122,30 @@ function $f(id){return document.getElementById(id)}
 function fillFx(x){
 cur=x;curCol=0;curT=firstSize(x)||null;
 $f('fxC').textContent='Código '+x.cod;$f('fxN').textContent=x.n;
-$f('fxP').innerHTML='S/ '+x.p+(x.o?' <s>S/ '+x.o+'</s><span class="save">Ahorras S/ '+(x.o-x.p)+'</span>':'');
-fxS.innerHTML=x.fotos.map(function(f,i){return '<figure class="fx-sl"><img src="'+foto(f,800)+'" alt="'+x.n+': '+f.v.toLowerCase()+'"'+(i?' loading="lazy"':'')+' draggable="false"><figcaption>'+f.v+'</figcaption></figure>'}).join('');
+$f('fxP').innerHTML=priceHTML(x);
+fxS.innerHTML=x.fotos.map(function(f,i){return '<figure class="fx-sl">'+imgTag(f,800,'alt="'+esc(x.n)+': '+f.v.toLowerCase()+'"'+(i?' loading="lazy"':'')+' draggable="false"',x.n)+'<figcaption>'+f.v+'</figcaption></figure>'}).join('');
 fxD.innerHTML=x.fotos.map(function(f,i){return '<button type="button" aria-label="Ver foto: '+f.v.toLowerCase()+'"'+(i?'':' aria-current="true"')+' data-i="'+i+'"></button>'}).join('');
-fxS.scrollLeft=0;fxS.classList.remove('zoomed');dotState();
-$f('fxCo').innerHTML=x.colores.map(function(c,i){return '<button type="button" aria-pressed="'+(i===0)+'" aria-label="'+c[0]+'" title="'+c[0]+'" data-c="'+i+'"><i style="background:'+c[1]+'"></i></button>'}).join('');
+fxS.scrollLeft=0;fxS.classList.remove('zoomed');dotState();fxS.parentNode.querySelector('.fx-hint').hidden=!fxS.querySelector('img');
+$f('fxCo').innerHTML=x.colores.map(function(c,i){return '<button type="button" aria-pressed="'+(i===0)+'" aria-label="'+esc(c[0])+'" title="'+esc(c[0])+'" data-c="'+i+'"><i style="background:'+esc(c[1])+'"></i></button>'}).join('');
 $f('fxCn').textContent=x.colores[0][0];
-$f('fxT').innerHTML=x.tallas.map(function(t){var out=!(x.stock[t]>0);return '<button type="button" aria-pressed="'+(t===curT)+'"'+(out?' disabled aria-label="Talla '+t+', agotada"':' aria-label="Talla '+t+'"')+' data-t="'+t+'">'+t+'</button>'}).join('');
-var h=GUIA[x.tipo];
-fxGuide.innerHTML='<table><thead><tr><th scope="col">Talla</th>'+h.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+x.tallas.map(function(t){return '<tr data-t="'+t+'"><td>'+t+'</td>'+x.medidas[t].map(function(v){return '<td>'+v+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table><p>Medidas de la prenda en centímetros, tomadas en plano'+(x.tipo==='sup'?' (pecho: contorno; manga: desde el hombro)':' (cintura y cadera: contorno; largo: desde la cintura)')+'.</p>';
+$f('fxT').innerHTML=x.tallas.map(function(t){var out=!(x.stock[t]>0),e=esc(t);return '<button type="button" aria-pressed="'+(t===curT)+'"'+(out?' disabled aria-label="Talla '+e+', agotada"':' aria-label="Talla '+e+'"')+' data-t="'+e+'">'+e+'</button>'}).join('');
+/* guía de tallas solo si la prenda tiene medidas (las prendas nuevas de la hoja no tienen) */
+var h=GUIA[x.tipo],gt=h&&x.medidas?x.tallas.filter(function(t){return x.medidas[t]}):[];fxG.hidden=!gt.length;
+fxGuide.innerHTML=!gt.length?'':'<table><thead><tr><th scope="col">Talla</th>'+h.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+gt.map(function(t){return '<tr data-t="'+esc(t)+'"><td>'+esc(t)+'</td>'+x.medidas[t].map(function(v){return '<td>'+v+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table><p>Medidas de la prenda en centímetros, tomadas en plano'+(x.tipo==='sup'?' (pecho: contorno; manga: desde el hombro)':' (cintura y cadera: contorno; largo: desde la cintura)')+'.</p>';
 fxGuide.hidden=true;fxG.setAttribute('aria-expanded','false');
 var m=$f('fxM');m.hidden=!x.modelo;m.querySelector('span').textContent=x.modelo?x.modelo+'.':'';
-$f('fxDet').innerHTML=[['Descripción',x.desc],['Material',x.material],['Calce',x.calce],['Cuidado',x.cuidado]].map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('');
-$f('fxL').innerHTML=x.look.map(function(id){var y=byId(id);return '<button type="button" data-look="'+y.id+'"><div class="im"><img loading="lazy" src="'+foto(y.fotos[0],400)+'" alt=""></div><b>'+y.n+'</b><span>S/ '+y.p+'</span></button>'}).join('');
+var det=[['Descripción',x.desc],['Material',x.material],['Calce',x.calce],['Cuidado',x.cuidado]].filter(function(r){return r[1]});
+var dl=$f('fxDet');dl.hidden=!det.length;dl.innerHTML=det.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('');
+var lk=(x.look||[]).map(byId).filter(vis),fl=$f('fxL');fl.parentNode.hidden=!lk.length;
+fl.innerHTML=lk.map(function(y){return '<button type="button" data-look="'+esc(y.id)+'"><div class="im">'+imgTag(y.fotos[0],400,'loading="lazy" alt=""')+'</div><b>'+esc(y.n)+'</b><span>'+soles(y.p)+'</span></button>'}).join('');
 sizeState();fxI.scrollTop=0;fxBox.scrollTop=0}
 function sizeState(){
-var x=cur,st=$f('fxSt'),n=curT?x.stock[curT]:0,out=!total(x);
+var x=cur,st=$f('fxSt'),out=!total(x);
 $f('fxTn').textContent=out?'agotada en todas las tallas':curT;
 $f('fxT').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===curT)});
 fxGuide.querySelectorAll('tr[data-t]').forEach(function(r){r.classList.toggle('on',r.dataset.t===curT)});
-st.className='fx-stock'+(n&&n<=3?' low':'');
-st.textContent=out?'Sin stock por ahora. Escríbenos y te avisamos cuando llegue.':n<=3?(n===1?'Queda 1 en talla '+curT:'Quedan '+n+' en talla '+curT):'Disponible en talla '+curT;
-if(out)st.className='fx-stock low';
+st.className='fx-stock'+(out?' low':'');
+st.textContent=out?'Sin stock por ahora. Escríbenos y te avisamos cuando llegue.':'Disponible en talla '+curT;
 fxAdd.disabled=out;fxAdd.textContent=out?'Agotado':'Agregar a mi bolsa';
 $f('fxWaT').textContent=out?'Avísame por WhatsApp cuando llegue':'Pedir esta prenda por WhatsApp'}
 function dotState(){var w=fxS.clientWidth||1,i=Math.round(fxS.scrollLeft/w),n=fxS.children.length;
@@ -1046,13 +1164,13 @@ fxS.addEventListener('pointermove',function(e){var fig=e.target.closest('.fx-sl.
 $f('fxCo').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;curCol=+b.dataset.c;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$f('fxCn').textContent=cur.colores[curCol][0]});
 $f('fxT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;curT=b.dataset.t;sizeState()});
 fxG.onclick=function(){var v=fxGuide.hidden;fxGuide.hidden=!v;fxG.setAttribute('aria-expanded',v)};
-fxAdd.onclick=function(){if(!curT)return;addToCart(cur,curT,cur.colores[curCol][0]);fxAdd.classList.add('ok');fxAdd.textContent='Agregado a tu bolsa';setTimeout(function(){fxAdd.classList.remove('ok');sizeState()},1400)};
+fxAdd.onclick=function(){if(!curT||!vis(cur)||!(cur.stock[curT]>0))return;addToCart(cur,curT,cur.colores[curCol][0]);fxAdd.classList.add('ok');fxAdd.textContent='Agregado a tu bolsa';setTimeout(function(){fxAdd.classList.remove('ok');sizeState()},1400)};
 fxWa.onclick=function(){var x=cur,col=x.colores[curCol][0],msg;
 if(!total(x))msg='Hola Nativa, quiero que me avisen cuando llegue esta prenda:\n• '+x.n+' ('+x.cod+'), color '+col.toLowerCase()+'\n\n(Mensaje enviado desde la demo de nuByte)';
-else msg='Hola Nativa, quiero pedir esta prenda:\n• '+x.n+' ('+x.cod+')\n*Color:* '+col+'\n*Talla:* '+curT+'\n*Precio:* S/ '+x.p+'\n\n(Pedido enviado desde la demo de nuByte)';
+else msg='Hola Nativa, quiero pedir esta prenda:\n• '+x.n+' ('+x.cod+')\n*Color:* '+col+'\n*Talla:* '+curT+'\n*Precio:* '+soles(x.p)+'\n\n(Pedido enviado desde la demo de nuByte)';
 window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank')};
 $f('fxL').addEventListener('click',function(e){var b=e.target.closest('[data-look]');if(!b)return;fillFx(byId(b.dataset.look));$f('fxX').focus()});
-function openFx(id,from){var x=byId(id);if(!x)return;fillFx(x);
+function openFx(id,from){var x=byId(id);if(!vis(x))return;fillFx(x);
 if(fx.hidden){fxFrom=from||document.activeElement;fx.hidden=false;document.body.classList.add('lock');requestAnimationFrame(function(){fx.classList.add('on')});
 history.pushState({fx:1},'');fxHist=true;setTimeout(function(){$f('fxX').focus()},60)}}
 function closeFx(fromPop){if(fx.hidden)return;unzoom();fx.classList.remove('on');document.body.classList.remove('lock');
@@ -1117,6 +1235,23 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 /* respaldo: mostrar de inmediato lo que ya está en pantalla al cargar */
 function revealVisible(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')})}
 requestAnimationFrame(revealVisible);addEventListener('load',revealVisible);
+
+/* ===== leer la hoja de Google Sheets y cambiar el catálogo sin que se note ===== */
+var ultimaCarga=0;
+function firma(x){return [x.id,x.n,x.p,x.o,x.c,x.tag,x.hidden,x.tallas.join(),x.tallas.map(function(t){return x.stock[t]}).join(),x.fotos[0].id].join('|')}
+function aplicar(rows){var antes=P.map(firma).join('~'),nuevo=armar(rows);if(nuevo.map(firma).join('~')===antes)return;
+P=nuevo;pintado=true;drawGrid();drawGal();drawLook(lkCur);setupHS();
+if(!fx.hidden&&cur){var y=byId(cur.id),t=curT;if(!vis(y))closeFx(false);else{fillFx(y);if(t&&y.stock[t]>0){curT=t;sizeState()}}}
+syncCart()}
+function cargarHoja(){ultimaCarga=Date.now();
+var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},8000);
+fetch(csvPrueba||SHEET,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw Error('respuesta '+r.status);return r.text()}).then(function(t){
+clearTimeout(tm);var rows=leerHoja(t);if(!rows)throw Error('la hoja no tiene filas válidas');
+try{localStorage.setItem(CACHE,JSON.stringify({t:Date.now(),rows:rows}))}catch(e){}
+aplicar(rows)}).catch(function(e){clearTimeout(tm);console.warn('Catálogo: no se pudo leer la hoja ('+(e&&e.message)+'). Se muestra el último catálogo guardado.')})}
+cargarHoja();
+/* al volver a la pestaña después de 5 minutos, revisar si la hoja cambió */
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-ultimaCarga>3e5)cargarHoja()});
 </script>
 <script>
 if(/[?&]static/.test(location.search)){addEventListener('load',function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.cnt').forEach(function(e){var v=+e.dataset.to;e.textContent=(e.dataset.pre||'')+v.toLocaleString('es-PE')+(e.dataset.suf||'')})});document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'})}
