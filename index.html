@@ -30,6 +30,7 @@
 <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1920&q=60&auto=format" media="(min-width:561px)">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* colores 60/30/10: crema (60) · tinta y arena (30) · terracota solo en botones principales y ofertas (10) */
 :root{--ink:#1C1917;--mut:#6B635D;--bg:#FBF8F3;--sand:#F1EADF;--line:#E7DFD2;--acc:#B4532A;--acc2:#93421F;--ok:#3F6B4E;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html{overflow-x:hidden;scroll-behavior:smooth}
@@ -94,8 +95,9 @@ header.fix .cart-btn{background:var(--ink);color:#fff}
 .btn-d{background:var(--ink);color:#fff;box-shadow:0 12px 28px -12px rgba(28,25,23,.6)}
 .btn-d:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
 .btn-d:hover:before{transform:translateX(120%)}
-.btn-c{background:#fff;color:var(--ink);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
-.btn-c:hover{background:#F4C9A8}
+.btn-c{background:var(--acc);color:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.btn-c:hover{background:var(--acc2)}
+.btn-t{background:var(--acc);color:#fff;box-shadow:0 12px 28px -12px rgba(147,66,31,.6)}.btn-t:hover{background:var(--acc2)}
 .btn-g{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .btn-g:hover{background:#fff;color:var(--ink);border-color:#fff}
 .btn-l{background:#fff;border:1.5px solid var(--line);color:var(--ink)}.btn-l:hover{border-color:var(--ink)}
@@ -110,7 +112,7 @@ header.fix .cart-btn{background:var(--ink);color:#fff}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,15,12,.86) 0%,rgba(20,15,12,.62) 38%,rgba(20,15,12,.08) 70%),linear-gradient(0deg,rgba(20,15,12,.7) 0%,transparent 40%),linear-gradient(180deg,rgba(20,15,12,.5) 0%,transparent 22%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:64px}
-.kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
 .hero .kick{color:#F4C9A8}
 h1{font-size:clamp(46px,7.4vw,100px);line-height:.95;margin:0 0 24px;max-width:640px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 h1 em{color:#F4C9A8}
@@ -126,7 +128,7 @@ h1 em{color:#F4C9A8}
 .scroll-hint:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sh 1.8s infinite}
 @keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
-.ticker{background:var(--acc);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 0}
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 0}
 .ticker div{display:inline-block;animation:mq 28s linear infinite}
 .ticker span{margin:0 28px}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -135,7 +137,7 @@ section{padding:100px 0;scroll-margin-top:60px}
 .sand{background:var(--sand)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
 .h2{font-size:clamp(38px,5.4vw,68px);margin:0;line-height:.98}
-.h2 em{color:var(--acc)}
+.h2 em{color:inherit}
 .sub{color:var(--mut);font-size:16px;margin:12px 0 0;max-width:520px;line-height:1.65}
 
 /* categorías: bento */
@@ -206,16 +208,16 @@ section{padding:100px 0;scroll-margin-top:60px}
 .pd:hover .ph{box-shadow:0 22px 40px -26px rgba(28,25,23,.55)}
 .pd .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .pd:hover .ph img{transform:scale(1.06)}
-.pd .tag{position:absolute;left:12px;top:12px;background:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.pd .tag{position:absolute;left:12px;top:12px;background:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
 .pd .tag.sale{background:var(--acc);color:#fff}.tag.out{background:#1C1917;color:#fff}
-.pd .tag.t2{top:48px}.gi .tag.t2{top:52px}
+.pd .tag.t2{top:52px}.gi .tag.t2{top:52px}
 .nofoto{display:flex;align-items:center;justify-content:center;width:100%;height:100%;box-sizing:border-box;padding:12px;background:#E7E0D6;color:#6B625B;font-size:14px;font-weight:700;line-height:1.3;text-align:center;border-radius:inherit;overflow:hidden}
 .pd .ph .nofoto{border-radius:18px}.ci .nofoto{width:68px;height:84px;border-radius:10px;font-size:0;padding:0}.fx-sl .nofoto{font-size:20px}
 .vacio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 10px}
 .ci-aviso{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FEF3C7;color:#78350F;font-size:13px;font-weight:600;line-height:1.4}
-.stock{position:absolute;right:12px;top:12px;background:#B91C1C;color:#fff;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px}
+.stock{position:absolute;right:12px;top:12px;background:#B91C1C;color:#fff;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px}
 .isout .ph img{filter:grayscale(1);opacity:.6}.add[disabled]{background:#E7E5E4!important;color:#57534E!important;cursor:default}
-.save{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);margin-left:4px}
+.save{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);margin-left:4px}
 .pd .quick{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;padding:12px;transform:translateY(125%);transition:transform .4s var(--ease)}
 .pd:hover .quick,.pd:focus-within .quick{transform:none}
 .sizes{display:flex;gap:6px;margin-bottom:10px}
@@ -244,6 +246,12 @@ section{padding:100px 0;scroll-margin-top:60px}
 .lk.swap{animation:pop .45s var(--ease)}
 .lk-ph{margin:0;position:relative;border-radius:22px;overflow:hidden;background:#E6DDCF;aspect-ratio:4/5}
 .lk-ph img{width:100%;height:100%;object-fit:cover}
+.lk-set{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:8px;background:none;border-radius:0}
+.lk-set.n2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.lk-cell{padding:0;border:0;border-radius:18px;overflow:hidden;background:#E6DDCF;cursor:pointer;min-height:0}
+.lk-set.n3 .lk-cell:first-child{grid-row:span 2}
+.lk-cell img{transition:transform .6s var(--ease)}.lk-cell:hover img{transform:scale(1.05)}
+.lk-items .lk-th{display:none}.lk-items .lk-it{grid-template-columns:minmax(0,1fr)!important}
 .lk-ph figcaption{position:absolute;left:16px;bottom:16px;background:rgba(251,248,243,.94);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;line-height:1.35}
 .lk-ph figcaption span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .lk-side h3{margin:0;font-size:clamp(34px,4vw,48px);line-height:1}
@@ -264,21 +272,21 @@ section{padding:100px 0;scroll-margin-top:60px}
 .lk-sum{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:18px}
 .lk-sum .was{color:var(--mut);font-size:14px}.lk-sum .was s{margin-left:4px}
 .lk-sum .now{font-family:'Bodoni Moda',serif;font-size:40px;line-height:1}
-.lk-sum .sv{display:inline-block;margin-top:6px;background:var(--acc);color:#fff;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px}
-.lk-go{width:100%;margin-top:16px;background:var(--ink);color:#fff}
-.lk-go:hover{background:#000}
+.lk-sum .sv{display:inline-block;margin-top:6px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px}
+.lk-go{width:100%;margin-top:16px;background:var(--acc);color:#fff}
+.lk-go:hover{background:var(--acc2)}
 .lk-go[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 .lk-msg{min-height:22px;margin:10px 0 0;font-size:14.5px;font-weight:700;color:var(--acc2)}
 .lk-msg.ok{color:var(--ok)}
 .lk-note{margin:6px 0 0;font-size:12.5px;color:var(--mut)}
-.ci .lt{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2)}
+.ci .lt{display:block;margin-top:3px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2)}
 .ci-disc{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;margin:12px 0 0;border-radius:12px;background:#EAF1EC;color:var(--ok);font-size:14px;font-weight:700}
 .ci-disc span:last-child{white-space:nowrap}
 .ci-disc.off{background:var(--sand);color:var(--mut);font-weight:600}
 .steps{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
 .st{background:#fff;border-radius:22px;padding:28px;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
 .st:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(28,25,23,.5)}
-.st .n{font-family:'Bodoni Moda',serif;font-style:italic;font-size:54px;color:var(--acc);line-height:1}
+.st .n{font-family:'Bodoni Moda',serif;font-style:italic;font-size:54px;color:var(--ink);line-height:1}
 .st h3{margin:12px 0 6px;font-family:Manrope,sans-serif;font-weight:700;font-size:18px}
 .st p{margin:0;color:var(--mut);font-size:15px;line-height:1.6}
 .st.wide{grid-column:span 2}
@@ -298,7 +306,7 @@ section{padding:100px 0;scroll-margin-top:60px}
 .reviews{display:grid;gap:18px;grid-template-columns:1.25fr 1fr 1fr}
 .r{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease)}
 .r:hover{transform:translateY(-4px)}
-.r:first-child{background:var(--acc);border-color:var(--acc);color:#fff}
+.r:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
 .r:first-child p{font-family:'Bodoni Moda',serif;font-size:26px;line-height:1.25}
 .r:first-child small,.r:first-child .stars{color:#fff}
 .stars{color:#B7791F;letter-spacing:2px}
@@ -339,7 +347,8 @@ footer a{text-decoration:none;display:inline-block;padding:3px 0}footer a:hover{
 .qty button{position:relative;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
 .qty button:after{content:"";position:absolute;inset:-9px}
 .sizes button,.add{min-height:44px}
-.add.pick{display:none}
+.add.pick,.add.pick2{display:none}
+.mas-btn{display:none}
 .empty{text-align:center;color:var(--mut);padding:50px 10px}
 .empty b{display:block;font-family:'Bodoni Moda',serif;font-size:26px;color:var(--ink);margin-bottom:6px;font-weight:500}
 .df{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
@@ -507,7 +516,9 @@ section{padding:68px 0}
 .gi:nth-child(even){margin-top:0}
 .gi .quick{flex-direction:column}.gi .add{width:100%;min-height:46px}
 .pd .ph{margin-bottom:54px}
-.pd .quick .sizes,.pd .quick .add:not(.pick){display:none}.pd .quick .pick{display:block;background:var(--ink)}
+.pd .ph{margin-bottom:0}.pd .quick{display:none}
+#grid.corto .pd.extra{display:none}.mas-btn:not([hidden]){display:flex;width:100%;margin-top:22px}
+.pd .pick2{display:block;margin-top:2px;background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 .hs-intro{width:72vw;padding-right:0}
 .hs-pin{padding:70px 0 60px}
 .look .imgs img{height:240px}.look .imgs img:nth-child(2){margin-top:40px}
@@ -520,7 +531,7 @@ html{scroll-behavior:auto}
 .rv{opacity:1;transform:none}
 }
 .i{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.i.s{width:15px;height:15px;vertical-align:-2px;margin-right:2px}
-.info .ic .i{width:24px;height:24px}.info .ic .i,.trust b .i{color:var(--acc)}.sub .i.s{color:#B7791F}.ticker .i{width:14px;height:14px;vertical-align:-2px}.toast:after,#fxAdd.ok:after{content:"";display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.info .ic .i{width:24px;height:24px}.info .ic .i,.trust b .i{color:var(--ink)}.sub .i.s{color:#B7791F}.ticker .i{width:14px;height:14px;vertical-align:-2px}.toast:after,#fxAdd.ok:after{content:"";display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
 .lr{border:0;border-radius:22px;padding:30px 26px 24px;max-width:min(420px,calc(100vw - 40px));background:#FBF8F3;color:#1C1917;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);text-align:center}.lr::backdrop{background:rgba(10,12,14,.6)}.lr .ico{width:54px;height:54px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:color-mix(in srgb,#B4532A 14%,transparent);color:#B4532A}.lr .ico .i{width:26px;height:26px}.lr h3{margin:0 0 8px;font-size:21px;line-height:1.25;color:#1C1917}.lr p{margin:0 0 20px;font-size:16px;line-height:1.55;opacity:.85}.lr button{min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#B4532A;color:#fff;font:inherit;font-weight:700;cursor:pointer}.lr button:focus-visible{outline:3px solid #B4532A;outline-offset:3px}@media (prefers-reduced-motion:no-preference){.lr[open]{animation:lrIn .25s cubic-bezier(.2,.8,.2,1)}@keyframes lrIn{from{opacity:0;transform:translateY(12px) scale(.97)}}}
 </style>
 </head>
@@ -532,7 +543,7 @@ html{scroll-behavior:auto}
 <header id="hd">
 <div class="wrap nav">
 <a class="logo" href="/" aria-label="Nativa, inicio">nativa<b>.</b></a>
-<nav class="links" aria-label="Secciones"><a href="#coleccion">Colección</a><a href="#looks">Looks</a><a href="#categorias">Categorías</a><a href="#catalogo">Catálogo</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a></nav>
+<nav class="links" aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#looks">Looks</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a></nav>
 <div class="acts">
 <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Mi bolsa <span class="n" id="cartN">0</span></button>
 <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -540,7 +551,7 @@ html{scroll-behavior:auto}
 </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menú" hidden>
-<a href="#coleccion">Colección</a><a href="#looks">Arma el look</a><a href="#categorias">Categorías</a><a href="#catalogo">Catálogo</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a>
+<a href="#catalogo">Catálogo</a><a href="#looks">Arma el look</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a>
 <p>Pide por WhatsApp · Delivery en Huánuco</p>
 </nav>
 
@@ -565,30 +576,14 @@ html{scroll-behavior:auto}
 
 <div class="ticker" aria-hidden="true"><div><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Delivery GRATIS en Huánuco desde S/ 150</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Paga con Yape o Plin</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Cambios hasta 7 días</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Separa tu prenda por 24 h</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Delivery GRATIS en Huánuco desde S/ 150</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Paga con Yape o Plin</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Cambios hasta 7 días</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg> Separa tu prenda por 24 h</span></div></div>
 
-<section id="categorias">
+<section id="catalogo">
 <div class="wrap">
-<div class="head"><div><span class="kick rv">Categorías</span><h2 class="h2 rv d1">Encuentra tu <em>estilo</em></h2></div></div>
-<div class="cats">
-<a class="cat c1 rv" href="#catalogo" data-go="mujer"><img loading="lazy" src="https://images.unsplash.com/photo-1547069553-12f23c839aaa?w=900&q=65&auto=format" alt="Ropa de mujer"><span>Mujer<small>Blusas, chompas, conjuntos</small></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-<a class="cat c2 rv d1" href="#catalogo" data-go="hombre"><img loading="lazy" src="https://images.unsplash.com/photo-1586231912972-d0970f9ce787?w=800&q=58&auto=format" alt="Ropa de hombre"><span>Hombre<small>Camisas, polos, casacas</small></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-<a class="cat rv d2" href="#catalogo" data-go="basicos"><img loading="lazy" src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=600&q=65&auto=format" alt="Polos y prendas básicas"><span>Básicos<small>Polos y esenciales</small></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-<a class="cat rv d3" href="#catalogo" data-go="oferta"><img loading="lazy" src="https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?w=600&q=65&auto=format" alt="Chompas de colores en oferta"><span>Ofertas<small>Hasta -30%</small></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+<div class="head">
+<div><span class="kick rv">Catálogo</span><h2 class="h2 rv d1">Lo más vendido</h2><p class="sub rv d2">Toca una prenda, elige tu talla y agrégala a tu bolsa.</p></div>
+<div class="filters rv d2" id="filters"><button class="on" data-f="todo">Todo</button><button data-f="mujer">Mujer</button><button data-f="hombre">Hombre</button><button data-f="basicos">Básicos</button><button data-f="oferta">Ofertas</button></div>
 </div>
-</div>
-</section>
-
-<section class="hs" id="coleccion" aria-label="Colección de temporada">
-<div class="hs-pin">
-<div class="hs-track" id="track">
-<div class="hs-intro">
-<span class="kick">Nueva temporada</span>
-<h2 class="h2">La colección, <em style="color:#F4C9A8">prenda a prenda</em></h2>
-<p>Lo nuevo de Nativa en un recorrido. Elige tu talla y agrégala a tu bolsa sin salir de aquí.</p>
-<span class="swipe">Desliza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-<!-- tarjetas generadas desde el catálogo -->
-</div>
-<div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div>
+<div class="grid" id="grid"></div>
+<button class="btn btn-l mas-btn" type="button" id="masBtn" hidden>Ver todo el catálogo</button>
 </div>
 </section>
 
@@ -600,17 +595,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<section id="catalogo">
-<div class="wrap">
-<div class="head">
-<div><span class="kick rv">Catálogo</span><h2 class="h2 rv d1">Lo más vendido</h2><p class="sub rv d2">Toca una prenda, elige tu talla y agrégala a tu bolsa.</p></div>
-<div class="filters rv d2" id="filters"><button class="on" data-f="todo">Todo</button><button data-f="mujer">Mujer</button><button data-f="hombre">Hombre</button><button data-f="basicos">Básicos</button><button data-f="oferta">Ofertas</button></div>
-</div>
-<div class="grid" id="grid"></div>
-</div>
-</section>
-
-<section id="comprar" class="sand">
+<section id="comprar">
 <div class="wrap">
 <div class="head"><div><span class="kick rv">Fácil y rápido</span><h2 class="h2 rv d1">Cómo comprar</h2></div></div>
 <div class="steps">
@@ -620,21 +605,6 @@ html{scroll-behavior:auto}
 <div class="st wide rv d3"><div class="n">04</div><h3>Recíbelo en casa</h3><p>Delivery gratis en Huánuco desde S/ 150, o recojo en tienda.</p></div>
 </div>
 <div class="trust rv"><span><b><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg> Cambios en 7 días</b>Talla o color, con la etiqueta puesta</span><span><b><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg> Pago seguro</b>Yape, Plin, transferencia o efectivo</span><span><b><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg> Separa por 24 h</b>Te guardamos la prenda sin pagar</span><span><b><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Libro de reclamaciones</b>Disponible en tienda</span></div>
-</div>
-</section>
-
-<section>
-<div class="wrap look">
-<div class="imgs rv">
-<img loading="lazy" src="https://images.unsplash.com/photo-1761167474127-1c6e596ecea6?w=600&q=70&auto=format" alt="Look urbano">
-<img loading="lazy" src="https://images.unsplash.com/photo-1762743412345-a31d94cd5a88?w=600&q=70&auto=format" alt="Look con casaca">
-</div>
-<div>
-<span class="kick rv">Lookbook</span>
-<blockquote class="rv d1">“Ropa cómoda, de buena calidad y a precio justo, pensada para el clima de Huánuco.”</blockquote>
-<p class="sub rv d2" style="margin-bottom:26px">Cada semana llegan prendas nuevas. Síguenos para ver los nuevos ingresos antes que nadie.</p>
-<a class="btn btn-d rv d3" href="#looks">Comprar el look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div>
 </div>
 </section>
 
@@ -670,7 +640,7 @@ html{scroll-behavior:auto}
 <div class="wrap">
 <div class="cols">
 <div><h4>nativa.</h4>Tienda de ropa en Huánuco.<br>Ropa que va contigo.</div>
-<div><h4>Comprar</h4><a href="#catalogo">Catálogo</a><br><a href="#categorias">Categorías</a><br><a href="#comprar">Cómo comprar</a></div>
+<div><h4>Comprar</h4><a href="#catalogo">Catálogo</a><br><a href="#looks">Arma el look</a><br><a href="#comprar">Cómo comprar</a></div>
 <div><h4>Horario</h4>Lun–Sáb: 10 a. m. – 9 p. m.<br>Dom: 11 a. m. – 6 p. m.</div>
 <div><h4>Contacto</h4>Jr. Ejemplo 654, Huánuco<br>WhatsApp 999 999 999</div>
 </div>
@@ -722,7 +692,7 @@ html{scroll-behavior:auto}
 </div>
 <p class="fx-model" id="fxM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 22l4-7 4 7M7 11h10"/></svg><span></span></p>
 <div class="fx-acts">
-<button class="btn btn-d" id="fxAdd">Agregar a mi bolsa</button>
+<button class="btn btn-t" id="fxAdd">Agregar a mi bolsa</button>
 <button class="btn btn-wa" id="fxWa"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3z"/></svg><span id="fxWaT">Pedir esta prenda por WhatsApp</span></button>
 </div>
 <dl class="fx-det" id="fxDet"></dl>
@@ -785,15 +755,15 @@ var P=[
  look:[3,15]},
 {id:5,cod:'NAT-005',n:'Camisa blanca clásica',c:'hombre',p:69,
  colores:[['Blanco','#FFFFFF'],['Celeste','#BFDBFE']],
- fotos:[{id:'1604506847073-4a8e18e07d92',v:'Frente'},{id:'1576417677416-6ca3adfb5435',v:'Espalda'},{id:'1604506847073-4a8e18e07d92',v:'Detalle',zoom:[.4,.35]}],
+ fotos:[{id:'1612541122840-bf7071c968a2',v:'Puesta'},{id:'1603252109612-24fa03d145c8',v:'Cuello'},{id:'1612541122840-bf7071c968a2',v:'Detalle',zoom:[.5,.3]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[100,72,62],M:[106,74,63],L:[112,76,64],XL:[118,78,65]},stock:{S:4,M:5,L:2,XL:3},
  modelo:'',
  desc:'Camisa de manga larga con cuello clásico y botones nacarados. Va igual con jean o con terno.',
  material:'100 % algodón popelina',calce:'Slim',cuidado:'Lavar en máquina a 30 °C. Planchar con la plancha tibia.',
  look:[14,2]},
 {id:6,cod:'NAT-006',n:'Polo oversize',c:'basicos',p:39,
- colores:[['Verde salvia','#8FA58F'],['Negro','#1C1917'],['Arena','#D6CDBF']],
- fotos:[{id:'1523381294911-8d3cead13475',v:'Frente'},{id:'1789110520733-ff019cdee043',v:'Espalda'},{id:'1523381294911-8d3cead13475',v:'Detalle',zoom:[.55,.6]}],
+ colores:[['Verde oliva','#6B6B4A'],['Negro','#1C1917'],['Arena','#D6CDBF']],
+ fotos:[{id:'1566496895609-ee140c9796cf',v:'Frente'},{id:'1789110520733-ff019cdee043',v:'Espalda'},{id:'1566496895609-ee140c9796cf',v:'Detalle',zoom:[.5,.5]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[112,70,24],M:[118,72,25],L:[124,74,26],XL:[130,76,27]},stock:{S:5,M:6,L:4,XL:3},
  modelo:'La modelo mide 1.65 m y usa talla S',
  desc:'Polo de hombros caídos y tela gruesa que cae bonito. Pídelo en tu talla de siempre para el efecto holgado.',
@@ -801,7 +771,7 @@ var P=[
  look:[15,12]},
 {id:7,cod:'NAT-007',n:'Chompas de colores',c:'oferta',p:62,o:89,tag:'-30%',sale:1,
  colores:[['Rojo','#DC2626'],['Azul','#2563EB'],['Mostaza','#F59E0B']],
- fotos:[{id:'1582719188393-bb71ca45dbb9',v:'Frente'},{id:'1536992266094-82847e1fd431',v:'Otra vista'},{id:'1582719188393-bb71ca45dbb9',v:'Detalle',zoom:[.5,.55]}],
+ fotos:[{id:'1636378182489-7ae32027df88',v:'Colores'},{id:'1636378182489-7ae32027df88',v:'Detalle del tejido',zoom:[.5,.5]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[100,62,58],M:[106,64,59],L:[112,66,60],XL:[118,68,61]},stock:{S:1,M:0,L:0,XL:0},
  modelo:'',
  desc:'Chompa tejida de punto grueso, ideal para las noches de Huánuco. Últimas unidades de la temporada.',
@@ -816,8 +786,8 @@ var P=[
  material:'100 % nailon por fuera, relleno de poliéster',calce:'Regular',cuidado:'Lavar a mano en agua fría. No planchar.',
  look:[14,3]},
 {id:9,cod:'NAT-009',n:'Blusa estampada',c:'mujer',p:59,
- colores:[['Crema','#F5E1D3'],['Azul noche','#1E3A8A']],
- fotos:[{id:'1612423284934-2850a4ea6b0f',v:'Frente'},{id:'1779743889886-3afb33a07f82',v:'Espalda'},{id:'1612423284934-2850a4ea6b0f',v:'Detalle',zoom:[.55,.5]}],
+ colores:[['Negro con flores','#1C1917'],['Crema','#F5E1D3']],
+ fotos:[{id:'1763719161785-b6716eb6362b',v:'Frente'},{id:'1763719161785-b6716eb6362b',v:'Detalle del estampado',zoom:[.5,.75]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[92,60,58],M:[96,62,59],L:[100,64,60],XL:[106,66,61]},stock:{S:4,M:3,L:2,XL:0},
  modelo:'La modelo mide 1.65 m y usa talla S',
  desc:'Blusa fluida de manga larga con estampado floral. Fresca para el día y elegante para salir.',
@@ -856,8 +826,8 @@ var P=[
  material:'55 % lino, 45 % algodón',calce:'Regular',cuidado:'Lavar a mano en agua fría. Planchar con vapor.',
  look:[9,6]},
 {id:14,cod:'NAT-014',n:'Pantalón cargo',c:'hombre',p:115,
- colores:[['Verde militar','#5B6142'],['Gris','#6B7280']],
- fotos:[{id:'1766575694179-e159f786d2e3',v:'Frente'},{id:'1766575696324-5b65330f23c2',v:'Espalda'},{id:'1766575694179-e159f786d2e3',v:'Detalle',zoom:[.5,.68]}],
+ colores:[['Gris oscuro','#3F3F46'],['Verde militar','#5B6142']],
+ fotos:[{id:'1548883354-7622d03aca27',v:'Puesto'},{id:'1548883354-7622d03aca27',v:'Bolsillo lateral',zoom:[.35,.45]}],
  tipo:'pant',tallas:['28','30','32','34'],medidas:{'28':[74,98,102],'30':[79,103,103],'32':[84,108,104],'34':[89,113,105]},stock:{'28':3,'30':2,'32':5,'34':1},
  modelo:'El modelo mide 1.75 m y usa talla 30',
  desc:'Pantalón con bolsillos laterales y basta con jareta para ajustarlo al tobillo.',
@@ -989,7 +959,7 @@ var g=document.getElementById('grid'),pintado=false;
 function cardHTML(x){var out=!total(x),id=esc(x.id),n=esc(x.n);
 return '<div class="pd rv'+(out?' isout':'')+'" data-c="'+esc(x.c)+'">'+phHTML(x,600)+tagsHTML(x)+
 '<div class="quick">'+sizesHTML(x)+'<button class="add pick" type="button" data-open="'+id+'">'+(out?'Ver prenda':'Elegir talla')+'</button>'+(out?'<button class="add" type="button" data-open="'+id+'">Avísame cuando llegue</button>':'<button class="add" type="button" data-id="'+id+'">Agregar a mi bolsa</button>')+'</div></div>'+
-'<h3><button class="nm" type="button" data-open="'+id+'">'+n+'</button></h3><div class="pr">'+priceHTML(x)+'</div><div class="colors">'+x.colores.map(function(c){return '<i style="background:'+esc(c[1])+'" title="'+esc(c[0])+'"></i>'}).join('')+'</div></div>'}
+'<h3><button class="nm" type="button" data-open="'+id+'">'+n+'</button></h3><div class="pr">'+priceHTML(x)+'</div><div class="colors">'+x.colores.map(function(c){return '<i style="background:'+esc(c[1])+'" title="'+esc(c[0])+'"></i>'}).join('')+'</div><button class="add pick2" type="button" data-open="'+id+'">'+(out?'Ver prenda':'Elegir talla')+'</button></div>'}
 function drawGrid(){var on=document.querySelector('#filters .on'),f=on?on.dataset.f:'todo',vs=P.filter(vis);
 g.innerHTML=vs.length?vs.map(cardHTML).join(''):'<p class="vacio">Estamos renovando el catálogo. Escríbenos por WhatsApp y te contamos qué prendas hay.</p>';
 g.querySelectorAll('.pd').forEach(function(p){if(pintado)p.classList.add('in');p.classList.toggle('hide',f!=='todo'&&p.dataset.c!==f)})}
@@ -1019,7 +989,7 @@ lkTabs.innerHTML=LOOKS.map(function(L,i){return '<button type="button" role="tab
 function drawLook(L,anim){lkCur=L;
 var f=byId(L.foto),sum=lookSum(L),sv=lookSave(L),agot=L.items.some(function(it){var x=byId(it[0]);return !vis(x)||!total(x)});
 lkPanel.setAttribute('aria-labelledby','lkt-'+L.k);
-lkPanel.innerHTML='<figure class="lk-ph">'+imgTag(f.fotos[0],900,'alt="Look '+L.n+': '+esc(f.n)+'" loading="lazy"','Look '+L.n)+'<figcaption><span>Look '+L.n+'</span>'+L.items.length+' prendas · '+soles(sum-sv)+'</figcaption></figure>'+
+lkPanel.innerHTML='<figure class="lk-ph lk-set n'+L.items.length+'">'+L.items.map(function(it,k){var y=byId(it[0]);return '<button type="button" class="lk-cell"'+(vis(y)?' data-open="'+esc(y.id)+'"':'')+' aria-label="'+esc(y.n)+'">'+imgTag(y.fotos[0],k?500:800,'alt="" loading="lazy"',y.n)+'</button>'}).join('')+'<figcaption><span>Look '+L.n+'</span>'+L.items.length+' prendas · '+soles(sum-sv)+'</figcaption></figure>'+
 '<div class="lk-side"><h3>'+L.n+'</h3><p class="lk-d">'+L.d+'</p><p class="lk-lb">Prendas del look</p><ol class="lk-items">'+
 L.items.map(function(it){var x=byId(it[0]),col=x.colores[it[1]][0],nv=!vis(x),out=nv||!total(x),th=imgTag(x.fotos[0],200,'alt="" loading="lazy"');
 return '<li class="lk-it" data-id="'+esc(x.id)+'" data-col="'+it[1]+'">'+(nv?'<span class="lk-th">'+th+'</span>':'<button type="button" class="lk-th" data-open="'+esc(x.id)+'" aria-label="Ver ficha de '+esc(x.n)+'">'+th+'</button>')+'<div><div class="top"><b>'+esc(x.n)+'</b><span class="pz">'+soles(x.p)+'</span></div><small>'+(nv?'No disponible por ahora':out?'Agotada por ahora':'Color '+col.toLowerCase()+' · elige tu talla')+'</small>'+
@@ -1049,7 +1019,7 @@ drawLook(LOOKS[0]);
 
 /* galería de temporada: mismas prendas del catálogo */
 var tr=document.getElementById('track');
-function drawGal(){var k=0,h='';
+function drawGal(){if(!tr)return;var k=0,h='';
 GALERIA.map(byId).filter(vis).forEach(function(x){k++;var out=!total(x);
 h+='<article class="gi">'+phHTML(x,700)+tagsHTML(x)+'<span class="num" aria-hidden="true">'+(k<10?'0':'')+k+'</span></div><h3><button class="nm" type="button" data-open="'+esc(x.id)+'">'+esc(x.n)+'</button></h3><div class="pr">'+soles(x.p)+(pct(x)?' <s>'+soles(x.o)+'</s>':'')+'</div><div class="quick">'+sizesHTML(x)+(out?'<button class="add" type="button" data-open="'+esc(x.id)+'">Ver prenda</button>':'<button class="add" type="button" data-id="'+esc(x.id)+'" aria-label="Agregar '+esc(x.n)+' a mi bolsa">Agregar</button>')+'</div></article>'});
 tr.innerHTML=h+'<div class="hs-end"><b>¿Buscas algo más?</b><a class="btn btn-c" href="#catalogo">Ver todo el catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>'}
@@ -1207,21 +1177,21 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bg.getAttri
 addEventListener('resize',function(){if(innerWidth>960&&bg.getAttribute('aria-expanded')==='true')menu(false)});
 
 /* galería horizontal: en escritorio con mouse avanza con el scroll; en celular se desliza solo con el dedo */
-var hs=document.getElementById('coleccion'),pin=hs.querySelector('.hs-pin'),hsBar=document.getElementById('hsBar');
+var hs=document.getElementById('coleccion'),pin=hs&&hs.querySelector('.hs-pin'),hsBar=document.getElementById('hsBar');
 var mqPin=matchMedia('(min-width:961px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 var dist=0;
-function setupHS(){
+function setupHS(){if(!hs)return;
 if(mqPin.matches){hs.classList.add('pin');tr.style.transform='';dist=Math.max(0,tr.scrollWidth-innerWidth);hs.style.height=(dist+innerHeight)+'px'}
 else{hs.classList.remove('pin');hs.style.height='';tr.style.transform='';dist=0}
 moveHS()}
-function moveHS(){
+function moveHS(){if(!hs)return;
 var p;
 if(hs.classList.contains('pin')){var r=hs.getBoundingClientRect();p=Math.min(1,Math.max(0,-r.top/(dist||1)));tr.style.transform='translate3d('+(-p*dist)+'px,0,0)'}
 else{var m=tr.scrollWidth-tr.clientWidth;p=m>0?tr.scrollLeft/m:0}
 hsBar.style.transform='scaleX('+p+')'}
-tr.addEventListener('scroll',moveHS,{passive:true});
+if(tr)tr.addEventListener('scroll',moveHS,{passive:true});
 /* con teclado: si el foco entra a una tarjeta, llevar la página hasta ella */
-tr.addEventListener('focusin',function(e){if(!hs.classList.contains('pin'))return;pin.scrollLeft=0;var c=e.target.closest('.gi,.hs-end');if(!c)return;var target=Math.min(dist,Math.max(0,c.offsetLeft-80));scrollTo({top:hs.offsetTop+target,behavior:'auto'})});
+if(tr)tr.addEventListener('focusin',function(e){if(!hs.classList.contains('pin'))return;pin.scrollLeft=0;var c=e.target.closest('.gi,.hs-end');if(!c)return;var target=Math.min(dist,Math.max(0,c.offsetLeft-80));scrollTo({top:hs.offsetTop+target,behavior:'auto'})});
 (mqPin.addEventListener?mqPin.addEventListener('change',setupHS):mqPin.addListener(setupHS));
 
 var ticking=false;
@@ -1255,6 +1225,15 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 </script>
 <script>
 if(/[?&]static/.test(location.search)){addEventListener('load',function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.cnt').forEach(function(e){var v=+e.dataset.to;e.textContent=(e.dataset.pre||'')+v.toLocaleString('es-PE')+(e.dataset.suf||'')})});document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'})}
+/* celular: el catálogo muestra 6 prendas y un botón para ver todas (solo cambia cómo se ve) */
+(function(){var g=document.getElementById('grid'),b=document.getElementById('masBtn'),m=matchMedia('(max-width:560px)'),abierto=false;
+function corto(){var f=document.querySelector('#filters .on'),todo=!f||f.dataset.f==='todo',vs=[].slice.call(g.querySelectorAll('.pd:not(.hide)'));
+g.querySelectorAll('.pd').forEach(function(p){p.classList.remove('extra')});vs.slice(6).forEach(function(p){p.classList.add('extra')});
+var on=m.matches&&todo&&!abierto&&vs.length>6;g.classList.toggle('corto',on);b.hidden=!on;b.textContent='Ver las '+vs.length+' prendas'}
+b.addEventListener('click',function(){abierto=true;corto()});
+new MutationObserver(corto).observe(g,{childList:true});
+document.getElementById('filters').addEventListener('click',function(){setTimeout(corto,0)});
+(m.addEventListener?m.addEventListener('change',corto):m.addListener(corto));corto()})();
 /* Libro de reclamaciones: aviso de demo */
 document.addEventListener('click',function(e){var a=e.target.closest('[data-lr]');if(!a)return;e.preventDefault();var lr=document.getElementById('libro-de-reclamaciones');if(lr.showModal)lr.showModal();else alert(lr.querySelector('p').textContent)});
 document.addEventListener('click',function(e){if(e.target.id==='libro-de-reclamaciones')e.target.close()});
