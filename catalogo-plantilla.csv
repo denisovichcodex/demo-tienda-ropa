@@ -6,14 +6,14 @@ NAT-004,Conjunto urbano,129,159,mujer,"S,M,L,XL",XL,https://images.unsplash.com/
 NAT-005,Camisa blanca clásica,69,,hombre,"S,M,L,XL",,https://images.unsplash.com/photo-1612541122840-bf7071c968a2,si,,50,
 NAT-006,Polo oversize,39,,basicos,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/polo-negro.webp,si,,60,3
 NAT-007,Chompas de colores,62,89,oferta,"S,M,L,XL","M,L,XL",https://nativa-demo.vercel.app/looks/nat-007-modelo.webp,si,,70,
-NAT-008,Casaca roja con gorro,139,,hombre,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/nat-008-gancho.webp,si,Nuevo,80,2
+NAT-008,Casaca roja con gorro,139,,hombre,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/nat-008-modelo.webp,si,Nuevo,80,2
 NAT-009,Blusa estampada,59,,mujer,"S,M,L,XL",XL,https://images.unsplash.com/photo-1763719161785-b6716eb6362b,si,,90,
-NAT-010,Pack casual,99,139,oferta,"S,M,L,XL",,https://images.unsplash.com/photo-1556905055-8f358a7a47b2,si,,100,
-NAT-011,Camisas de colores,65,,hombre,"S,M,L,XL","S,M,L,XL",https://nativa-demo.vercel.app/looks/nat-011-modelo.webp,no,,110,
-NAT-012,Jean wide leg celeste,119,,mujer,"26,28,30,32",,https://images.unsplash.com/photo-1683126257977-5142e52acc7e,si,Nuevo,120,1 y 4
+NAT-010,Pack casual,99,139,oferta,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/nat-010-modelo.webp,si,,100,
+NAT-011,Camisa celeste,65,,hombre,"S,M,L,XL","S,M,L,XL",https://nativa-demo.vercel.app/looks/nat-011-modelo.webp,si,,110,
+NAT-012,Jean wide leg celeste,119,,mujer,"26,28,30,32",,https://nativa-demo.vercel.app/looks/nat-012-modelo.webp,si,Nuevo,120,1 y 4
 NAT-013,Pantalón palazzo verde,89,,mujer,"S,M,L,XL",L,https://images.unsplash.com/photo-1687825515654-23620796760c,si,,130,
 NAT-014,Pantalón cargo,115,,hombre,"28,30,32,34",,https://images.unsplash.com/photo-1548883354-7622d03aca27,si,,140,
 NAT-015,Jogger básico gris,55,,basicos,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/nat-015-modelo.webp,si,,150,
-NAT-016,Chompa tejida marrón,85,,mujer,"S,M,L,XL",,https://images.unsplash.com/photo-1773747310662-e7cc9e681226,si,,160,4
+NAT-016,Chompa tejida marrón,85,,mujer,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/nat-016-modelo.webp,si,,160,4
 NAT-017,Polerón gris con capucha,99,,hombre,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/poleron-gris.webp,si,,170,1
 NAT-018,Jogger negro,59,,basicos,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/jogger-negro.webp,si,,180,2 y 3
