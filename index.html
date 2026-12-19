@@ -921,6 +921,7 @@ body{line-height:1.5}
    - colores: [nombre, color en hexadecimal].
    - fotos: id de la foto en Unsplash o una dirección completa (https://...).
      v = qué muestra la foto. zoom = [x, y] recorta un detalle de esa foto.
+   - vieja: foto principal que ya se cambió. Si la hoja todavía la tiene, se usan las fotos de esta lista.
    - tipo: 'sup' (polos, blusas, casacas, chompas: pecho, largo, manga)
            'pant' (pantalones: cintura, cadera, largo).
    - medidas: centímetros por talla, en el orden de la guía.
@@ -950,7 +951,7 @@ var P=[
  look:[3,14]},
 {id:3,cod:'NAT-003',n:'Polo básico blanco',c:'basicos',p:35,tag:'Top ventas',
  colores:[['Blanco','#FFFFFF'],['Negro','#1C1917'],['Gris','#9CA3AF']],
- fotos:[{id:'1467043237213-65f2da53396f',v:'Frente'},{id:'1789110520079-c2714bd40d42',v:'Espalda'},{id:'1467043237213-65f2da53396f',v:'Detalle',zoom:[.62,.3]}],
+ fotos:[{id:'looks/nat-003-modelo.webp',v:'Puesto'},{id:'looks/nat-003-gancho.webp',v:'En gancho'}],vieja:'1467043237213-65f2da53396f',
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[94,68,19],M:[100,70,20],L:[106,72,21],XL:[112,74,22]},stock:{S:6,M:3,L:8,XL:2},
  modelo:'',
  desc:'El polo que combina con todo: cuello redondo reforzado y tela suave que no se transparenta.',
@@ -966,7 +967,7 @@ var P=[
  look:[3,15]},
 {id:5,cod:'NAT-005',n:'Camisa blanca clásica',c:'hombre',p:69,
  colores:[['Blanco','#FFFFFF'],['Celeste','#BFDBFE']],
- fotos:[{id:'1612541122840-bf7071c968a2',v:'Puesta'},{id:'1603252109612-24fa03d145c8',v:'Cuello'},{id:'1612541122840-bf7071c968a2',v:'Detalle',zoom:[.5,.3]}],
+ fotos:[{id:'1612541122840-bf7071c968a2',v:'Puesta'},{id:'1612541122840-bf7071c968a2',v:'Detalle',zoom:[.5,.3]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[100,72,62],M:[106,74,63],L:[112,76,64],XL:[118,78,65]},stock:{S:4,M:5,L:2,XL:3},
  modelo:'',
  desc:'Camisa de manga larga con cuello clásico y botones nacarados. Va igual con jean o con terno.',
@@ -981,8 +982,8 @@ var P=[
  material:'100 % algodón jersey',calce:'Oversize',cuidado:'Lavar al revés en agua fría. Secar a la sombra.',
  look:[15,12]},
 {id:7,cod:'NAT-007',n:'Chompas de colores',c:'oferta',p:62,o:89,tag:'-30%',sale:1,
- colores:[['Rojo','#DC2626'],['Azul','#2563EB'],['Mostaza','#F59E0B']],
- fotos:[{id:'1636378182489-7ae32027df88',v:'Colores'},{id:'1636378182489-7ae32027df88',v:'Detalle del tejido',zoom:[.5,.5]}],
+ colores:[['Mostaza','#F59E0B'],['Rojo','#DC2626'],['Azul','#2563EB']],
+ fotos:[{id:'looks/nat-007-modelo.webp',v:'Puesta'},{id:'looks/nat-007-gancho.webp',v:'En gancho'}],vieja:'1636378182489-7ae32027df88',
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[100,62,58],M:[106,64,59],L:[112,66,60],XL:[118,68,61]},stock:{S:1,M:0,L:0,XL:0},
  modelo:'',
  desc:'Chompa tejida de punto grueso, ideal para las noches de Huánuco. Últimas unidades de la temporada.',
@@ -990,9 +991,9 @@ var P=[
  look:[12,16]},
 {id:8,cod:'NAT-008',n:'Casaca roja con gorro',c:'hombre',p:139,tag:'Nuevo',
  colores:[['Rojo','#B91C1C']],
- fotos:[{id:'1762743412345-a31d94cd5a88',v:'Frente'},{id:'1762743412345-a31d94cd5a88',v:'Detalle',zoom:[.45,.42]}],
+ fotos:[{id:'looks/nat-008-gancho.webp',v:'En gancho'}],vieja:'1762743412345-a31d94cd5a88',
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[108,68,64],M:[114,70,65],L:[120,72,66],XL:[126,74,67]},stock:{S:2,M:3,L:1,XL:2},
- modelo:'El modelo mide 1.75 m y usa talla L',
+ modelo:'',
  desc:'Casaca acolchada con capucha, cierre doble y puños ajustables. Liviana pero abrigadora.',
  material:'100 % nailon por fuera, relleno de poliéster',calce:'Regular',cuidado:'Lavar a mano en agua fría. No planchar.',
  look:[14,3]},
@@ -1009,12 +1010,12 @@ var P=[
  fotos:[{id:'1556905055-8f358a7a47b2',v:'Frente'},{id:'1556905055-8f358a7a47b2',v:'Detalle',zoom:[.35,.5]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[104,62,57],M:[110,64,58],L:[116,66,59],XL:[122,68,60]},stock:{S:3,M:2,L:2,XL:1},
  modelo:'La modelo mide 1.65 m y usa talla M',
- desc:'Chompa de cuello alto y jean en un pack con precio especial. Las medidas de la guía son de la chompa.',
+ desc:'Chompa de cuello alto y jean celeste corte recto en un pack con precio especial. Las medidas de la guía son de la chompa.',
  material:'Chompa: 100 % acrílico. Jean: 98 % algodón, 2 % elastano',calce:'Regular',cuidado:'Lavar por separado en agua fría. Secar a la sombra.',
  look:[3,6]},
 {id:11,cod:'NAT-011',n:'Camisas de colores',c:'hombre',p:65,
  colores:[['Mostaza','#F59E0B'],['Verde','#10B981'],['Azul','#3B82F6']],
- fotos:[{id:'1532453288672-3a27e9be9efd',v:'Frente'},{id:'1775452455311-843e65da6c90',v:'Espalda'},{id:'1532453288672-3a27e9be9efd',v:'Detalle',zoom:[.55,.45]}],
+ fotos:[{id:'looks/nat-011-modelo.webp',v:'Puesta'},{id:'looks/nat-011-gancho.webp',v:'En gancho'}],vieja:'1532453288672-3a27e9be9efd',
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[102,72,24],M:[108,74,25],L:[114,76,26],XL:[120,78,27]},stock:{S:0,M:0,L:0,XL:0},
  modelo:'',
  desc:'Camisa de manga corta en colores vivos, perfecta para el calor de mediodía.',
@@ -1046,9 +1047,9 @@ var P=[
  look:[8,2]},
 {id:15,cod:'NAT-015',n:'Jogger básico gris',c:'basicos',p:55,
  colores:[['Gris jaspe','#A8A29E'],['Negro','#1C1917']],
- fotos:[{id:'1602573991155-21f0143bb45c',v:'Frente'},{id:'1789110519766-117eb0e35bea',v:'Espalda'},{id:'1602573991155-21f0143bb45c',v:'Detalle',zoom:[.5,.3]}],
+ fotos:[{id:'looks/nat-015-modelo.webp',v:'Puesto'},{id:'looks/nat-015-gancho.webp',v:'En gancho'}],vieja:'1602573991155-21f0143bb45c',
  tipo:'pant',tallas:['S','M','L','XL'],medidas:{S:[66,98,98],M:[70,102,99],L:[74,106,100],XL:[80,112,101]},stock:{S:4,M:2,L:3,XL:2},
- modelo:'La modelo mide 1.65 m y usa talla S',
+ modelo:'',
  desc:'Jogger de frisa con pretina elástica, cordón y puños en la basta. Para la casa, el gym o la calle.',
  material:'80 % algodón, 20 % poliéster (frisa)',calce:'Slim',cuidado:'Lavar al revés en agua fría. No usar secadora.',
  look:[6,1]},
@@ -1168,7 +1169,7 @@ var b=baseDe(r.id);if(b&&usados[b.id]){console.warn('Catálogo: '+r.id+' repite 
 var x=b?Object.assign({},b):{id:r.id,cod:r.id,colores:[['Único','#D6CDBF']],look:[],nueva:1};
 x.n=r.n;x.p=r.p;x.o=r.o;x.c=r.c;x.tag=r.e;x.tallas=r.t;x.stock={};x.hidden=!r.d;x.lks=r.lk||(b&&LKBASE[b.id])||[];
 r.t.forEach(function(t){x.stock[t]=r.a.indexOf(t)<0?1:0});
-if(b){usados[b.id]=1;if(r.f&&r.f!==b.fotos[0].id)x.fotos=[{id:r.f,v:'Frente'}]}else x.fotos=[{id:r.f,v:'Frente'}];
+if(b){usados[b.id]=1;if(r.f&&r.f!==b.fotos[0].id&&r.f!==b.vieja)x.fotos=[{id:r.f,v:'Frente'}]}else x.fotos=[{id:r.f,v:'Frente'}];
 lista.push(x)});
 BASE.forEach(function(b){if(!usados[b.id])lista.push(Object.assign({},b,{hidden:true}))});
 return lista}
