@@ -242,51 +242,6 @@ section{padding:100px 0;scroll-margin-top:60px}
 
 /* cómo comprar: bento */
 
-/* arma el look (sección estrella) */
-.lk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.lk-tabs button{font:inherit;font-size:14px;font-weight:700;padding:10px 20px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .12s}
-.lk-tabs button:hover{border-color:var(--ink)}.lk-tabs button:active{transform:scale(.95)}
-.lk-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.lk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
-.lk.swap{animation:pop .45s var(--ease)}
-.lk-ph{margin:0;position:relative;border-radius:22px;overflow:hidden;background:#E6DDCF;aspect-ratio:4/5}
-.lk-ph img{width:100%;height:100%;object-fit:cover}
-.lk-set{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:8px;background:none;border-radius:0}
-.lk-set.n2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
-.lk-cell{padding:0;border:0;border-radius:18px;overflow:hidden;background:#E6DDCF;cursor:pointer;min-height:0}
-.lk-set.n3 .lk-cell:first-child{grid-row:span 2}
-.lk-cell img{transition:transform .6s var(--ease)}.lk-cell:hover img{transform:scale(1.05)}
-.lk-items .lk-th{display:none}.lk-items .lk-it{grid-template-columns:minmax(0,1fr)!important}
-.lk-ph figcaption{position:absolute;left:16px;bottom:16px;background:rgba(251,248,243,.94);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;line-height:1.35}
-.lk-ph figcaption span{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.lk-side h3{margin:0;font-size:clamp(34px,4vw,48px);line-height:1}
-.lk-side .lk-d{margin:10px 0 18px;color:var(--mut);line-height:1.6}
-.lk-lb{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 4px}
-.lk-items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.lk-it{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center;transition:background .2s}
-.lk-th{padding:0;border:0;background:#E6DDCF;border-radius:12px;overflow:hidden;width:72px;height:96px;cursor:pointer}
-.lk-th img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-.lk-th:hover img{transform:scale(1.06)}
-.lk-it .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.lk-it b{font-size:15.5px}.lk-it .pz{font-weight:700;white-space:nowrap}
-.lk-it small{display:block;color:var(--mut);font-size:13px;margin:2px 0 8px}
-.lk-it .sizes{margin:0}
-.lk-it.need{background:#FBEDE4;box-shadow:-10px 0 0 #FBEDE4,10px 0 0 #FBEDE4}
-.lk-it.need small{color:var(--acc2);font-weight:700}
-.lk-sum{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:18px}
-.lk-sum .was{color:var(--mut);font-size:14px}.lk-sum .was s{margin-left:4px}
-.lk-sum .now{font-family:'Bodoni Moda',serif;font-size:40px;line-height:1}
-.lk-sum .sv{display:inline-block;margin-top:6px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px}
-.lk-go{width:100%;margin-top:16px;background:var(--acc);color:#fff}
-.lk-go:hover{background:var(--acc2)}
-.lk-go[disabled]{opacity:.45;cursor:not-allowed;transform:none}
-.lk-msg{min-height:22px;margin:10px 0 0;font-size:16px;font-weight:700;color:var(--acc2)}
-.lk-msg.ok{color:var(--ok)}
-.lk-note{margin:6px 0 0;font-size:14px;color:var(--mut)}
-.ci .lt{display:block;margin-top:3px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2)}
-.ci-disc{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;margin:12px 0 0;border-radius:12px;background:#EAF1EC;color:var(--ok);font-size:14px;font-weight:700}
-.ci-disc span:last-child{white-space:nowrap}
-.ci-disc.off{background:var(--sand);color:var(--mut);font-weight:600}
 .steps{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
 .st{background:#fff;border-radius:22px;padding:28px;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
 .st:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(28,25,23,.5)}
@@ -377,7 +332,7 @@ footer a{text-decoration:none;display:inline-block;padding:3px 0}footer a:hover{
 .nm{display:block;width:100%;font:inherit;color:inherit;background:none;border:0;padding:12px 0;margin:-12px 0;text-align:left;cursor:pointer}
 .nm:hover{text-decoration:underline;text-underline-offset:3px}
 .sizes button:disabled{text-decoration:line-through;color:var(--mut);background:var(--bg);border-style:dashed;border-color:#CFC4B4;font-weight:400;cursor:not-allowed}
-.ag{display:block;font-size:13px;line-height:1.4;color:var(--mut)}.quick .ag{margin:-4px 0 8px}.lk-it .ag{margin-top:6px}#fxAg .ag{margin-top:10px}.gi .ag{color:#D6CFC8}
+.ag{display:block;font-size:13px;line-height:1.4;color:var(--mut)}.quick .ag{margin:-4px 0 8px}#fxAg .ag{margin-top:10px}.gi .ag{color:#D6CFC8}
 .sizes button:disabled:active{transform:none}
 
 /* ficha de producto */
@@ -486,7 +441,6 @@ footer a{text-decoration:none;display:inline-block;padding:3px 0}footer a:hover{
 .cat .go{opacity:1;transform:none;width:40px;height:40px}
 .grid{grid-template-columns:1fr 1fr}
 .steps{grid-template-columns:1fr 1fr}.st.big{grid-column:span 2;grid-row:auto;min-height:0}
-.lk{grid-template-columns:1fr;gap:26px;max-width:620px}
 .reviews{grid-template-columns:1fr 1fr}.r:first-child{grid-column:span 2}
 .trust{grid-template-columns:1fr 1fr}
 .pd .ph{overflow:visible;margin-bottom:104px;background:none}.pd .ph img{border-radius:18px;background:var(--sand)}
@@ -512,8 +466,6 @@ section{padding:68px 0}
 .cta .btn{flex:1 1 auto}
 .perks{gap:8px 16px;font-size:14px;margin-top:22px}.perks i{width:30px;height:30px}
 .scroll-hint{display:none}
-.lk-tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 22px;padding:0 20px 4px;scrollbar-width:none}.lk-tabs::-webkit-scrollbar{display:none}.lk-tabs button{flex:none}
-.lk-it{grid-template-columns:64px minmax(0,1fr);gap:12px}.lk-th{width:64px;height:86px}.lk-sum .now{font-size:34px}.lk-ph{aspect-ratio:1/1}.lk-ph img{object-position:50% 25%}
 .steps,.reviews,.trust{grid-template-columns:1fr}.st.big,.st.wide,.r:first-child{grid-column:auto}
 .st.big .n{font-size:72px}
 .grid{gap:26px 12px}
@@ -567,6 +519,7 @@ footer .cols{grid-template-columns:1fr}
 .pb-it .ag{margin-top:6px}
 .pb-falta{margin:12px 0 0;font-size:14px;color:var(--mut);line-height:1.5}
 .pb-tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 12px;font-weight:700}
+.pb-tot s{font-weight:400;color:var(--mut)}.pb-tot em{display:inline-block;margin-left:10px;font-style:normal;font-size:13px;background:var(--acc);color:#fff;padding:5px 11px;border-radius:999px}
 .pb-tot b{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:500;font-size:34px;line-height:1}
 .pb-go{width:100%;background:var(--acc);color:#fff}.pb-go:hover{background:var(--acc2)}
 .pb-go[disabled]{opacity:.45;cursor:not-allowed;transform:none}
@@ -637,9 +590,7 @@ footer .cols a{display:inline-flex;align-items:center;min-height:44px;min-width:
 footer{line-height:1.6}
 body{line-height:1.5}
 .pd h3{line-height:1.2}
-.lk-d{max-width:52ch}
 .nm{padding:14px 0;margin:-14px 0}
-.lk-ph figcaption{line-height:1.4}
 .qty button:after{inset:-10px}
 .toast{width:max-content;max-width:calc(100vw - 32px)}
 .sheet-note{text-align:left;opacity:1;color:#B9B0A8;line-height:1.5}
@@ -654,7 +605,7 @@ body{line-height:1.5}
 <header id="hd">
 <div class="wrap nav">
 <a class="logo" href="/" aria-label="Nativa, inicio">nativa<b>.</b></a>
-<nav class="links" aria-label="Secciones"><a href="#pruebate">Pruébatelo</a><a href="#catalogo">Catálogo</a><a href="#looks">Looks</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a></nav>
+<nav class="links" aria-label="Secciones"><a href="#pruebate">Pruébatelo</a><a href="#catalogo">Catálogo</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a></nav>
 <div class="acts">
 <button class="cart-btn" id="cartBtn" data-bolsa aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Mi bolsa <span class="n" id="cartN">0</span></button>
 <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -662,7 +613,7 @@ body{line-height:1.5}
 </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menú" hidden>
-<a href="#pruebate">Pruébate el look</a><a href="#catalogo">Catálogo</a><a href="#looks">Arma el look</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a>
+<a href="#pruebate">Pruébate el look</a><a href="#catalogo">Catálogo</a><a href="#comprar">Cómo comprar</a><a href="#tienda">Tienda</a>
 <p>Pide por WhatsApp · Delivery en Huánuco</p>
 </nav>
 
@@ -689,7 +640,7 @@ body{line-height:1.5}
 
 <section id="pruebate" class="sand">
 <div class="wrap">
-<div class="head"><div><h2 class="h2 rv">Pruébate el look</h2><p class="sub rv d1">Toca un modelo y mira qué lleva puesto. Elige tus tallas y pide el look por WhatsApp.</p></div></div>
+<div class="head"><div><h2 class="h2 rv">Pruébate el look</h2><p class="sub rv d1">Toca un modelo y mira qué lleva puesto. Elige tus tallas y llévate el look completo con 10% de descuento.</p></div></div>
 <div class="pb" id="pb"><div class="pb-fila" id="pbFila"></div><div class="pb-panel" id="pbPanel" role="region" aria-label="Prendas del look" hidden></div></div>
 </div>
 </section>
@@ -704,14 +655,6 @@ body{line-height:1.5}
 <div class="per"><ul class="per-fila" id="per" aria-label="Perchero"></ul></div>
 <div class="grid" id="grid"></div>
 <button class="btn btn-l mas-btn" type="button" id="masBtn" hidden>Ver todo el catálogo</button>
-</div>
-</section>
-
-<section id="looks" class="sand">
-<div class="wrap">
-<div class="head"><div><span class="kick rv">Arma el look</span><h2 class="h2 rv d1">Looks listos <em>para salir</em></h2><p class="sub rv d2">Juntamos prendas que combinan. Elige tu talla de cada una y llévate el look completo con 10% de descuento.</p></div></div>
-<div class="lk-tabs rv" id="lkTabs" role="tablist" aria-label="Looks"></div>
-<div class="lk rv" id="lkPanel" role="tabpanel"></div>
 </div>
 </section>
 
@@ -760,7 +703,7 @@ body{line-height:1.5}
 <div class="wrap">
 <div class="cols">
 <div><h4>nativa.</h4>Tienda de ropa en Huánuco.<br>Ropa que va contigo.</div>
-<div><h4>Comprar</h4><a href="#catalogo">Catálogo</a><br><a href="#looks">Arma el look</a><br><a href="#comprar">Cómo comprar</a></div>
+<div><h4>Comprar</h4><a href="#catalogo">Catálogo</a><br><a href="#comprar">Cómo comprar</a></div>
 <div><h4>Horario</h4>Lun–Sáb: 10 a. m. – 9 p. m.<br>Dom: 11 a. m. – 6 p. m.</div>
 <div><h4>Contacto</h4>Jr. Ejemplo 654, Huánuco<br>WhatsApp 999 999 999</div>
 </div>
@@ -883,10 +826,10 @@ var P=[
  material:'100 % algodón popelina',calce:'Slim',cuidado:'Lavar en máquina a 30 °C. Planchar con la plancha tibia.',
  look:[14,2]},
 {id:6,cod:'NAT-006',n:'Polo oversize',c:'basicos',p:39,
- colores:[['Verde oliva','#6B6B4A'],['Negro','#1C1917'],['Arena','#D6CDBF']],
- fotos:[{id:'1566496895609-ee140c9796cf',v:'Frente'},{id:'1789110520733-ff019cdee043',v:'Espalda'},{id:'1566496895609-ee140c9796cf',v:'Detalle',zoom:[.5,.5]}],
+ colores:[['Negro','#1C1917']],
+ fotos:[{id:'looks/polo-negro.webp',v:'Frente'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[112,70,24],M:[118,72,25],L:[124,74,26],XL:[130,76,27]},stock:{S:5,M:6,L:4,XL:3},
- modelo:'La modelo mide 1.65 m y usa talla S',
+ modelo:'',
  desc:'Polo de hombros caídos y tela gruesa que cae bonito. Pídelo en tu talla de siempre para el efecto holgado.',
  material:'100 % algodón jersey',calce:'Oversize',cuidado:'Lavar al revés en agua fría. Secar a la sombra.',
  look:[15,12]},
@@ -969,7 +912,23 @@ var P=[
  modelo:'',
  desc:'Chompa tejida a mano por artesanas de la región, con punto grueso y mangas ranglan.',
  material:'50 % lana de alpaca, 50 % acrílico',calce:'Regular',cuidado:'Lavar a mano en agua fría. Secar estirada en horizontal.',
- look:[12,9]}
+ look:[12,9]},
+{id:17,cod:'NAT-017',n:'Polerón gris con capucha',c:'hombre',p:99,
+ colores:[['Gris','#A3A3A3']],
+ fotos:[{id:'looks/poleron-gris.webp',v:'Frente'}],
+ tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[108,66,60],M:[114,68,61],L:[120,70,62],XL:[126,72,63]},stock:{S:3,M:4,L:3,XL:2},
+ modelo:'',
+ desc:'Polerón de frisa con capucha, cordón y bolsillo canguro. Combina con jean o con jogger.',
+ material:'80 % algodón, 20 % poliéster (frisa)',calce:'Regular',cuidado:'Lavar al revés en agua fría. No usar secadora.',
+ look:[12,18]},
+{id:18,cod:'NAT-018',n:'Jogger negro',c:'basicos',p:59,
+ colores:[['Negro','#1C1917']],
+ fotos:[{id:'looks/jogger-negro.webp',v:'Frente'}],
+ tipo:'pant',tallas:['S','M','L','XL'],medidas:{S:[68,100,99],M:[72,104,100],L:[76,108,101],XL:[82,114,102]},stock:{S:4,M:4,L:3,XL:2},
+ modelo:'',
+ desc:'Jogger con pretina elástica, cordón, bolsillos a los lados y puños en la basta.',
+ material:'80 % algodón, 20 % poliéster (frisa)',calce:'Regular',cuidado:'Lavar al revés en agua fría. No usar secadora.',
+ look:[6,8]}
 ];
 /* galería de temporada (en este orden) */
 var GALERIA=[1,4,8,12,2,9,14,16];
@@ -1018,11 +977,13 @@ function catDe(s){s=norm(s);var m={mujer:'mujer',mujeres:'mujer',dama:'mujer',da
 function normFoto(s){s=String(s||'').trim();if(!s)return '';
 var m=s.match(/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=|thumbnail\?(?:.*&)?id=)([\w-]{20,})/)||s.match(/googleusercontent\.com\/d\/([\w-]{20,})/);
 if(m)return 'drive:'+m[1];
+s=s.replace(/^https?:\/\/nativa-demo\.vercel\.app\//i,''); /* fotos guardadas en esta misma página */
 m=s.match(/^https?:\/\/images\.unsplash\.com\/photo-([\w-]+)/i);if(m)return m[1];
 if(/^https?:\/\/\S+$/i.test(s)||/^[\w-]+$/.test(s)||/^[\w\-\/]+\.(jpe?g|png|webp|avif|gif)$/i.test(s))return s;
 return ''}
 function foto(f,w){var s=f&&f.id||'';if(!s)return '';
 if(s.indexOf('drive:')===0)return 'https://lh3.googleusercontent.com/d/'+s.slice(6)+'=w'+w;
+if(/^looks\/[\w-]+\.webp$/.test(s))return '/'+(w<=440?s.replace('.webp','-s.webp'):s);
 if(/^https?:/.test(s)||/[.\/]/.test(s))return s;
 return U+s+'?w='+w+(f.zoom?'&h='+Math.round(w*4/3)+'&fit=crop&crop=focalpoint&fp-x='+f.zoom[0]+'&fp-y='+f.zoom[1]+'&fp-z=2.4':'')+'&q=62&auto=format'}
 /* foto rota o vacía: cuadro gris con el nombre */
@@ -1052,7 +1013,7 @@ out.push({id:id,n:n,p:Math.round(p*100)/100,o:o>p?Math.round(o*100)/100:0,c:catD
 return out.length?out:null}
 function baseDe(id){var b=BASE.find(function(x){return x.cod===id}),m;if(b)return b;m=id.match(/^(?:NAT-?)?0*(\d+)$/);return m?BASE.find(function(x){return x.id==+m[1]}):null}
 /* looks de respaldo, por si la hoja no carga o no tiene la columna look */
-var LKBASE={3:[2],6:[3],8:[2],12:[1,4],16:[4]};
+var LKBASE={3:[2],6:[3],8:[2],12:[1,4],16:[4],17:[1],18:[2,3]};
 /* une las filas de la hoja con los datos de la web */
 function armar(rows){var usados={},lista=[];
 rows.slice().sort(function(a,b){return a.ord-b.ord||a.i-b.i}).forEach(function(r){
@@ -1107,62 +1068,12 @@ g.querySelectorAll('.pd').forEach(function(p){if(pintado)p.classList.add('in');p
 
 drawGrid();
 
-/* ===== ARMA EL LOOK (edítalo aquí) =====
-   items: [id de la prenda, número de color]. foto: id de la prenda cuya foto se muestra grande.
-   DESC: descuento por llevar el look completo (0.10 = 10 %). */
-var DESC=0.10;
-var LOOKS=[
-{k:'finde',n:'Fin de semana',d:'Color, jean ancho y un básico que salva todo. Para el mercado, el café o el paseo.',foto:1,items:[[1,0],[12,0],[3,0]]},
-{k:'oficina',n:'Oficina',d:'Blusa fluida y palazzo cómodo; la chompa tejida para las mañanas frías de Huánuco.',foto:13,items:[[9,0],[13,0],[16,0]]},
-{k:'noche',n:'Salida de noche',d:'Casaca negra, polo blanco y cargo gris oscuro: sencillo, abrigador y con estilo.',foto:2,items:[[2,0],[3,0],[14,0]]},
-{k:'frio',n:'Tarde de frío',d:'Casaca roja acolchada, jogger gris y polo oversize verde oliva. Abriga sin pesar.',foto:8,items:[[8,0],[15,0],[6,0]]}
-];
-function lookBy(k){return LOOKS.find(function(L){return L.k===k})}
-function lookSum(L){return L.items.reduce(function(a,it){return a+byId(it[0]).p},0)}
-function lookSave(L){return Math.round(lookSum(L)*DESC)}
-/* descuentos en la bolsa: un look cuenta solo si están todas sus prendas (agregadas desde el look) */
-function lookDiscounts(){return LOOKS.map(function(L){
-var inCart=cart.some(function(c){return c.lk===L.k});if(!inCart)return null;
-var sets=Math.min.apply(null,L.items.map(function(it){return cart.filter(function(c){return c.lk===L.k&&c.id===it[0]}).reduce(function(a,c){return a+c.q},0)}));
-return {L:L,sets:sets,amt:sets*lookSave(L)}}).filter(Boolean)}
-
-var lkTabs=document.getElementById('lkTabs'),lkPanel=document.getElementById('lkPanel'),lkCur=LOOKS[0];
-lkTabs.innerHTML=LOOKS.map(function(L,i){return '<button type="button" role="tab" id="lkt-'+L.k+'" aria-controls="lkPanel" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-k="'+L.k+'">'+L.n+'</button>'}).join('');
-function drawLook(L,anim){lkCur=L;
-var f=byId(L.foto),sum=lookSum(L),sv=lookSave(L),agot=L.items.some(function(it){var x=byId(it[0]);return !vis(x)||!total(x)});
-lkPanel.setAttribute('aria-labelledby','lkt-'+L.k);
-lkPanel.innerHTML='<figure class="lk-ph lk-set n'+L.items.length+'">'+L.items.map(function(it,k){var y=byId(it[0]);return '<button type="button" class="lk-cell"'+(vis(y)?' data-open="'+esc(y.id)+'"':'')+' aria-label="'+esc(y.n)+'">'+imgTag(y.fotos[0],k?500:800,'alt="" loading="lazy"',y.n)+'</button>'}).join('')+'<figcaption><span>Look '+L.n+'</span>'+L.items.length+' prendas · '+soles(sum-sv)+'</figcaption></figure>'+
-'<div class="lk-side"><h3>'+L.n+'</h3><p class="lk-d">'+L.d+'</p><p class="lk-lb">Prendas del look</p><ol class="lk-items">'+
-L.items.map(function(it){var x=byId(it[0]),col=x.colores[it[1]][0],nv=!vis(x),out=nv||!total(x),th=imgTag(x.fotos[0],200,'alt="" loading="lazy"');
-return '<li class="lk-it" data-id="'+esc(x.id)+'" data-col="'+it[1]+'">'+(nv?'<span class="lk-th">'+th+'</span>':'<button type="button" class="lk-th" data-open="'+esc(x.id)+'" aria-label="Ver ficha de '+esc(x.n)+'">'+th+'</button>')+'<div><div class="top"><b>'+esc(x.n)+'</b><span class="pz">'+soles(x.p)+'</span></div><small>'+(nv?'No disponible por ahora':out?'Agotada por ahora':'Color '+col.toLowerCase()+' · elige tu talla')+'</small>'+
-'<div class="sizes" role="group" aria-label="Talla de '+esc(x.n)+'">'+x.tallas.map(function(t){var o=nv||!(x.stock[t]>0);return '<button type="button" aria-pressed="false"'+(o?' disabled aria-label="Talla '+esc(t)+' agotada"':'')+'>'+esc(t)+'</button>'}).join('')+'</div>'+(nv?'':agHTML(x))+'</div></li>'}).join('')+
-'</ol><div class="lk-sum"><div><div class="was">Por separado <s>'+soles(sum)+'</s></div><span class="sv">Ahorras '+soles(sv)+'</span></div><div class="now">'+soles(sum-sv)+'</div></div>'+
-'<button type="button" class="btn lk-go" id="lkGo"'+(agot?' disabled':'')+'>'+(agot?'Una prenda está agotada':'Llevar el look completo')+'</button>'+
-'<p class="lk-msg" id="lkMsg" aria-live="polite"></p><p class="lk-note">Looks y descuento de ejemplo para esta demo.</p></div>';
-if(anim){lkPanel.classList.remove('swap');void lkPanel.offsetWidth;lkPanel.classList.add('swap')}}
-function pickTab(b,focus){lkTabs.querySelectorAll('button').forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});if(focus)b.focus();drawLook(lookBy(b.dataset.k),true)}
-lkTabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.getAttribute('aria-selected')!=='true')pickTab(b)});
-lkTabs.addEventListener('keydown',function(e){var bs=[].slice.call(lkTabs.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
-var j=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i-1+bs.length)%bs.length:e.key==='Home'?0:e.key==='End'?bs.length-1:-1;if(j<0)return;e.preventDefault();pickTab(bs[j],true)});
-lkPanel.addEventListener('click',function(e){
-var sb=e.target.closest('.sizes button');if(sb){var li=sb.closest('.lk-it');li.classList.remove('need');li.querySelector('small').textContent='Color '+byId(li.dataset.id).colores[+li.dataset.col][0].toLowerCase()+' · talla '+sb.textContent;document.getElementById('lkMsg').textContent='';return}
-var go=e.target.closest('#lkGo');if(!go||go.disabled)return;
-if(lkCur.items.some(function(it){var x=byId(it[0]);return !vis(x)||!total(x)})){drawLook(lkCur);return}
-var rows=[].slice.call(lkPanel.querySelectorAll('.lk-it')),falta=rows.filter(function(r){return !r.querySelector('.sizes .on')}),msg=document.getElementById('lkMsg');
-if(falta.length){falta.forEach(function(r){r.classList.add('need');r.querySelector('small').textContent='Elige tu talla'});
-var nombres=falta.map(function(r){return byId(r.dataset.id).n});
-msg.className='lk-msg';msg.textContent='Falta elegir la talla de: '+(nombres.length>1?nombres.slice(0,-1).join(', ')+' y '+nombres[nombres.length-1]:nombres[0])+'.';
-var fb=falta[0].querySelector('.sizes button:not(:disabled)');if(fb)fb.focus();return}
-rows.forEach(function(r){var x=byId(r.dataset.id);addToCart(x,r.querySelector('.sizes .on').textContent,x.colores[+r.dataset.col][0],lkCur.k,true)});
-go.disabled=true;setTimeout(function(){go.disabled=false},900);
-msg.className='lk-msg ok';msg.textContent='Look '+lkCur.n+' en tu bolsa. Ahorras '+soles(lookSave(lkCur))+'.';
-var to=document.getElementById('toast');to.textContent='Look '+lkCur.n+' agregado: '+rows.length+' prendas, -10%';to.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){to.classList.remove('on')},2200)});
-drawLook(LOOKS[0]);
-
 /* ===== PRUÉBATE EL LOOK (edítalo aquí) =====
    Las prendas de cada look salen de la columna "look" de la hoja.
    piezas: lo que lleva puesto el modelo en la foto: [nombre, cómo reconocerla en la hoja, color que se pide].
-   Si una pieza no está en la hoja, la web lo dice y no la cobra. */
+   Si una pieza no está en la hoja, la web lo dice y no la cobra.
+   DESC: descuento por pedir el look completo (0.10 = 10 %). Si falta una pieza, no hay descuento. */
+var DESC=0.10;
 var PB=[
 {k:1,n:'Para la U',alt:'Modelo con polerón gris con capucha y jean celeste',piezas:[['polerón gris',/poler.*gris/],['jean celeste',/jean.*celeste/]]},
 {k:2,n:'Salida de viernes',alt:'Modelo con casaca roja con gorro, polo blanco y jogger negro',piezas:[['casaca roja',/casaca.*roja/],['polo blanco',/polo.*blanco/,'Blanco'],['jogger negro',/jogger.*negro/]]},
@@ -1175,7 +1086,8 @@ function pbDatos(L){var xs=P.filter(function(x){return vis(x)&&total(x)&&x.lks.i
 L.piezas.forEach(function(z){var x=xs.find(function(y){return its.every(function(i){return i.x!==y})&&z[1].test(norm(y.n))});
 if(x)its.push({x:x,col:(x.colores.find(function(c){return c[0]===z[2]})||x.colores[0])[0]});else falta.push(z[0])});
 xs.forEach(function(y){if(its.every(function(i){return i.x!==y}))its.push({x:y,col:y.colores[0][0]})});
-return {its:its,falta:its.length<L.piezas.length?falta:[],tot:its.reduce(function(a,i){return a+i.x.p},0)}}
+var f=its.length<L.piezas.length?falta:[],sum=its.reduce(function(a,i){return a+i.x.p},0),ah=f.length||!its.length?0:Math.round(sum*DESC);
+return {its:its,falta:f,sum:sum,ah:ah,tot:sum-ah}}
 function pbCap(L){var d=pbDatos(L),n=d.its.length;return !n?'Agotado por ahora':(d.falta.length?n+' de '+L.piezas.length:n)+' prendas, '+soles(d.tot)}
 pbFila.innerHTML=PB.map(function(L){return '<button type="button" class="pb-m" data-k="'+L.k+'" aria-pressed="false" aria-controls="pbPanel"><img src="/looks/modelo-'+L.k+'.webp" srcset="/looks/modelo-'+L.k+'-s.webp 360w,/looks/modelo-'+L.k+'.webp 640w" sizes="(max-width:700px) 54vw,(max-width:1240px) 24vw,290px" width="640" height="1280" loading="lazy" decoding="async" alt="'+L.alt+'"><span><b>'+L.n+'</b><small></small></span></button>'}).join('');
 function pbPinta(L){var d=pbDatos(L);
@@ -1183,7 +1095,7 @@ pbPanel.innerHTML='<div class="pb-top"><h3>'+L.n+'</h3><button type="button" cla
 return '<li class="pb-it" data-producto data-id="'+id+'" data-col="'+esc(i.col)+'"><button type="button" class="pb-th" data-open="'+id+'" aria-label="Ver ficha de '+n+'">'+imgTag(x.fotos[0],240,'alt=""',x.n)+'</button><div><div class="top"><b>'+n+'</b><span>'+soles(x.p)+'</span></div><small>Color '+esc(i.col.toLowerCase())+(ts&&x.stock[ts]>0?', talla '+esc(ts):'')+'</small><div class="pb-act"><div class="sizes" role="group" aria-label="Talla de '+n+'">'+
 x.tallas.map(function(t){var o=!(x.stock[t]>0),on=!o&&t===ts;return '<button type="button"'+(on?' class="on"':'')+' aria-pressed="'+on+'"'+(o?' disabled aria-label="Talla '+esc(t)+' agotada"':'')+'>'+esc(t)+'</button>'}).join('')+'</div><button type="button" class="pb-add" data-vuela-bolsa aria-label="Agregar '+n+' a mi bolsa">Agregar</button></div>'+agHTML(x)+'</div></li>'}).join('')+'</ul>'+
 (d.falta.length?'<p class="pb-falta">Por ahora no tenemos en el catálogo: '+d.falta.join(' y ')+'.</p>':'')+
-'<div class="pb-tot"><span>Total</span><b>'+soles(d.tot)+'</b></div><button type="button" class="btn pb-go" data-pbgo'+(d.its.length?'':' disabled')+'>'+(!d.its.length?'Agotado por ahora':d.falta.length?'Llevar lo disponible del look':'Llevar el look completo')+'</button><p class="pb-msg" role="status"></p>'}
+'<div class="pb-tot"><span>'+(d.ah?'<s>'+soles(d.sum)+'</s><em>Ahorras '+soles(d.ah)+'</em>':'Total')+'</span><b>'+soles(d.tot)+'</b></div><button type="button" class="btn pb-go" data-pbgo'+(d.its.length?'':' disabled')+'>'+(!d.its.length?'Agotado por ahora':d.falta.length?'Llevar lo disponible del look':'Llevar el look completo')+'</button><p class="pb-msg" role="status"></p>'}
 /* escritorio: el elegido queda a tamaño completo y los otros se achican a su lado, para dejar sitio a las prendas */
 function pbMide(){var ms=[].slice.call(pbFila.children),libre=innerWidth>960&&pbCur,x=0;
 if(!libre){ms.forEach(function(m){m.style.transform=''});return}
@@ -1212,8 +1124,8 @@ var x=byId(li.dataset.id),ta=on.textContent,co=li.dataset.col;alLlegar(ad,functi
 if(!t.closest('[data-pbgo]'))return;
 var lis=[].slice.call(pbPanel.querySelectorAll('.pb-it')),sin=lis.filter(function(l){return !l.querySelector('.sizes .on')});
 if(sin.length){pbPide(sin);return}
-var tot=0,l=lis.map(function(l){var x=byId(l.dataset.id);tot+=x.p;return '• 1 x '+x.n+' ('+x.cod+'), color '+l.dataset.col.toLowerCase()+', talla '+l.querySelector('.sizes .on').textContent+' — '+soles(x.p)}).join('\n');
-window.open('https://wa.me/51900202072?text='+encodeURIComponent('Hola Nativa, quiero llevar el look *'+pbCur.n+'*:\n'+l+'\n*Total:* '+soles(tot)+'\n\n(Pedido enviado desde la demo de nuByte)'),'_blank')});
+var d=pbDatos(pbCur),l=lis.map(function(l){var x=byId(l.dataset.id);return '• 1 x '+x.n+' ('+x.cod+'), color '+l.dataset.col.toLowerCase()+', talla '+l.querySelector('.sizes .on').textContent+' — '+soles(x.p)}).join('\n');
+window.open('https://wa.me/51900202072?text='+encodeURIComponent('Hola Nativa, quiero llevar el look *'+pbCur.n+'*:\n'+l+(d.ah?'\n*Look completo (-10%):* − '+soles(d.ah):'')+'\n*Total:* '+soles(d.tot)+'\n\n(Pedido enviado desde la demo de nuByte)'),'_blank')});
 
 /* galería de temporada: mismas prendas del catálogo */
 var tr=document.getElementById('track');
@@ -1233,11 +1145,10 @@ function lpEnd(){clearTimeout(lp);if(lpEl)lpEl.classList.remove('alt');lpEl=null
 document.addEventListener('touchend',lpEnd);document.addEventListener('touchcancel',lpEnd);
 document.addEventListener('contextmenu',function(e){if(e.target.closest('.ph')&&lpEl)e.preventDefault()});
 
-function addToCart(x,t,col,lk,silent){
-cartAviso='';var it=cart.find(function(c){return c.id===x.id&&c.t===t&&c.col===col&&c.lk===lk});
-if(it)it.q++;else cart.push({id:x.id,n:x.n,cod:x.cod,p:x.p,img:x.fotos[0],t:t,col:col,q:1,lk:lk});
+function addToCart(x,t,col){
+cartAviso='';var it=cart.find(function(c){return c.id===x.id&&c.t===t&&c.col===col});
+if(it)it.q++;else cart.push({id:x.id,n:x.n,cod:x.cod,p:x.p,img:x.fotos[0],t:t,col:col,q:1});
 render();var cb=document.getElementById('cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
-if(silent)return;
 aviso(x.n+' (talla '+t+') agregado',1800)}
 function aviso(txt,ms){var to=document.getElementById('toast');to.textContent=txt;to.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){to.classList.remove('on')},ms)}
 
@@ -1256,12 +1167,11 @@ function ok(){if(hecho)return;hecho=true;btn._v=0;document.removeEventListener('
 document.addEventListener('k3:bolsa',h);setTimeout(ok,1500)}
 
 function render(){
-var n=cart.reduce(function(a,c){return a+c.q},0),ds=lookDiscounts(),tot=cart.reduce(function(a,c){return a+c.q*c.p},0)-ds.reduce(function(a,d){return a+d.amt},0);
+var n=cart.reduce(function(a,c){return a+c.q},0),tot=cart.reduce(function(a,c){return a+c.q*c.p},0);
 document.getElementById('cartN').textContent=n;document.getElementById('tot').textContent=soles(tot);
 var it=document.getElementById('items'),av=cartAviso?'<p class="ci-aviso" role="status">'+esc(cartAviso)+'</p>':'';
 if(!cart.length){it.innerHTML=av+'<div class="empty"><b>Tu bolsa está vacía</b>Agrega prendas desde el catálogo.</div>';return}
-it.innerHTML=av+cart.map(function(c,i){return '<div class="ci">'+imgTag(c.img,200,'alt=""')+'<div><b>'+esc(c.n)+'</b><small>'+esc(c.cod)+' · '+esc(c.col)+' · Talla '+esc(c.t)+' · '+soles(c.p)+'</small>'+(c.lk?'<span class="lt">Look '+lookBy(c.lk).n+'</span>':'')+'<div class="qty"><button data-i="'+i+'" data-d="-1" aria-label="Quitar uno">−</button>'+c.q+'<button data-i="'+i+'" data-d="1" aria-label="Agregar uno">+</button></div></div><b>'+soles(c.p*c.q)+'</b></div>'}).join('')+
-ds.map(function(d){return d.sets?'<div class="ci-disc"><span>Look completo: '+d.L.n+' (-10%)'+(d.sets>1?' ×'+d.sets:'')+'</span><span>− '+soles(d.amt)+'</span></div>':'<div class="ci-disc off"><span>Look '+d.L.n+' incompleto: sin descuento</span></div>'}).join('')}
+it.innerHTML=av+cart.map(function(c,i){return '<div class="ci">'+imgTag(c.img,200,'alt=""')+'<div><b>'+esc(c.n)+'</b><small>'+esc(c.cod)+' · '+esc(c.col)+' · Talla '+esc(c.t)+' · '+soles(c.p)+'</small>'+'<div class="qty"><button data-i="'+i+'" data-d="-1" aria-label="Quitar uno">−</button>'+c.q+'<button data-i="'+i+'" data-d="1" aria-label="Agregar uno">+</button></div></div><b>'+soles(c.p*c.q)+'</b></div>'}).join('')}
 /* si la hoja cambió: precio nuevo en la bolsa y fuera lo que ya no está disponible */
 function syncCart(){if(!cart.length)return;var fuera=[],cambio=[];
 cart=cart.filter(function(c){var x=byId(c.id);
@@ -1278,8 +1188,7 @@ document.getElementById('close').onclick=ov.onclick=function(){openCart(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))openCart(false)});
 document.getElementById('send').onclick=function(){
 if(!cart.length){alert('Agrega al menos una prenda a tu bolsa');return}
-var tot=0,ds=lookDiscounts(),l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' ('+c.cod+'), color '+c.col.toLowerCase()+', talla '+c.t+' — '+soles(c.p*c.q)+(c.lk?' [look '+lookBy(c.lk).n+']':'')}).join('\n');
-ds.forEach(function(d){if(d.sets){tot-=d.amt;l+='\n*Look completo: '+d.L.n+' (-10%)*'+(d.sets>1?' ×'+d.sets:'')+': − '+soles(d.amt)}});
+var tot=0,l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' ('+c.cod+'), color '+c.col.toLowerCase()+', talla '+c.t+' — '+soles(c.p*c.q)}).join('\n');
 var nom=document.getElementById('nom').value.trim();
 var msg='Hola Nativa, quiero hacer este pedido:\n'+l+'\n*Total:* '+soles(tot)+'\n*Entrega:* '+document.getElementById('ent').value+(nom?'\n*Nombre:* '+nom:'')+'\n\n(Pedido enviado desde la demo de nuByte)';
 window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank')};
@@ -1413,7 +1322,7 @@ requestAnimationFrame(revealVisible);addEventListener('load',revealVisible);
 var ultimaCarga=0;
 function firma(x){return [x.id,x.n,x.p,x.o,x.c,x.tag,x.hidden,x.tallas.join(),x.tallas.map(function(t){return x.stock[t]}).join(),x.fotos[0].id,x.lks].join('|')}
 function aplicar(rows){var antes=P.map(firma).join('~'),nuevo=armar(rows);if(nuevo.map(firma).join('~')===antes)return;
-P=nuevo;pintado=true;drawGrid();drawGal();drawLook(lkCur);pbDraw();setupHS();
+P=nuevo;pintado=true;drawGrid();drawGal();pbDraw();setupHS();
 if(!fx.hidden&&cur){var y=byId(cur.id),t=curT;if(!vis(y))closeFx(false);else{fillFx(y);if(t&&y.stock[t]>0){curT=t;sizeState()}}}
 syncCart()}
 function cargarHoja(){ultimaCarga=Date.now();
