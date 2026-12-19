@@ -627,11 +627,10 @@ body{line-height:1.5}
     "addressRegion": "Huánuco",
     "addressCountry": "PE"
    },
-   "areaServed": [
-    "Huánuco",
-    "Amarilis",
-    "Pillco Marca"
-   ],
+   "areaServed": {
+    "@type": "Country",
+    "name": "Perú"
+   },
    "openingHoursSpecification": [
     {
      "@type": "OpeningHoursSpecification",
@@ -696,7 +695,7 @@ body{line-height:1.5}
      "name": "¿Cuánto demora en llegar mi pedido?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Llega el mismo día. La hora la coordinamos contigo por WhatsApp cuando confirmamos tu pedido."
+      "text": "En Huánuco llega el mismo día. La hora la coordinamos contigo por WhatsApp cuando confirmamos tu pedido."
      }
     },
     {
@@ -704,7 +703,7 @@ body{line-height:1.5}
      "name": "¿Hacen envíos a otras ciudades?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Por ahora no. El delivery llega a Huánuco centro, Amarilis y Pillco Marca."
+      "text": "Enviamos a todo el Perú por Shalom u Olva. Pagas con Yape o Plin y te mandamos el código de envío por WhatsApp."
      }
     },
     {
@@ -823,8 +822,8 @@ body{line-height:1.5}
 <details><summary>¿Cómo hago mi pedido?</summary><p>Elige la prenda y tu talla, agrégala a tu bolsa y toca «Pedir por WhatsApp». Se abre WhatsApp con tu pedido ya escrito y solo tienes que enviarlo. No necesitas crear una cuenta.</p></details>
 <details><summary>¿Puedo pagar con Yape o Plin?</summary><p>Sí. Aceptamos Yape, Plin, transferencia y efectivo. Primero te confirmamos por WhatsApp que hay stock y el total, y recién ahí pagas.</p></details>
 <details><summary>¿Cuánto cuesta el envío?</summary><p>S/ 5 en Huánuco centro y S/ 8 en Amarilis y Pillco Marca. Desde S/ 150 de compra, el delivery en Huánuco es gratis. También puedes recoger tu pedido en la tienda sin costo.</p></details>
-<details><summary>¿Cuánto demora en llegar mi pedido?</summary><p>Llega el mismo día. La hora la coordinamos contigo por WhatsApp cuando confirmamos tu pedido.</p></details>
-<details><summary>¿Hacen envíos a otras ciudades?</summary><p>Por ahora no. El delivery llega a Huánuco centro, Amarilis y Pillco Marca.</p></details>
+<details><summary>¿Cuánto demora en llegar mi pedido?</summary><p>En Huánuco llega el mismo día. La hora la coordinamos contigo por WhatsApp cuando confirmamos tu pedido.</p></details>
+<details><summary>¿Hacen envíos a otras ciudades?</summary><p>Enviamos a todo el Perú por Shalom u Olva. Pagas con Yape o Plin y te mandamos el código de envío por WhatsApp.</p></details>
 <details><summary>¿Puedo cambiar la prenda si no me queda?</summary><p>Sí, tienes 7 días para cambiarla por otra talla u otro color. Tiene que tener la etiqueta puesta.</p></details>
 <details><summary>¿Puedo separar una prenda sin pagar?</summary><p>Sí, te la guardamos 24 horas en la tienda. En tu bolsa, en «Entrega», elige «Separar en tienda (24 h)» y envíanos el mensaje.</p></details>
 </div>
@@ -935,7 +934,7 @@ var GUIA={sup:['Pecho','Largo','Manga'],pant:['Cintura','Cadera','Largo']};
 var P=[
 {id:1,cod:'NAT-001',n:'Polera verde neón',c:'mujer',p:95,tag:'Nuevo',
  colores:[['Verde neón','#C5DC3A'],['Arena','#D6CDBF']],
- fotos:[{id:'1547069553-12f23c839aaa',v:'Frente'},{id:'1628515799412-3ea7076f0447',v:'Otra vista'},{id:'1547069553-12f23c839aaa',v:'Detalle',zoom:[.42,.7]}],
+ fotos:[{id:'1547069553-12f23c839aaa',v:'Frente'},{id:'1547069553-12f23c839aaa',v:'Detalle',zoom:[.42,.7]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[108,64,56],M:[114,66,57],L:[120,68,58],XL:[126,70,59]},stock:{S:3,M:2,L:5,XL:0},
  modelo:'La modelo mide 1.65 m y usa talla M',
  desc:'Polera oversize de frisa gruesa, con cuello redondo y puños elásticos. Abriga en las mañanas frías sin pesar.',
@@ -943,7 +942,7 @@ var P=[
  look:[12,3]},
 {id:2,cod:'NAT-002',n:'Casaca negra urbana',c:'hombre',p:149,
  colores:[['Negro','#1C1917']],
- fotos:[{id:'1586231912972-d0970f9ce787',v:'Frente'},{id:'1683502043764-133d9441e456',v:'Espalda'},{id:'1586231912972-d0970f9ce787',v:'Detalle',zoom:[.5,.55]}],
+ fotos:[{id:'1586231912972-d0970f9ce787',v:'Frente'},{id:'1586231912972-d0970f9ce787',v:'Detalle',zoom:[.5,.55]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[104,68,63],M:[110,70,64],L:[116,72,65],XL:[122,74,66]},stock:{S:0,M:2,L:4,XL:1},
  modelo:'El modelo mide 1.75 m y usa talla M',
  desc:'Casaca tipo bomber con cierre, bolsillos laterales y forro de franela por dentro. Repele la garúa.',
@@ -959,7 +958,7 @@ var P=[
  look:[2,12]},
 {id:4,cod:'NAT-004',n:'Conjunto urbano',c:'mujer',p:129,o:159,tag:'-20%',sale:1,
  colores:[['Negro','#1C1917'],['Gris claro','#E7E5E4']],
- fotos:[{id:'1761167474127-1c6e596ecea6',v:'Frente'},{id:'1698684420707-33f4433f8bd8',v:'Espalda'},{id:'1761167474127-1c6e596ecea6',v:'Detalle',zoom:[.5,.42]}],
+ fotos:[{id:'1761167474127-1c6e596ecea6',v:'Frente'},{id:'1761167474127-1c6e596ecea6',v:'Detalle',zoom:[.5,.42]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[110,62,55],M:[116,64,56],L:[122,66,57],XL:[128,68,58]},stock:{S:2,M:4,L:3,XL:0},
  modelo:'La modelo mide 1.65 m y usa talla S',
  desc:'Polera con capucha y jean rasgado en un solo pedido. Las medidas de la guía son de la polera.',
@@ -991,7 +990,7 @@ var P=[
  look:[12,16]},
 {id:8,cod:'NAT-008',n:'Casaca roja con gorro',c:'hombre',p:139,tag:'Nuevo',
  colores:[['Rojo','#B91C1C']],
- fotos:[{id:'1762743412345-a31d94cd5a88',v:'Frente'},{id:'1579269896398-4deb6cbdc320',v:'Espalda'},{id:'1762743412345-a31d94cd5a88',v:'Detalle',zoom:[.45,.42]}],
+ fotos:[{id:'1762743412345-a31d94cd5a88',v:'Frente'},{id:'1762743412345-a31d94cd5a88',v:'Detalle',zoom:[.45,.42]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[108,68,64],M:[114,70,65],L:[120,72,66],XL:[126,74,67]},stock:{S:2,M:3,L:1,XL:2},
  modelo:'El modelo mide 1.75 m y usa talla L',
  desc:'Casaca acolchada con capucha, cierre doble y puños ajustables. Liviana pero abrigadora.',
@@ -1007,7 +1006,7 @@ var P=[
  look:[13,12]},
 {id:10,cod:'NAT-010',n:'Pack casual',c:'oferta',p:99,o:139,tag:'-29%',sale:1,
  colores:[['Terracota','#9A3412'],['Gris','#9CA3AF']],
- fotos:[{id:'1556905055-8f358a7a47b2',v:'Frente'},{id:'1609904163068-e73c5295b7c1',v:'Espalda'},{id:'1556905055-8f358a7a47b2',v:'Detalle',zoom:[.35,.5]}],
+ fotos:[{id:'1556905055-8f358a7a47b2',v:'Frente'},{id:'1556905055-8f358a7a47b2',v:'Detalle',zoom:[.35,.5]}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[104,62,57],M:[110,64,58],L:[116,66,59],XL:[122,68,60]},stock:{S:3,M:2,L:2,XL:1},
  modelo:'La modelo mide 1.65 m y usa talla M',
  desc:'Chompa de cuello alto y jean en un pack con precio especial. Las medidas de la guía son de la chompa.',
@@ -1023,10 +1022,10 @@ var P=[
  look:[14,3]},
 {id:12,cod:'NAT-012',n:'Jean wide leg celeste',c:'mujer',p:119,tag:'Nuevo',
  colores:[['Celeste','#A9C1DA']],
- fotos:[{id:'1683126257977-5142e52acc7e',v:'Frente'},{id:'1577210897949-1f56f943bf82',v:'Espalda'},{id:'1683126257977-5142e52acc7e',v:'Detalle',zoom:[.5,.62]}],
+ fotos:[{id:'1683126257977-5142e52acc7e',v:'Frente'}],
  tipo:'pant',tallas:['26','28','30','32'],medidas:{'26':[66,92,104],'28':[71,97,105],'30':[76,102,106],'32':[81,107,107]},stock:{'26':2,'28':4,'30':3,'32':1},
  modelo:'La modelo mide 1.65 m y usa talla 28',
- desc:'Jean de tiro alto y pierna ancha, con lavado claro y detalles rasgados. Alarga la figura.',
+ desc:'Jean de tiro alto y pierna ancha, con lavado claro y sin roturas. Alarga la figura.',
  material:'98 % algodón, 2 % elastano',calce:'Regular',cuidado:'Lavar al revés en agua fría. No usar secadora.',
  look:[1,9]},
 {id:13,cod:'NAT-013',n:'Pantalón palazzo verde',c:'mujer',p:89,
@@ -1055,10 +1054,10 @@ var P=[
  look:[6,1]},
 {id:16,cod:'NAT-016',n:'Chompa tejida marrón',c:'mujer',p:85,
  colores:[['Marrón','#8B4A3A'],['Crema','#EDE3D1']],
- fotos:[{id:'1773747310662-e7cc9e681226',v:'Frente'},{id:'1773747203295-dc002c421c33',v:'Espalda'},{id:'1773747203069-50170091264e',v:'Detalle',zoom:[.5,.5]}],
+ fotos:[{id:'1773747310662-e7cc9e681226',v:'Frente'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[96,58,56],M:[100,60,57],L:[106,62,58],XL:[112,64,59]},stock:{S:2,M:3,L:2,XL:1},
  modelo:'',
- desc:'Chompa tejida a mano por artesanas de la región, con punto grueso y mangas ranglan.',
+ desc:'Chompa tejida a mano por artesanas de la región, con trenzas, punto grueso y mangas ranglan.',
  material:'50 % lana de alpaca, 50 % acrílico',calce:'Regular',cuidado:'Lavar a mano en agua fría. Secar estirada en horizontal.',
  look:[12,9]},
 {id:17,cod:'NAT-017',n:'Polerón gris con capucha',c:'hombre',p:99,
