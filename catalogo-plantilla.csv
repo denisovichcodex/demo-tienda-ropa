@@ -1,8 +1,8 @@
 ﻿id,nombre,precio,precio_antes,categoria,tallas,tallas_agotadas,foto,disponible,etiqueta,orden,look
-NAT-001,Polera verde neón,95,,mujer,"S,M,L,XL",XL,https://nativa-demo.vercel.app/looks/nat-001-modelo.webp,si,Nuevo,10,
+NAT-001,Polera verde neón,95,,hombre,"S,M,L,XL",XL,https://nativa-demo.vercel.app/looks/nat-001-modelo.webp,si,Nuevo,10,
 NAT-002,Casaca negra urbana,149,,hombre,"S,M,L,XL",S,https://nativa-demo.vercel.app/looks/nat-002-modelo.webp,si,,20,
 NAT-003,Polo básico blanco,35,,basicos,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/nat-003-modelo.webp,si,,30,2
-NAT-004,Conjunto urbano,129,159,mujer,"S,M,L,XL",XL,https://nativa-demo.vercel.app/looks/nat-004-modelo.webp,si,,40,
+NAT-004,Conjunto urbano,129,159,hombre,"S,M,L,XL",XL,https://nativa-demo.vercel.app/looks/nat-004-modelo.webp,si,,40,
 NAT-005,Camisa blanca clásica,69,,hombre,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/nat-005-modelo.webp,si,,50,
 NAT-006,Polo oversize,39,,basicos,"S,M,L,XL",,https://nativa-demo.vercel.app/looks/polo-negro.webp,si,,60,3
 NAT-007,Chompas de colores,62,89,oferta,"S,M,L,XL","M,L,XL",https://nativa-demo.vercel.app/looks/nat-007-modelo.webp,si,,70,
