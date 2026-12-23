@@ -4,409 +4,300 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nativa, ropa urbana en Huánuco con envíos a todo el Perú (demo)</title>
-<meta name="description" content="Tienda de ropa urbana en Huánuco con envíos a todo el Perú (demo). Mira cada prenda puesta, compara tu talla en centímetros y pide por WhatsApp.">
+<meta name="description" content="Tienda de ropa urbana en Huánuco con envíos a todo el Perú (demo). Arma tu salida, compara tu talla en centímetros y pide por WhatsApp.">
 <link rel="canonical" href="https://nativa-demo.vercel.app/">
-<meta name="theme-color" content="#DCE6E8">
+<meta name="theme-color" content="#D8D8D6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Nativa"><meta property="og:locale" content="es_PE"><meta property="og:url" content="https://nativa-demo.vercel.app/">
-<meta property="og:title" content="Nativa: del perchero a la calle"><meta property="og:description" content="Mira cada prenda puesta, compara tu talla y pide por WhatsApp. Envíos a todo el Perú.">
-<meta property="og:image" content="https://nativa-demo.vercel.app/og-perchero.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Perchero con prendas de Nativa y una modelo con casaca roja">
+<meta property="og:title" content="Nativa: así te queda"><meta property="og:description" content="Combina las prendas, compara tu talla y pide por WhatsApp. Ropa urbana en Huánuco, con envíos a todo el Perú.">
+<meta property="og:image" content="https://nativa-demo.vercel.app/og-nativa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Un joven con polerón gris y una joven con casaca roja caminan por una calle de colores">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Anybody;font-weight:800;font-stretch:125%;font-display:swap;src:url(/fonts/anybody.woff2) format('woff2')}
 @font-face{font-family:'Hanken Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/hanken-grotesk.woff2) format('woff2')}
-@font-face{font-family:AnyFall;src:local('Arial Black');size-adjust:104%}
-/* 60 pared y blanco · 30 zócalo y tinta · 10 amarillo de sardinel (pedir y ofertas) */
-:root{--pared:#DCE6E8;--blanco:#fff;--zoc:#0B6E70;--tinta:#0D2B2E;--mut:#47646A;--line:#B9C8CB;--sard:#F7C600;--sard2:#E3B500;--vereda:#BFC9CB;--rojo:#A3211F;--barra:64px;--ease:cubic-bezier(.16,1,.3,1);--tit:Anybody,AnyFall,'Arial Black',sans-serif}
+@font-face{font-family:HanFall;font-weight:400 700;src:local('Arial');size-adjust:98%}
+/* 60 pared · 30 tinta y blanco · 10 rojo (solo pedir y agregar) */
+:root{--pared:#D8D8D6;--blanco:#fff;--tinta:#17191C;--gris:#4B4F54;--linea:#A9AAA8;--rojo:#BE1622;--rojo2:#9C0F1A;--sard:#fff;--m:clamp(18px,3.4vw,64px);--barra:64px;--ease:cubic-bezier(.16,1,.3,1);--tit:'Hanken Grotesk',HanFall,sans-serif;--pro:1.9342}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barra) + 12px);-webkit-text-size-adjust:100%}
-body{margin:0;font:17px/1.5 'Hanken Grotesk',system-ui,sans-serif;color:var(--tinta);background:var(--blanco);overflow-x:clip;-webkit-font-smoothing:antialiased;accent-color:var(--zoc)}
+html{scroll-behavior:smooth;scroll-padding-top:var(--barra);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.5 var(--tit);color:var(--tinta);background:var(--pared);overflow-x:clip;-webkit-font-smoothing:antialiased;accent-color:var(--rojo);caret-color:var(--rojo)}
 body.lock{overflow:hidden}
-::selection{background:var(--sard);color:var(--tinta)}
-a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-h1,h2,.tit{font-family:var(--tit);font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
-h3{margin:0;font-size:20px;line-height:1.25}
-h2{font-size:clamp(34px,5vw,64px)}
-p{text-wrap:pretty}
+::selection{background:var(--rojo);color:#fff}
+a{color:inherit;text-underline-offset:5px}img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,.tit{font-weight:700;letter-spacing:-.04em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,76px)}h3{font-size:20px;line-height:1.25}p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.w{max-width:1376px;margin:0 auto;padding:0 32px}
-section{scroll-margin-top:var(--barra)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:6px;background:var(--tinta);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:transform .16s var(--ease),background-color .2s}
-.btn:active,.sizes button:active{transform:scale(.97)}
-.btn.am{background:var(--sard);color:var(--tinta)}
+.salta{position:absolute;left:12px;top:-80px;z-index:99;background:var(--tinta);color:#fff;padding:12px 18px;font-weight:700}.salta:focus{top:8px}
+.nota{font-size:15px;color:var(--gris)}
+main section{position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--rojo);color:#fff;font-weight:700;font-size:18px;line-height:1.2;text-decoration:none;text-align:center;transition:transform .16s var(--ease),background-color .2s}
 .btn.bl{background:none;box-shadow:inset 0 0 0 2px var(--tinta);color:var(--tinta)}
-.btn:disabled{background:#C9D3D5;color:#3F565A;cursor:not-allowed}
-.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
-@media(hover:hover) and (pointer:fine){.btn:hover{background:#000}.btn.am:hover{background:var(--sard2)}.btn.bl:hover{background:var(--tinta);color:#fff}}
+.btn:active,.sizes button:active{transform:scale(.97)}
+.btn:disabled{background:var(--linea);color:var(--tinta);cursor:not-allowed}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--rojo2)}.btn.bl:hover{background:var(--tinta);color:#fff}.btn:disabled:hover{background:var(--linea)}}
 .sizes{display:flex;flex-wrap:wrap;gap:6px}
-.sizes button{min-width:46px;min-height:46px;padding:0 10px;border:2px solid var(--tinta);border-radius:6px;background:#fff;font-weight:700;transition:transform .16s var(--ease),background-color .15s}
+.sizes button{min-width:46px;min-height:46px;padding:0 10px;background:#fff;font-weight:600;transition:transform .16s var(--ease),background-color .15s}
 .sizes [aria-pressed=true]{background:var(--tinta);color:#fff}
-.sizes button:disabled{border-style:dashed;border-color:var(--mut);background:none;color:var(--mut);font-weight:400;text-decoration:line-through;cursor:not-allowed}
-.falta .sizes button:not(:disabled){box-shadow:0 0 0 3px var(--rojo)}
-.demo-bar{background:var(--tinta);color:#fff;font-size:14px;line-height:44px;height:44px;text-align:center;white-space:nowrap;overflow:hidden}
-.demo-bar a{font-weight:700;display:inline-block}
+.sizes button:disabled{background:none;box-shadow:inset 0 0 0 1px var(--linea);color:var(--gris);font-weight:400;text-decoration:line-through;cursor:not-allowed}
+.falta .sizes button:not(:disabled),.falta .tb button:not(:disabled){box-shadow:inset 0 0 0 2px var(--rojo)}
+input,select{min-height:48px;width:100%;border:0;border-bottom:2px solid var(--tinta);background:#fff;padding:0 12px;font-size:17px}
+label{font-weight:600}
+.x{width:48px;height:48px;display:grid;place-items:center;flex:none}.x svg,.fl svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.5}
+/* encabezado */
+.demo-bar{background:var(--tinta);color:#fff;font-size:14px;line-height:44px;height:44px;text-align:center;white-space:nowrap;overflow:hidden}.demo-bar a{font-weight:700;display:inline-block}
 header{position:sticky;top:0;z-index:50;height:var(--barra);background:var(--pared)}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font:800 27px/44px var(--tit);font-stretch:125%;letter-spacing:-.04em;text-decoration:none}
-.links{display:flex;gap:26px}.links a{font-weight:600;text-decoration:none;line-height:44px}.links a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.acts{display:flex;align-items:center;gap:8px}
-.bolsa{min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--tinta);color:#fff;font-weight:700;font-size:16px}
-.bolsa span{font-variant-numeric:tabular-nums}
-.burger{display:none;position:relative;width:44px;height:44px;border:0;background:none}
-.burger i{position:absolute;left:10px;right:10px;height:3px;background:currentColor;transition:transform .25s var(--ease)}.burger i:first-child{top:16px}.burger i:last-child{top:25px}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--m)}
+.logo{font-weight:700;font-size:30px;line-height:44px;letter-spacing:-.04em;text-decoration:none}
+.links{display:flex;gap:30px}.links a,.bolsa{font-weight:600;line-height:44px;text-decoration:none}.links a:hover,.bolsa:hover{text-decoration:underline;text-decoration-thickness:2px}
+.acts{display:flex;align-items:center;gap:10px}.bolsa{min-height:44px;padding:0 4px;font-size:17px;text-underline-offset:5px}.bolsa span{display:inline-block;min-width:28px;line-height:28px;margin-left:4px;background:var(--tinta);color:#fff;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.burger{display:none;position:relative;width:44px;height:44px;margin-right:-10px}.burger i{position:absolute;left:10px;right:10px;height:3px;background:currentColor;transition:transform .25s var(--ease)}.burger i:first-child{top:16px}.burger i:last-child{top:25px}
 .burger[aria-expanded=true] i:first-child{transform:translateY(4.5px) rotate(45deg)}.burger[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
-.mnav{position:fixed;inset:0;z-index:45;background:var(--pared);padding:128px 18px 30px;display:flex;flex-direction:column;overflow:auto;opacity:0;transition:opacity .2s}
-.mnav[hidden]{display:none}.mnav.on{opacity:1}.mnav a{font:800 29px/1.1 var(--tit);font-stretch:125%;letter-spacing:-.03em;text-decoration:none;padding:15px 0;border-bottom:2px solid var(--tinta)}.mnav p{margin:22px 0 0}
-/* 1. el perchero */
-.hero{--h:clamp(250px,42svh,430px)}
-.puesto{position:relative;height:calc(100svh - 108px - 104px);min-height:400px;max-height:860px;overflow:clip;background:linear-gradient(var(--pared) 0 47%,var(--zoc) 47%)}
-.tubo{position:absolute;left:0;right:0;top:12px;height:12px;background:linear-gradient(#F4F8F9,#8FA0A4 45%,#5E7074);box-shadow:0 10px 12px -8px rgba(13,43,46,.35)}
-.perchas{position:absolute;inset:0 0 auto;margin:0;padding:3px 420px 40px 24px;list-style:none;display:flex;align-items:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
-.perchas::-webkit-scrollbar{display:none}
-.perchas li{flex:none;margin-right:-14px}
-.perchas button{position:relative;display:block;border:0;padding:0;background:none;transform-origin:50% 14px;transition:transform .5s var(--ease)}
-.perchas img{height:var(--h);width:auto;max-width:none;filter:drop-shadow(0 12px 9px rgba(13,43,46,.25));transition:opacity .3s,transform .5s var(--ease)}
-.perchas .pant{padding:0 18px}.perchas .pant img{height:calc(var(--h)*1.22)}
-.perchas .recta{width:calc(var(--h)*.68);height:calc(var(--h)*.86);object-fit:cover;margin-top:46px}
-.vacio{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .3s;text-align:center;font-size:15px;font-weight:600;line-height:1.25}
-.vacio svg{display:block;width:min(150px,80%);margin:0 auto 6px}
-.perchas [aria-pressed=true] img,.perchas .fuera img{opacity:0;transform:translateY(60px)}.perchas [aria-pressed=true] .vacio,.perchas .fuera .vacio{opacity:1}
-.perchas .ago{position:absolute;left:50%;top:56%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:15px;font-weight:700;padding:3px 10px;border-radius:4px}
-@media(hover:hover) and (pointer:fine){.perchas button:hover{transform:rotate(-2deg)}}
-.pasa{position:absolute;right:410px;bottom:26px;display:flex;gap:6px}.pasa button{width:46px;height:46px;border:0;border-radius:6px;background:var(--tinta);display:grid;place-items:center}.pasa svg{width:22px;fill:none;stroke:#fff;stroke-width:2.5}.pasa button:disabled{opacity:.35}
-.modelo{position:absolute;right:70px;bottom:0;margin:0;height:calc(100% - 8px);width:300px;pointer-events:none}
-.modelo img{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
-.modelo.cerca img{height:94%}
-.modelo.colgada img{bottom:auto;top:4px;height:76%}
-.modelo figcaption{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:230px;padding:8px 12px;background:#fff;border-radius:6px;font-size:15px;line-height:1.35;text-align:center}
-.modelo figcaption:empty{display:none}
-.modelo.entra img{animation:entra .5s var(--ease)}
-@keyframes entra{from{opacity:0;transform:translateX(calc(-50% - 70px))}}
-.dice{position:absolute;left:32px;bottom:26px;color:#fff;pointer-events:none}
-.dice h1{font-size:clamp(56px,min(7.6vw,11.4svh),116px);line-height:.94}
-.dice p{margin:16px 0 0;font-size:19px;max-width:44ch}
-.sardinel{background:var(--sard);border-bottom:14px solid var(--vereda)}
-.pide{position:sticky;bottom:0;z-index:20}
-.pide .w{display:flex;align-items:center;gap:26px;min-height:90px}
-.pide .q{min-width:0;flex:1;line-height:1.35}.pide .q b{font-size:20px;display:block}.pide .q a{font-weight:600;display:inline-block;padding:11px 0;margin:-11px 0}
-.pide .p{font:800 32px/1 var(--tit);font-stretch:125%;letter-spacing:-.03em;white-space:nowrap}
-.pide .sizes button{background:none}.pide .sizes [aria-pressed=true]{background:var(--tinta)}
-.pide .btn{min-width:210px;gap:0}.d{white-space:pre}
-/* pantallas anchas y bajas (laptop): el título va en una línea y las prendas se achican para que quepa todo */
-@media(min-width:701px) and (max-height:760px){.hero{--h:clamp(190px,37svh,280px)}.dice{bottom:20px}.dice h1{font-size:clamp(28px,3.7vw,52px)}.dice br{display:none}.dice p{margin-top:10px;max-width:none}}
-@media(min-width:701px) and (max-width:1020px){.dice h1{font-size:clamp(28px,min(5.9vw,9svh),60px)}.dice p{max-width:32ch}.pasa{right:262px}}
-@media(max-width:380px),(min-width:701px) and (max-width:1020px){.vacio{font-size:0}}
-@media(max-height:480px){.pide{position:relative}}
-@media(min-width:701px) and (max-width:1180px) and (max-height:760px){.pasa{display:none}.dice p{max-width:46ch}.dice h1{font-size:clamp(28px,3.4vw,40px)}}
-/* 2. la escena: sin soporte o con menos movimiento se ve quieta y completa */
-.escena{background:var(--pared)}
-.fijo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 60px;align-items:end;max-width:1240px;margin:auto;padding:72px 32px 0}
-.pasos{list-style:none;margin:0;padding:0 0 60px;font-size:21px;line-height:1.4}.pasos li{max-width:27ch;margin-top:16px}.pasos b{font-size:26px;display:block;line-height:1.2}
-.e-txt{display:grid;align-content:start;gap:12px;align-self:stretch}
-.caja{position:relative;height:640px;aspect-ratio:475/1013;margin:0 80px 0 350px}
-.caja>img{position:absolute;max-width:none}
-.e-puesta{inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
-.e-prenda{width:92%;height:auto;right:108%;top:0}
-.e-lado,.escena .tubo{display:none}
-.cota{position:absolute;font-weight:700;font-size:19px;color:var(--tinta)}
-.cota:before{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px var(--tinta)}
-.cota span{position:absolute;background:#fff;padding:2px 9px;border-radius:4px;white-space:nowrap;box-shadow:0 0 0 1px var(--tinta)}
-.c-a{left:17%;right:17%;top:47%;height:4px}.c-a:before{inset:0}.c-a span{left:50%;top:50%;transform:translate(-50%,-50%)}
-.c-l{left:104%;top:19%;height:56%;width:4px}.c-l:before{inset:0}.c-l span{left:50%;top:50%;transform:translate(-50%,-50%)}
-@media(min-width:701px) and (max-width:1180px){.caja{height:min(460px,56vw);margin:0 70px 0 0}.e-prenda{display:none}}
-@media (prefers-reduced-motion:no-preference) and (min-height:481px){@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
-.escena{height:280vh;view-timeline:--e block;background:none}
-.fijo{position:sticky;top:var(--barra);height:calc(100svh - var(--barra));max-width:none;padding:0;display:block;overflow:clip;background:linear-gradient(var(--pared) 0 88%,var(--zoc) 88%)}
-.escena .tubo{display:block;top:2.4%;left:50%;right:auto;width:200vw;transform:translateX(-50%)}
-.e-txt{position:absolute;left:max(32px,calc(50vw - 600px));top:8%;bottom:14%;width:min(560px,44vw);z-index:2;align-content:center;gap:clamp(10px,2.5svh,28px)}.e-txt h2{font-size:clamp(34px,min(5.6vw,11svh),88px)}
-.pasos{padding:0;font-size:clamp(17px,2.6svh,21px)}.pasos b{font-size:clamp(20px,3.2svh,27px)}.pasos li{margin-top:clamp(8px,2svh,20px);max-width:34ch}
-.caja{position:absolute;left:min(73%,calc(50% + 330px));bottom:0;height:min(100svh - var(--barra) - 14px,880px,82vw);margin:0;transform:translateX(-50%)}
-.e-prenda{display:block;right:auto;left:-4%;width:108%;top:12%;transform-origin:50% 0}
-.e-lado{display:block;top:1.6%;width:100%;height:auto;transform-origin:50% 0}
-.e-prenda,.e-puesta,.e-lado,.cota,.pasos li{animation:linear both;animation-timeline:--e}
-.e-prenda{animation-name:baja;animation-range:contain 0% contain 62%}
-.e-lado.i{left:186%;animation-name:sed;animation-range:contain 4% contain 40%}.e-lado.d{left:96%;animation-name:sed;animation-range:contain 4% contain 40%}
-.e-puesta{animation-name:viene;animation-range:contain 0% contain 62%}
-.c-a{animation-name:abre;animation-range:contain 66% contain 80%;transform-origin:50% 50%}
-.c-l{animation-name:crece;animation-range:contain 72% contain 86%;transform-origin:50% 0}
-.pasos li:nth-child(1){animation:none}
-.pasos li:nth-child(2){animation-name:ult;animation-range:contain 38% contain 45%}
-.pasos li:nth-child(3){animation-name:ult;animation-range:contain 66% contain 74%}
-}}
-@keyframes baja{0%,12%{opacity:1;transform:translateY(-15.5%) scale(1.12)}72%{opacity:1;transform:none}72.01%,100%{opacity:0;transform:none}}
-@keyframes sei{to{transform:translateX(-160%);opacity:0}}@keyframes sed{to{transform:translateX(160%);opacity:0}}
-/* cambio en seco: la prenda colgada y la puesta nunca se ven a la vez */
-@keyframes viene{0%,72%{opacity:0}72.01%,to{opacity:1}}
-@keyframes abre{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}
-@keyframes crece{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
-@keyframes pri{0%,70%{opacity:1}100%{opacity:0}}
-@keyframes med{0%{opacity:0;transform:translateY(16px)}25%,75%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@keyframes ult{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
-/* 3. encuentra tu talla */
-.queda{padding:104px 0 112px}
-.queda .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:72px;align-items:center}
-.regla{position:relative;height:600px;display:flex;justify-content:center}
-.regla>div{position:relative;height:100%}.regla img{height:100%;width:auto;max-width:none}
-.regla .c-a{left:21%;right:21%;top:52%}.regla .c-l{left:calc(100% + 34px);top:13%;height:85%}
-.regla .pant .c-a{left:3%;right:3%;top:16%}.regla .pant .c-l{top:13%;height:87%}
-.campo{display:grid;gap:6px;font-weight:700;font-size:16px}
-.campo select,.campo input{width:100%;min-height:52px;padding:0 14px;border:2px solid var(--tinta);border-radius:6px;background:#fff;font-size:18px;font-weight:600}
-.queda h2+p{font-size:19px;margin:16px 0 24px;max-width:46ch}
-.compara{margin:22px 0;padding:20px;background:var(--pared);border-radius:6px}
-.compara .fila{display:flex;align-items:center;gap:12px}.compara input{width:104px}
-.compara output{display:block;margin-top:12px;font-size:18px;min-height:54px}
-.med{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 40px;margin:18px 0 24px}.med dt{grid-row:1;color:var(--mut);font-size:16px}.med dd{margin:0;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
-/* 4. looks en la misma vereda */
-.looks{overflow:clip;background:linear-gradient(var(--pared) 0 400px,var(--zoc) 400px);padding-top:88px}
-.looks h2+p{margin:12px 0 0;font-size:19px;max-width:48ch}
-.gente{display:grid;grid-template-columns:repeat(4,1fr);max-width:1376px;margin:26px auto 0;padding:0 32px}
-.gente button{position:relative;border:0;background:none;padding:0;color:inherit}
-.gente img{height:min(560px,42vw);width:auto;max-width:none;margin:0 auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3));transition:transform .4s var(--ease)}
-.gente button:first-child span{border-image:linear-gradient(var(--sard) calc(100% - 14px),var(--vereda) 0) fill 0/0/0 100vw 14px}.gente span{display:block;position:relative;margin-top:-1px;padding:16px 8px 18px;background:var(--sard);line-height:1.35;box-shadow:0 14px 0 var(--vereda)}
-.gente button:before,.gente button:after{content:"";position:absolute;bottom:0;height:0}
-.gente b{display:block;font-size:20px}
-.gente [aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
-@media(hover:hover) and (pointer:fine){.gente button:hover img{transform:translateY(-8px)}}
-.look{background:#fff;margin-top:14px}.look[hidden]{display:none}.look .w{padding-top:44px;padding-bottom:64px}
-.look .cab{display:flex;justify-content:space-between;gap:16px;align-items:center}
-.its{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
-.its li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-content:start}
-.its .th{border:0;padding:0;background:var(--pared);border-radius:6px;overflow:hidden;height:128px}.its .th img{width:100%;height:100%;object-fit:cover}
-.its b{display:block;line-height:1.3}.its small{display:block;font-size:16px;color:var(--mut);margin:2px 0 8px}.its .falta small{color:var(--rojo);font-weight:700}
-.cierra{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;margin-top:30px;padding-top:24px;border-top:2px solid var(--tinta)}
-.cierra .tit{font-size:38px}.cierra p{margin:0}.cierra .btn{margin-left:auto}
-.x{flex:none;width:46px;height:46px;border:0;border-radius:6px;background:var(--pared);display:grid;place-items:center}.x svg{width:22px;stroke:currentColor;stroke-width:2.5}
-/* 5. catálogo */
-.catalogo{padding:112px 0 100px;background:#fff}
-.filtros{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:28px 0 8px;font-size:17px}
-.filtros div{display:flex;flex-wrap:wrap;gap:6px}
-.filtros button{min-height:46px;padding:0 16px;border:2px solid var(--tinta);border-radius:6px;background:none;font-weight:600}.filtros button[aria-pressed=true]{background:var(--tinta);color:#fff}
-.filtros label{display:flex;align-items:center;gap:10px;font-weight:600}.filtros select{min-height:46px;border:2px solid var(--tinta);border-radius:6px;background:#fff;padding:0 10px;font-weight:600}
-#cuantas{margin:0 0 20px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
-.pd{position:relative;border:0;background:none;padding:0;text-align:left;display:block;width:100%}
-.pd .ph{display:block;position:relative;aspect-ratio:4/5;background:var(--pared);border-radius:6px;overflow:hidden}.pd .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-.pd .ph em{position:absolute;left:0;top:14px;background:var(--tinta);color:#fff;font-style:normal;font-weight:700;font-size:15px;padding:4px 11px;border-radius:0 4px 4px 0}.pd .ph em.of{background:var(--sard);color:var(--tinta)}
-.pd b{display:block;margin-top:12px;font-size:18px;line-height:1.3}.pd .pr{display:block;font-weight:700}.pr s{font-weight:400;color:var(--mut)}
-.pd .ts{display:block;color:var(--mut);font-size:16px}
-.pd .ab{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.pd.sin .ph img{opacity:.5}
-@media(hover:hover) and (pointer:fine){.pd:hover .ph img{transform:scale(1.03)}}
-.nada{grid-column:1/-1;font-size:19px;margin:20px 0}
-.nofoto{display:grid;place-items:center;width:100%;height:100%;padding:12px;text-align:center;color:var(--mut);font-size:16px;background:var(--pared)}
-/* envíos, preguntas y tienda */
-.envios{background:var(--pared);padding:96px 0}
-.envios .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px 72px}
-.envios dl{margin:0;display:grid}.envios dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 26px;padding:18px 0;border-top:2px solid var(--tinta)}.envios dt{font-weight:700;font-size:19px}.envios dd{margin:0}
-.preg{padding:100px 0}.preg .w{max-width:964px}
-.preg h2{margin-bottom:26px}
-details{border-top:2px solid var(--tinta)}details:last-of-type{border-bottom:2px solid var(--tinta)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font-size:19px;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary:after{content:"";flex:none;width:12px;height:12px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}details[open] summary:after{transform:rotate(225deg) translate(-3px,-3px)}
-details p{margin:0;padding:0 40px 22px 0;max-width:70ch}
-.tienda{background:var(--pared);display:grid;grid-template-columns:1fr 1fr}
-.tienda>div{padding:80px 32px 80px max(32px,calc((100vw - 1312px)/2))}.tienda dl{margin:24px 0 0;display:grid;gap:14px}.tienda dt{font-weight:700}.tienda dd{margin:0}
-.map{width:100%;height:100%;min-height:360px;border:0;display:block}
-footer{background:var(--tinta);color:#D5E1E3;padding:52px 0 40px;font-size:16px}
-footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px 60px}footer p{margin:0;max-width:52ch}footer a,footer button{display:inline-flex;align-items:center;min-height:44px;color:#fff;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px}footer nav{display:flex;flex-wrap:wrap;gap:0 24px;align-content:start}
+.mnav{position:fixed;inset:0;z-index:49;background:var(--pared);padding:calc(var(--barra) + 56px) var(--m) 24px;display:flex;flex-direction:column;overflow-y:auto;opacity:0;transform:translateY(-12px);transition:opacity .2s,transform .3s var(--ease)}.mnav[hidden]{display:none}.mnav.on{opacity:1;transform:none}
+.mnav a{font-weight:700;font-size:clamp(30px,5.6svh,42px);line-height:1.35;letter-spacing:-.04em;text-decoration:none}.mnav p{margin-top:auto;padding-top:20px}
+/* portada */
+.hero{overflow:hidden;height:calc(100svh - 108px);min-height:480px;--bh:max(60vw,118svh)}
+.hero h1{position:absolute;inset:0;font-size:min(12.6vw,27svh);z-index:1}.hero h1 span{position:absolute;top:26svh;white-space:nowrap}
+.hero h1 .i{right:calc(50% + var(--bh)*.165)}.hero h1 .d{left:calc(50% + var(--bh)*.165)}
+.hf{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+.hf img{position:absolute;height:calc(var(--bh)*1.13);width:auto;max-width:none;left:50%;top:calc(var(--bh)*-.062);transform:translateX(-50%)}
+.hero .sub{position:absolute;z-index:3;left:var(--m);bottom:36px;width:min(340px,28vw)}.hero .sub p{margin-bottom:20px;font-size:19px;line-height:1.4}
+.hero .pr{position:absolute;z-index:3;right:var(--m);bottom:36px;text-align:right;text-decoration:none;line-height:1.4}.hero .pr b{display:block;font-size:19px}
+/* calle */
+.calle{padding-top:clamp(56px,7vw,110px)}.calle h2{padding:0 var(--m);position:relative;z-index:2}
+.calle .foto{position:relative;margin-top:-18px}.calle img{width:100%;height:auto}
+.calle picture{display:block;-webkit-mask:linear-gradient(transparent,#000 15%,#000 90%,transparent);mask:linear-gradient(transparent,#000 15%,#000 90%,transparent)}
+.toca{position:absolute;text-align:left}.toca:before{content:"";position:absolute;left:50%;top:36%;width:22px;height:22px;margin:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(23,25,28,.55);transition:transform .25s var(--ease)}
+.toca span{position:absolute;background:#fff;padding:9px 14px;line-height:1.25;white-space:nowrap}.toca b,.toca i{display:block;font-style:normal}
+.t17{left:51.2%;width:13.6%;top:31%;height:32%}.t17 span{right:calc(100% + 14px);top:20%}
+.t8{left:65.4%;width:13.4%;top:36%;height:26%}.t8 span{left:calc(100% + 14px);top:16%}
+@media(hover:hover){.toca:hover:before{transform:scale(1.25)}.toca:hover b{text-decoration:underline}}
+.calle .nota{padding:6px var(--m) 0;color:var(--tinta);font-size:17px}
+/* escena: del gancho a puesta */
+.escena{height:250svh;view-timeline-name:--esc;margin-top:clamp(40px,6vw,90px)}
+.fijo{position:sticky;top:var(--barra);height:calc(100svh - var(--barra));overflow:hidden;--H:calc(100svh - var(--barra) - 10px);--cx:74%;--gx:45%}
+.e-txt{position:absolute;z-index:4;left:var(--m);top:50%;transform:translateY(-50%);width:min(27vw,400px)}.e-txt p{margin:18px 0 24px}
+.esc{position:absolute;inset:0}.riel-g{position:absolute;left:0;top:calc(var(--H)*.047);height:5px;width:calc(var(--gx) + 9vw);background:var(--tinta)}
+.lienzo{position:absolute;top:4px;left:var(--cx);height:var(--H);width:calc(var(--H)/var(--pro));margin-left:calc(var(--H)/var(--pro)/-2)}
+.lienzo>img{position:absolute;inset:0;width:100%;height:100%}.cara{clip-path:inset(0 0 79.9% 0)}
+.viaja{position:absolute;left:-20%;right:-20%;top:13.61%;height:44.25%;--dx:calc((var(--gx) - var(--cx))*1);}
+.tapa,.pone{overflow:hidden}.tapa{position:absolute;inset:-27.57% 0 0;transform:translateY(100%);-webkit-mask:linear-gradient(transparent,#000 8.86%);mask:linear-gradient(transparent,#000 8.86%)}.tapa img{position:absolute;left:25.3%;width:49.4%;height:auto;top:22.71%;transform:translateY(-134.2%)}
+.pone{position:absolute;left:0;right:0;top:13.61%;height:51.45%;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}.pone img{position:absolute;left:0;top:-26.45%;width:100%;height:194.4%;max-width:none}
+.raya{position:absolute;display:block}.ra{left:31%;right:31%;top:33%;height:3px;background:#fff}.rl{left:13%;top:18%;height:37%;width:3px;background:var(--tinta)}
+.mide{position:absolute;left:var(--gx);top:50%;transform:translate(-50%,-50%);display:grid;gap:22px}.mide div{display:flex;flex-direction:column-reverse}.mide dd{font-weight:700;font-size:clamp(46px,6.4vw,100px);letter-spacing:-.04em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}.mide dt{font-size:18px}
+@keyframes viaja{0%,8%{transform:translate(var(--sx),var(--sy)) scale(var(--ss,1))}46%,to{transform:scale(.85,1)}}
+@keyframes quita{0%,46%{transform:none}64%{transform:translateY(91.14%)}68%,to{transform:translateY(100%)}}@keyframes quitaI{0%,46%{transform:none}64%{transform:translateY(-122.3%)}68%,to{transform:translateY(-134.2%)}}
+@keyframes pone{0%,46%{transform:translateY(-100%)}64%,to{transform:none}}@keyframes poneI{0%,46%{transform:translateY(51.45%)}64%,to{transform:none}}
+@keyframes rayaX{0%,68%{transform:scaleX(0)}80%,to{transform:none}}@keyframes rayaY{0%,68%{transform:scaleY(0)}80%,to{transform:none}}
+@keyframes num{0%,66%{opacity:0;transform:translate(-50%,-38%)}80%,to{opacity:1;transform:translate(-50%,-50%)}}
+@media(prefers-reduced-motion:no-preference){
+.viaja,.tapa,.tapa img,.pone,.pone img,.raya,.mide{animation:1s linear both paused}
+.viaja{--sx:calc((74 - 45)*-1vw);--sy:calc(var(--H)*-.1);animation-name:viaja}.tapa{animation-name:quita}.tapa img{animation-name:quitaI}.pone{animation-name:pone}.pone img{animation-name:poneI}.ra{animation-name:rayaX}.rl{transform-origin:top;animation-name:rayaY}.mide{animation-name:num}
+@supports(animation-timeline:--esc){.viaja,.tapa,.tapa img,.pone,.pone img,.raya,.mide{animation-duration:auto;animation-play-state:running;animation-timeline:--esc;animation-range:contain 0% contain 100%}}}
+/* mezclador */
+.mez{display:grid;grid-template-columns:minmax(260px,25%) minmax(0,1fr) minmax(290px,26%);column-gap:clamp(18px,2vw,36px);align-items:center;padding:0 var(--m);margin-top:clamp(56px,7vw,110px);--H:clamp(520px,calc(100svh - var(--barra) - 16px),860px)}
+.mz-t p{margin-top:16px}.quien{display:flex;margin-top:22px}.quien button{flex:1;min-height:50px;font-weight:700;background:#fff}.quien [aria-pressed=true]{background:var(--tinta);color:#fff}
+.arm{margin-top:24px}#lks{display:grid;margin-top:8px}#lks button{min-height:46px;text-align:left;font-weight:600;border-top:1px solid var(--linea);display:flex;justify-content:space-between;align-items:center;gap:10px}#lks button:last-child{border-bottom:1px solid var(--linea)}#lks span{font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}#lks [aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}#lks b{font-weight:600}
+.mz-e{position:relative;height:var(--H);--w:calc(var(--H)*.36)}
+.rieles{position:absolute;inset:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.riel{position:absolute;left:0;right:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 calc(50% - var(--w)/2)}.riel::-webkit-scrollbar{display:none}
+.riel.ar{top:0;height:63.8%;z-index:2}.riel.ab{top:44.9%;bottom:0}
+.riel button{flex:none;width:var(--w);height:100%;position:relative;scroll-snap-align:center;scroll-snap-stop:always;outline-offset:-6px}
+.riel img{position:absolute;left:50%;height:var(--H);width:auto;max-width:none;top:0;transform:translateX(-50%);opacity:.26;transition:opacity .28s;pointer-events:none}.riel .on img{opacity:1}.riel.ab img{top:calc(var(--H)*-.449)}
+.fl{position:absolute;z-index:3;width:52px;height:52px;display:grid;place-items:center;background:#fff;transition:transform .16s var(--ease)}.fl:active{transform:scale(.94)}.fl.an{left:0}.fl.si{right:0}.fl.ar{top:32%}.fl.ab{top:72%}.fl:disabled{opacity:.35;cursor:default}
+.mz-p{padding:0}.it{padding:14px 0;border-top:2px solid var(--tinta)}.it .n{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:18px;line-height:1.25;margin-bottom:9px}.it .n button{font-weight:700;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;min-height:44px;margin:-7px 0}.it .n>span{white-space:nowrap}.it s{font-weight:400;color:var(--gris)}
+.mas{display:flex;gap:10px;align-items:flex-start;font-weight:600;line-height:1.35;cursor:pointer}.mas input{width:24px;min-height:24px;height:24px;flex:none;margin:0}.mas+.sizes{margin-top:10px}
+.suma{border-top:2px solid var(--tinta);padding-top:12px}.suma strong{display:block;font-size:46px;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}.suma p{min-height:26px}.suma .av{font-weight:600;color:var(--rojo2)}.mz-p .btn{width:100%;margin-top:8px}
+/* catálogo */
+.catalogo{padding:clamp(70px,8vw,130px) 0 0}.catalogo>h2{padding:0 var(--m)}
+.filtros{display:grid;grid-template-columns:1fr 220px 130px 200px;gap:14px;align-items:end;padding:26px var(--m) 0}.filtros label{font-size:15px}#filters{display:flex;flex-wrap:wrap;gap:4px 22px}#filters button{min-height:48px;font-weight:600;border-bottom:3px solid transparent}#filters [aria-pressed=true]{border-color:var(--tinta)}
+#cuantas{padding:12px var(--m) 0;color:var(--gris)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:46px;margin-top:14px;padding:0 calc(var(--m) - 14px)}
+.pd{text-align:left;align-self:start;--t:clamp(330px,31vw,560px)}
+.ph{display:block;position:relative;overflow:hidden;height:var(--t);-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.ph.pa{-webkit-mask:linear-gradient(transparent,#000 10%);mask:linear-gradient(transparent,#000 10%)}
+.ph img.cu{position:absolute;height:calc(var(--t)*1.6);width:auto;max-width:none;left:50%;top:calc(var(--t)*-.07);transform:translateX(-50%);transition:transform .5s var(--ease);transform-origin:50% 30%}.ph.pa img.cu{top:auto;bottom:0;transform-origin:50% 75%}
+.ph img:not(.cu){width:100%;height:100%;object-fit:cover}
+@media(hover:hover) and (pointer:fine){.pd:hover img.cu{transform:translateX(-50%) scale(1.07)}.pd:hover b{text-decoration:underline}}
+.pd .d{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 14px 0}.pd b{font-size:18px;line-height:1.3}.pd .pz{font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}.pd s{font-weight:400;color:var(--gris)}.pd .pz s{font-size:16px}.pd small{font-size:15px;color:var(--gris);grid-column:1/-1}.pd small em{font-style:normal;font-weight:700;color:var(--tinta)}
+.nofoto{display:grid;place-items:center;height:100%;padding:12px;text-align:center;background:#C9C9C6;font-size:15px}
+.nada{grid-column:1/-1;padding:40px 14px;font-size:20px}.nada button{font-weight:700;text-decoration:underline;min-height:44px}
+/* chompa */
+.chompa{margin-top:clamp(70px,8vw,130px);min-height:min(100svh,900px);display:grid;align-items:center;overflow:hidden}
+.chompa picture{grid-area:1/1;justify-self:end;width:min(46vw,76svh)}.chompa img{width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 12%,#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 12%,#000 92%,transparent);mask-composite:intersect}
+.chompa picture{margin-right:0}.chompa div{grid-area:1/1;z-index:2;padding-left:var(--m);width:min(48vw,720px)}.chompa h2{font-size:clamp(44px,7.4vw,124px)}.chompa p{margin:22px 0;font-size:20px;max-width:24em}
+/* tallas */
+.tallas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,90px);align-items:center;padding:0 var(--m);margin:clamp(70px,8vw,130px) 0 60px}
+.tl-f{display:grid;place-items:center}.tl-f div{position:relative;height:clamp(420px,72svh,680px)}.tl-f img{height:100%;width:auto;max-width:none}.tl-f i{position:absolute;display:block;background:var(--tinta)}.tl-f span{position:absolute;font-weight:700;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-d>.campo{display:block;margin-top:22px}.tl-d fieldset{border:0;padding:0;margin:24px 0 0}.tl-d legend{font-weight:700;font-size:20px;padding:0}.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;align-items:end}.dos label{font-size:16px}.cm{display:flex;align-items:center;gap:8px}.tl-d output{display:block;min-height:78px;margin:14px 0 10px}
+.tb{display:grid;margin-top:12px}.tb .h,.tb button{display:grid;grid-template-columns:64px repeat(3,1fr);align-items:center;text-align:left;padding:0 14px}.tb .h{font-size:15px;color:var(--gris);line-height:30px}.tb button{min-height:46px;border-top:1px solid var(--linea);font-variant-numeric:tabular-nums;transition:background-color .15s}.tb button b{font-size:19px}.tb [aria-pressed=true]{background:var(--tinta);color:#fff}.tb button:disabled{color:var(--gris);cursor:not-allowed}.tb button:disabled b{text-decoration:line-through}.tb button:disabled em{font-style:normal;font-weight:600}
+@media(hover:hover){.tb button:hover:not(:disabled):not([aria-pressed=true]){background:#fff}}
+.tb+.nota{margin-top:8px}
+/* envíos y preguntas */
+.envios,.preg{padding:clamp(70px,8vw,130px) var(--m) 0}.envios h2{max-width:13em}
+.envios dl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(20px,3vw,52px);margin-top:34px}.envios dt{font-weight:700;font-size:21px;padding-top:12px;border-top:2px solid var(--tinta);margin-bottom:6px}
+.temas{margin-top:34px}.tema{display:grid;grid-template-columns:minmax(204px,1fr) 3fr;border-top:2px solid var(--tinta)}.tema h3{padding:16px 0}.tema details+details{border-top:1px solid var(--linea)}.tema summary{min-height:56px;padding:14px 40px 14px 0;font-weight:600;font-size:19px;line-height:1.4;cursor:pointer;list-style:none;position:relative}.tema summary::-webkit-details-marker{display:none}.tema summary:after{content:"";position:absolute;right:8px;top:22px;width:11px;height:11px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s var(--ease)}.tema [open] summary:after{transform:translateY(5px) rotate(225deg)}.tema details p{padding:0 40px 20px 0;max-width:62ch}
+/* pie */
+footer{margin-top:clamp(80px,9vw,140px);background:var(--tinta);color:#fff;padding:56px var(--m) 28px;scroll-margin-top:var(--barra)}footer :focus-visible{outline-color:#fff}
+.pie{display:grid;grid-template-columns:1.3fr 1.3fr .8fr 1fr 1.5fr;gap:30px clamp(20px,3vw,48px)}.pie h2{font-size:18px;letter-spacing:0;line-height:1.3;margin-bottom:10px}.pie p+p{margin-top:10px}.pie .logo{font-size:44px}.pie nav{display:flex;flex-direction:column;align-items:flex-start}.pie nav a,.pie nav button{line-height:1.3;min-height:44px;display:flex;align-items:center;text-align:left;text-decoration:none}.pie nav a:hover,.pie nav button:hover{text-decoration:underline;text-underline-offset:5px}.pie iframe{border:0;width:100%;height:230px;filter:grayscale(1)}
+.fin{margin-top:36px;padding-top:18px;border-top:1px solid #55585C;font-size:15px;color:#D8D8D6}
 /* bolsa */
-.ov{position:fixed;inset:0;background:rgba(13,43,46,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}.ov.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:#fff;z-index:80;transform:translateX(100%);transition:transform .35s cubic-bezier(.32,.72,0,1),visibility .35s;display:flex;flex-direction:column;visibility:hidden}
-.drawer.on{transform:none;visibility:visible}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:2px solid var(--tinta)}.dh h2{font-size:27px}
-.items{flex:1;overflow:auto;padding:4px 20px}
-.ci{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.ci img,.ci .nofoto{width:64px;height:80px;object-fit:cover;border-radius:4px;background:var(--pared);font-size:0}
-.ci b{line-height:1.3}.ci small{display:block;font-size:15px;color:var(--mut)}
-.qty{display:flex;align-items:center;gap:6px;margin-left:-6px;font-weight:700}.qty button{width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1}
-.empty{padding:44px 0;text-align:center}.empty b{display:block;font-size:20px}
-.ci-aviso{margin:12px 0;padding:10px 12px;background:var(--sard);border-radius:4px;font-size:16px}
-.df{padding:16px 20px max(16px,env(safe-area-inset-bottom));border-top:2px solid var(--tinta);display:grid;gap:12px}
-.df .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.df .tot b{font:800 30px/1 var(--tit);font-stretch:125%;letter-spacing:-.03em}
-.df label{display:grid;gap:4px;font-size:15px;font-weight:700}.df label[hidden]{display:none}
-.df input:not([type=checkbox]),.df select{min-width:0;width:100%;min-height:46px;padding:0 12px;border:2px solid var(--tinta);border-radius:6px;background:#fff;font-weight:500;font-size:16px}
-.df .acepto{grid-template-columns:24px 1fr;gap:10px;font-weight:400;line-height:1.4;min-height:44px}.df .acepto input{width:24px;height:24px;margin:0}
-.df p{margin:0;font-size:15px;color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160px);background:var(--tinta);color:#fff;padding:13px 20px;border-radius:6px;font-weight:700;font-size:16px;z-index:90;transition:transform .35s var(--ease);width:max-content;max-width:calc(100vw - 32px);text-align:center}.toast.on{transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:rgba(23,25,28,.6);z-index:79;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.ov.on{opacity:1;visibility:visible}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(470px,100%);background:var(--pared);z-index:80;transform:translateX(100%);transition:transform .25s cubic-bezier(.32,.72,0,1),visibility .25s;display:flex;flex-direction:column;visibility:hidden}.drawer.on{transform:none;visibility:visible;transition-duration:.42s}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 10px 8px 22px}.dh h2{font-size:34px}.dd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 22px 18px}
+.ci{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:2px solid var(--tinta)}.ci .im{position:relative;overflow:hidden;height:116px;display:block}.ci .im img{position:absolute;height:190px;width:auto;max-width:none;left:50%;top:-9px;transform:translateX(-50%)}.ci .im.pa img{top:auto;bottom:0}.ci .im img:not(.cu){position:static;transform:none;width:100%;height:100%;object-fit:cover}
+.ci b{line-height:1.25;display:block;padding-right:76px}.ci .pz{position:absolute;right:0;top:14px;padding:0;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.ci small{display:block;font-size:15px;color:var(--gris)}.ci .q{display:flex;align-items:center;margin-top:8px;gap:0}.ci .q button{width:44px;height:44px;background:#fff;font-size:22px;font-weight:600;line-height:1}.ci .q span{min-width:40px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.ci .q .el{width:auto;background:none;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0 0 0 14px}
+.ci-av{background:#fff;padding:10px 14px;margin-bottom:12px;font-weight:600}.empty{padding:20px 0;font-size:19px;border-top:2px solid var(--tinta)}.empty b{display:block;font-size:24px;letter-spacing:-.02em}.empty .btn{margin-top:18px}
+.cta{border-top:2px solid var(--tinta);padding:12px 0}.cta div{display:flex;justify-content:space-between;gap:12px}.cta dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.df[hidden],.dg[hidden]{display:none}.df label{display:block;margin-top:12px}.df label[hidden]{display:none}.df .acepto{display:flex;gap:12px;font-weight:400;font-size:15px;line-height:1.4}.acepto input{width:24px;min-height:24px;height:24px;flex:none;margin:0}
+.dg{background:#fff;padding:12px 22px max(14px,env(safe-area-inset-bottom))}.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:20px}.tot b{font-size:34px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.dg .btn{width:100%;margin:8px 0}.dg p:last-child{font-size:14px;line-height:1.4;color:var(--gris)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160px);background:var(--tinta);color:#fff;padding:14px 20px;font-weight:600;z-index:90;transition:transform .3s var(--ease);width:max-content;max-width:calc(100vw - 32px);text-align:center;visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
 /* ficha */
-.fx{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:3vh 3vw}.fx[hidden]{display:none}
-.fx-bg{position:absolute;inset:0;background:rgba(13,43,46,.7);opacity:0;transition:opacity .25s}.fx.on .fx-bg{opacity:1}
-.fx-box{position:relative;width:min(1080px,100%);height:min(780px,94vh);background:#fff;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;opacity:0;transform:translateY(20px) scale(.98);transition:opacity .25s,transform .35s var(--ease)}.fx.on .fx-box{opacity:1;transform:none}
-.fx-x{position:absolute;top:12px;right:12px;z-index:6}
-.fx-gal{position:relative;background:var(--pared);min-height:0;overflow:hidden}
-.fx-slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.fx-slides::-webkit-scrollbar{display:none}.fx-slides.zoomed{overflow:hidden}
-.fx-sl{flex:none;width:100%;height:100%;margin:0;position:relative;scroll-snap-align:start;overflow:hidden;cursor:zoom-in}.fx-sl img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}.fx-sl.zoom{cursor:zoom-out;touch-action:none}.fx-sl.zoom img{transform:scale(2.2)}
-.fx-sl figcaption,.fx-hint{position:absolute;left:14px;background:#fff;font-size:15px;font-weight:700;padding:5px 11px;border-radius:4px;pointer-events:none}.fx-sl figcaption{bottom:16px}.fx-hint{top:16px}.fx-hint[hidden],.zoomed~.fx-hint{display:none}
-.fx-nav{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border:0;border-radius:6px;background:#fff;display:grid;place-items:center}.fx-nav svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.5}.fx-nav:disabled{display:none}.prev{left:12px}.next{right:12px}
-.fx-dots{position:absolute;right:8px;bottom:6px;display:flex}.fx-dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}.fx-dots button:before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--tinta)}.fx-dots [aria-current=true]:before{background:var(--tinta)}
-.fx-info{overflow-y:auto;overscroll-behavior:contain;padding:34px 34px 0;display:flex;flex-direction:column;gap:20px}
-.fx-info h2{font-size:34px;margin:0 50px 10px 0}.fx-code{margin:0 0 4px;font-size:15px;color:var(--mut)}
-.fx-pr{font-size:23px;font-weight:700}.fx-pr s{font-size:17px;font-weight:400;color:var(--mut)}.fx-pr .save{font-size:15px;background:var(--sard);padding:3px 9px;border-radius:4px}
-.fx-lb{margin:0 0 6px;font-size:16px}.fx-cols{display:flex;gap:6px}.fx-cols button{width:46px;height:46px;border:2px solid transparent;border-radius:6px;background:none;padding:5px}.fx-cols i{display:block;height:100%;border-radius:4px;border:1px solid var(--mut)}.fx-cols [aria-pressed=true]{border-color:var(--tinta)}
-.fx-stock{margin:10px 0 0;font-weight:700}.fx-stock.low{color:var(--rojo)}
-.fx table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}.fx th,.fx td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}.fx tr.on td{background:var(--sard);font-weight:700}
-.fx-guide p,.fx-model{margin:8px 0 0;font-size:15px;color:var(--mut)}
-.fx-acts{position:sticky;bottom:0;display:grid;gap:8px;margin:0 -34px;padding:14px 34px 18px;background:#fff;border-top:1px solid var(--line)}
-.fx-det{margin:0}.fx-det div{padding:11px 0;border-top:1px solid var(--line)}.fx-det dt{font-weight:700}.fx-det dd{margin:0}
-.fx-look{padding-bottom:30px}.fx-lk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.fx-lk button{border:0;background:none;padding:0;text-align:left}.fx-lk .im{display:block;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--pared)}.fx-lk img{width:100%;height:100%;object-fit:cover}.fx-lk b{display:block;margin-top:6px;line-height:1.3}
-.lr{border:0;border-radius:8px;padding:28px;max-width:min(420px,calc(100vw - 36px));color:var(--tinta)}.lr::backdrop{background:rgba(13,43,46,.7)}.lr p{margin:10px 0 20px}
-.m{display:none}
-@media(max-width:1020px){
-.links{display:none}.burger{display:block}
-.perchas{padding-right:330px}.modelo{right:20px}.pasa{right:300px}
-.pide .w{flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:12px}.pide .q{flex:1 1 60%}.pide .btn{flex:1;min-width:0}
-.puesto{height:calc(100svh - 108px - 138px)}
-.queda .w,.envios .w,.tienda{grid-template-columns:minmax(0,1fr)}.queda .w{gap:34px}.regla{height:460px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
-.tienda>div{padding:64px 32px 40px}
-}
-@media(max-width:700px){
-body{font-size:16px}.w{padding:0 18px}:root{--barra:58px}
-.logo{font-size:23px}.bolsa{padding:0 12px}
-.demo-bar{font-size:13px}
-.hero{--h:clamp(190px,33svh,262px)}
-.puesto{height:calc(100svh - 102px - 128px);min-height:390px;max-height:620px;background:linear-gradient(var(--pared) 0 43%,var(--zoc) 43%)}
-.perchas{padding:3px 150px 40px 6px}.perchas li{margin-right:-12px}.perchas .pant{padding:0 8px}.perchas .pant img{height:calc(var(--h)*1.12)}
-.pasa{display:none}
-.m{display:inline}.d{display:none}.modelo{right:4px;width:172px;height:84%}.modelo.cerca{width:172px;height:78%}.modelo.cerca img{height:100%}.modelo.colgada{height:100%;width:150px}.modelo.colgada img{height:66%;top:auto;bottom:74px}.modelo figcaption{width:166px;bottom:8px;font-size:14px;padding:6px 8px}
-.dice{left:18px;right:176px;bottom:16px}.dice h1{font-size:clamp(23px,7.1vw,34px);white-space:nowrap}.dice p{font-size:15px;line-height:1.4;margin-top:10px}
-.sardinel{border-bottom-width:8px}
-.pide .w{gap:6px 10px;min-height:0;padding-top:8px;padding-bottom:9px}.pide .q b{font-size:17px}.pide .q{font-size:14px;flex-basis:62%}.pide .p{font-size:25px}.pide .sizes{gap:5px;flex-wrap:nowrap}.pide .sizes button{min-width:45px;padding:0 6px}.pide .btn{min-height:46px;padding:0 8px;font-size:16px;white-space:nowrap}
-.fijo{grid-template-columns:minmax(0,1fr);padding:52px 18px 0}.pasos{font-size:18px;padding:0}.pasos b{font-size:21px}
-.caja{height:300px;margin:26px 50px 0 auto}.cota{font-size:16px}
-.queda{padding:60px 0 68px}.queda h2+p{font-size:17px}.regla{height:300px;padding-right:52px}.regla .c-l{left:calc(100% + 18px)}.med{gap:2px 26px}.compara{padding:16px}
-.looks{padding-top:60px;background:linear-gradient(var(--pared) 0 330px,var(--zoc) 330px)}.looks h2+p{font-size:17px}
-.gente{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:0;margin-top:14px;scrollbar-width:none;padding-bottom:10px}.gente::-webkit-scrollbar{display:none}.gente button{flex:0 0 46vw;scroll-snap-align:start}.gente img{height:360px}.gente span{box-shadow:0 10px 0 var(--vereda)}.gente b{font-size:18px}
-.look{margin-top:0}.look .w{padding-top:30px;padding-bottom:44px}.its{gap:22px}.cierra .btn{width:100%;margin:0}
-.catalogo{padding:64px 0}.filtros div{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:3px 18px;width:100vw;scrollbar-width:none}.filtros button{flex:none}.pd b{font-size:16px}
-.envios,.preg{padding:60px 0}.envios dl div{grid-template-columns:1fr}
-.tienda>div{padding:56px 18px 32px}
-.fx{padding:0}.fx-box{height:100%;border-radius:0;display:block;overflow-y:auto}.fx-x{position:fixed}.fx-gal{height:min(118vw,60vh)}.fx-info{overflow:visible;padding:20px 18px 0}.fx-info h2{font-size:28px;margin-right:0}.fx-acts{margin:0 -18px;padding:10px 18px max(12px,env(safe-area-inset-bottom))}
-}
-@media(max-width:700px) and (prefers-reduced-motion:no-preference) and (min-height:481px){@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
-.fijo{padding:0;background:linear-gradient(var(--pared) 0 58%,var(--zoc) 58%)}.e-txt{left:18px;right:18px;top:26px;bottom:auto;width:auto;gap:8px;z-index:2}.e-txt h2{font-size:31px}.pasos{position:relative;height:84px;font-size:17px;line-height:1.35}.pasos li{position:absolute;inset:0;margin:0;max-width:none}
-.pasos li:nth-child(1){animation:pri linear both;animation-timeline:--e;animation-range:contain 0% contain 30%}.pasos li:nth-child(2){animation-name:med;animation-range:contain 31% contain 65%}
-.caja{left:46%;margin:0;height:min(100svh - var(--barra) - 190px,560px)}.caja .e-lado{width:84%}.caja .e-lado.i{left:auto;right:92%;animation-name:sei}
-}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-property:opacity,background-color!important}.drawer{opacity:0;transform:none}.drawer.on{opacity:1}.toast{opacity:0;transform:translate(-50%,0);pointer-events:none}.toast.on{opacity:1}.fx-box,.perchas [aria-pressed=true] img,.perchas .fuera img{transform:none}}
+.fx{position:fixed;inset:0;z-index:70;background:var(--pared);opacity:0;transition:opacity .18s}.fx[hidden]{display:none}.fx.on{opacity:1}
+.fx-box{height:100%;display:grid;grid-template-columns:55% 1fr}.fx-x{position:absolute;top:12px;right:14px;z-index:6;background:var(--pared)}
+.fx-gal{position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column}.fx-slides{display:flex;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:-4px}.fx-slides::-webkit-scrollbar{display:none}
+.fx-sl{flex:none;width:100%;height:100%;margin:0;position:relative;scroll-snap-align:start;overflow:hidden}.fx-sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fx-sl .cu{object-fit:contain;inset:auto;left:50%;transform:translateX(-50%);max-width:none;width:auto}
+.fx-sl.ce .cu{height:172%;top:-9%}.fx-sl.de{-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}.fx-sl.pa .cu{height:155%;top:auto;bottom:0}.fx-sl.en .cu{height:100%;top:0}.fx-sl.ga .cu{height:84%;top:5%;max-width:92%}.fx-sl.ce{-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}.fx-sl.pa{-webkit-mask:linear-gradient(transparent,#000 10%);mask:linear-gradient(transparent,#000 10%)}
+.fx-dots{display:flex;gap:6px;padding:10px var(--m) 18px}.fx-dots button{min-height:44px;padding:0 14px;font-weight:600;background:#fff}.fx-dots [aria-current=true]{background:var(--tinta);color:#fff}
+.fx-info{overflow-y:auto;overscroll-behavior:contain;padding:clamp(28px,7svh,76px) var(--m) 32px 12px;display:flex;flex-direction:column;gap:14px}.fx-info>*{width:100%;max-width:540px}.fx-info h2{font-size:clamp(36px,4vw,62px);padding-right:44px}.fx-pr{font-size:26px;font-weight:700;margin:10px 0 6px}.fx-pr s{font-weight:400;font-size:19px;color:var(--gris)}.fx-pr em{font-style:normal;font-size:17px;font-weight:600}
+.fx-st{font-weight:600;min-height:26px}.fx-st.mal{color:var(--rojo2)}.fx-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fx-acts .btn{padding-left:8px;padding-right:8px}.fx-acts [hidden]+.btn{grid-column:1/-1}
+.fx-det div{padding:10px 0;border-top:1px solid var(--linea);display:grid;grid-template-columns:110px 1fr;gap:12px}.fx-det dt{font-weight:700}
+.fx-lk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.fx-lk button{text-align:left;--t:230px;font-size:16px;line-height:1.3}.fx-lk .ph{margin-bottom:6px}.fx-lk b{display:block}
+.lr{border:0;padding:28px;max-width:min(420px,calc(100vw - 36px));color:var(--tinta)}.lr::backdrop{background:rgba(23,25,28,.7)}.lr p{margin:10px 0 20px}
+/* tablet */
+@media(max-width:1020px){.links{display:none}.burger{display:block}}
+@media(min-width:701px) and (max-width:1020px){
+.hero{--bh:max(62.5vw,86svh)}.hero h1{text-align:center;font-size:17.4vw;inset:0 0 auto}.hero h1 span{position:static}.hf img{top:calc(14.6vw - var(--bh)*.07)}.hero .sub{width:230px}.hero .sub p{font-size:17px}
+.fijo{--cx:73%;--gx:32%;--H:calc(100svh - var(--barra) - 190px)}.e-txt{top:20px;transform:none;width:auto;right:var(--m)}.e-txt p{margin:10px 0 0;max-width:30em}.e-txt .btn{display:none}.esc{top:180px}.viaja{--sx:-41vw}
+.chompa{min-height:0}.mez{grid-template-columns:55% 1fr;--H:min(760px,74svh)}.mz-t{grid-column:1/-1;margin-bottom:10px}#lks{grid-template-columns:1fr 1fr;column-gap:24px}#lks button:nth-last-child(2){border-bottom:1px solid var(--linea)}
+.filtros{grid-template-columns:1fr 130px 200px}#filters{grid-column:1/-1}.grid{grid-template-columns:repeat(3,1fr)}.pd{--t:360px}.envios dl{grid-template-columns:1fr 1fr}.pie{grid-template-columns:1fr 1fr}.pie iframe{grid-column:1/-1}
+.tallas{grid-template-columns:.8fr 1.2fr}.tl-f div{height:380px}.fx-box{grid-template-columns:46% 1fr}.fx-dots{padding:10px 10px 18px}}
+/* celular */
+@media(max-width:700px){:root{--barra:60px}.logo{font-size:28px}
+.hero{height:auto;min-height:0;display:flex;flex-direction:column;--ti:min(24vw,15svh);--ph:max(330px,calc(100svh - 288px));--bh:calc((var(--ph) - var(--ti)*1.6)*1.72)}.hero:before{content:"";height:var(--ph)}
+.hero h1{font-size:var(--ti);inset:0 0 auto}.hero h1 span{top:0}.hero h1 .i{left:var(--m);right:auto;top:.02em}.hero h1 .d{left:var(--m);top:.84em}
+.hf{inset:0 0 auto;height:var(--ph)}.hf img{top:calc(var(--ti)*1.72 - var(--bh)*.08)}
+.hero .pr{position:relative;inset:auto;text-align:left;padding:14px var(--m) 6px;font-size:17px}.hero .pr b{display:inline;font-size:17px;margin-right:8px}.hero .sub{position:relative;inset:auto;width:auto;padding:4px var(--m) 0}.hero .sub p{font-size:17px;line-height:1.35;margin-bottom:12px}.hero .btn{width:100%}
+.calle .foto{margin-top:-30px}.t17{left:23%;width:27%;top:51.5%;height:20%}.t8{left:51%;width:27%;top:55.5%;height:16%}.t17 span,.t8 span{inset:auto;padding:7px 10px;font-size:16px}.t17 span{right:30%;bottom:calc(100% + 13vw)}.t8 span{left:16%;bottom:calc(100% + 26vw)}
+.escena{height:230svh}.fijo{--cx:72%;--gx:23%;--H:calc(100svh - var(--barra) - 142px)}.e-txt{top:14px;transform:none;width:auto;right:var(--m)}.e-txt p{margin:8px 0 0}.e-txt .btn{display:none}.esc{top:136px}.viaja{--sx:-47vw;--sy:calc(var(--H)*-.1265);--ss:.88}.riel-g{width:44%}.mide dd{font-size:10.4vw}.mide dt{font-size:16px}.mide{gap:14px}
+#filters{column-gap:15px}.mez{display:block;--H:clamp(430px,70svh,620px)}.arm{margin-top:18px}#lks{grid-template-columns:1fr 1fr;column-gap:16px}#lks button{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:58px;line-height:1.3}#lks button:nth-last-child(2){border-bottom:1px solid var(--linea)}.mz-e{margin:14px calc(var(--m)*-1) 0}.mz-p{padding:0}.fl.an{left:8px}.fl.si{right:8px}
+.filtros{grid-template-columns:1fr 1fr}#filters,.filtros label:nth-of-type(1){grid-column:1/-1}#filters{gap:0 18px}.grid{grid-template-columns:1fr 1fr;row-gap:32px;padding:0 6px}.pd{--t:68vw}.pd .d{display:block;padding:8px 10px 0}.pd b{display:block;font-size:16px}.pd .pz{font-size:17px;display:block;text-align:left}
+.chompa{display:block;min-height:0}.chompa div{width:auto;padding:0 var(--m)}.chompa h2{font-size:15vw}.chompa p{margin:12px 0;font-size:18px}.chompa picture{display:block;width:100%;margin-top:0}.chompa{display:flex;flex-direction:column-reverse}.chompa picture{margin-top:-14px}.chompa img{-webkit-mask:linear-gradient(transparent,#000 14%,#000 93%,transparent);mask:linear-gradient(transparent,#000 14%,#000 93%,transparent)}
+.tallas{display:flex;flex-direction:column-reverse;align-items:stretch;gap:26px}.tl-f div{height:min(104vw,420px)}.tb .h,.tb button{grid-template-columns:52px repeat(3,1fr);padding:0 8px}.tl-d .btn{width:100%}
+.envios dl{grid-template-columns:1fr;gap:20px}.tema{display:block;padding-bottom:4px}.tema h3{padding:14px 0 0}.tema summary{font-size:18px}
+.pie{grid-template-columns:1fr}.pie .logo{font-size:40px}
+.fx-sl.de{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}.fx-box{display:block;overflow-y:auto}.fx-x{position:fixed;top:8px;right:8px;background:#fff}.fx-gal{height:min(122vw,62svh)}.fx-info{overflow:visible;padding:18px var(--m) 24px}.fx-info h2{padding-right:0}.fx-dots{padding:8px var(--m) 0}.fx-dots button{flex:auto;padding:0 8px;font-size:15px;white-space:nowrap}.fx-acts{position:sticky;bottom:0;background:var(--pared);padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:3}.fx-acts{grid-template-columns:1fr auto}.fx-acts .btn{min-height:50px;font-size:16px;white-space:nowrap}.fx-det div{grid-template-columns:92px 1fr}}
+@media(max-width:380px){.dg p:last-child{font-size:13px}}
+/* reducir movimiento: la casaca ya puesta, con sus medidas */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-property:opacity,background-color!important}.escena{height:auto}.fijo{position:relative;top:0}.riel-g{display:none}.drawer{opacity:0;transform:none}.drawer.on{opacity:1}.toast{transform:translate(-50%,0)}.mnav{transform:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ClothingStore","@id":"https://nativa-demo.vercel.app/#tienda","name":"Nativa","description":"Tienda de ropa urbana en Huánuco con envíos a todo el Perú y pedidos por WhatsApp. Página de demostración de un negocio inventado, hecha por nuByte.","url":"https://nativa-demo.vercel.app/","image":"https://nativa-demo.vercel.app/og-perchero.jpg","logo":"https://nativa-demo.vercel.app/apple-touch-icon.png","priceRange":"S/ 35 - S/ 149","currenciesAccepted":"PEN","paymentAccepted":"Yape, Plin, transferencia, efectivo","address":{"@type":"PostalAddress","addressLocality":"Huánuco","addressRegion":"Huánuco","addressCountry":"PE"},"areaServed":{"@type":"Country","name":"Perú"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"18:00"}]},{"@type":"FAQPage","@id":"https://nativa-demo.vercel.app/#preguntas","inLanguage":"es-PE","mainEntity":[{"@type":"Question","name":"¿Hacen envíos a todo el Perú?","acceptedAnswer":{"@type":"Answer","text":"Sí. Enviamos a cualquier ciudad del Perú por Shalom u Olva. Pagas con Yape, Plin o transferencia y te mandamos el código de envío por WhatsApp."}},{"@type":"Question","name":"¿Cuánto cuesta el envío?","acceptedAnswer":{"@type":"Answer","text":"A otras ciudades, el costo depende de tu destino y te lo decimos por WhatsApp antes de que pagues. En Huánuco cuesta S/ 5 en el centro y S/ 8 en Amarilis y Pillco Marca. Desde S/ 150 de compra, el delivery en Huánuco es gratis."}},{"@type":"Question","name":"¿Cómo sé qué talla me queda?","acceptedAnswer":{"@type":"Answer","text":"Mide una prenda tuya que te quede bien, estirada sobre la mesa y de axila a axila. Escribe esa medida en «Encuentra tu talla» y la página te dice qué talla se le parece más. La ficha de cada prenda con guía de tallas muestra sus centímetros."}},{"@type":"Question","name":"¿Cómo hago mi pedido?","acceptedAnswer":{"@type":"Answer","text":"Elige la prenda y tu talla, y toca «Pedir». Si quieres varias, agrégalas a tu bolsa. Se abre WhatsApp con las prendas, las tallas y el total ya escritos, y solo tienes que enviarlo."}},{"@type":"Question","name":"¿Puedo pagar con Yape o Plin?","acceptedAnswer":{"@type":"Answer","text":"Sí. Aceptamos Yape, Plin, transferencia y efectivo. Primero te confirmamos por WhatsApp que hay stock y el total, y recién ahí pagas."}},{"@type":"Question","name":"¿Cuánto demora en llegar mi pedido?","acceptedAnswer":{"@type":"Answer","text":"En Huánuco llega el mismo día. A otras ciudades depende de la agencia; te damos la fecha estimada cuando confirmamos tu pedido."}},{"@type":"Question","name":"¿Puedo cambiar la prenda si no me queda?","acceptedAnswer":{"@type":"Answer","text":"Sí, tienes 7 días para cambiarla por otra talla u otro color. Tiene que tener la etiqueta puesta."}},{"@type":"Question","name":"¿Puedo separar una prenda sin pagar?","acceptedAnswer":{"@type":"Answer","text":"Sí, te la guardamos 24 horas en la tienda de Huánuco. En tu bolsa, en «Entrega», elige «Separar en tienda (24 h)» y envíanos el mensaje."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ClothingStore","@id":"https://nativa-demo.vercel.app/#tienda","name":"Nativa","description":"Tienda de ropa urbana en Huánuco con envíos a todo el Perú y pedidos por WhatsApp. Página de demostración de un negocio inventado, hecha por nuByte.","url":"https://nativa-demo.vercel.app/","image":"https://nativa-demo.vercel.app/og-nativa.jpg","logo":"https://nativa-demo.vercel.app/apple-touch-icon.png","priceRange":"S/ 35 - S/ 149","currenciesAccepted":"PEN","paymentAccepted":"Yape, Plin, transferencia, efectivo","address":{"@type":"PostalAddress","addressLocality":"Huánuco","addressRegion":"Huánuco","addressCountry":"PE"},"areaServed":{"@type":"Country","name":"Perú"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"18:00"}]},{"@type":"FAQPage","@id":"https://nativa-demo.vercel.app/#preguntas","inLanguage":"es-PE","mainEntity":[{"@type":"Question","name":"¿Cómo sé si hay mi talla?","acceptedAnswer":{"@type":"Answer","text":"En cada prenda, las tallas tachadas están agotadas. En el catálogo puedes elegir «Mi talla» y ver solo lo que hay en la tuya. Igual lo confirmamos por WhatsApp antes de que pagues."}},{"@type":"Question","name":"¿Cómo sé qué talla me queda?","acceptedAnswer":{"@type":"Answer","text":"Mide una prenda tuya que te quede bien, estirada sobre la mesa y de axila a axila. Escribe esa medida en «Encuentra tu talla» y la página te dice qué talla se le parece más y por qué."}},{"@type":"Question","name":"¿Cómo hago mi pedido?","acceptedAnswer":{"@type":"Answer","text":"Elige tu talla y agrega la prenda a la bolsa. Al tocar «Pedir por WhatsApp» se abre un mensaje con las prendas, las tallas y el total ya escritos. Lo revisas y lo envías."}},{"@type":"Question","name":"¿Puedo separar una prenda sin pagar?","acceptedAnswer":{"@type":"Answer","text":"Sí, te la guardamos 24 horas en la tienda de Huánuco. En tu bolsa, en «Entrega», elige «Separar en tienda (24 h)» y envíanos el mensaje."}},{"@type":"Question","name":"¿Puedo pagar con Yape o Plin?","acceptedAnswer":{"@type":"Answer","text":"Sí. Aceptamos Yape, Plin, transferencia y efectivo. Primero te confirmamos por WhatsApp que hay stock y el total, y recién ahí pagas."}},{"@type":"Question","name":"¿Envían a todo el Perú y cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"Sí, por Shalom u Olva. El costo depende de tu ciudad y te lo decimos por WhatsApp antes de que pagues. En Huánuco cuesta S/ 5 en el centro y S/ 8 en Amarilis y Pillco Marca, llega el mismo día y desde S/ 150 de compra es gratis."}},{"@type":"Question","name":"¿Puedo cambiar la prenda si no me queda?","acceptedAnswer":{"@type":"Answer","text":"Sí, tienes 7 días para cambiarla por otra talla u otra prenda. Tiene que tener la etiqueta puesta."}},{"@type":"Question","name":"¿En qué horario atienden?","acceptedAnswer":{"@type":"Answer","text":"De lunes a sábado de 10 a. m. a 9 p. m. y los domingos de 11 a. m. a 6 p. m., en la tienda y por WhatsApp. Fuera de ese horario déjanos tu mensaje y te respondemos al abrir."}}]}]}</script>
 </head>
 <body>
+<a class="salta" href="#catalogo">Ir al catálogo</a>
 <div class="demo-bar">Demo de un negocio inventado. <a href="https://denis-tumbay-web.vercel.app">Quiero una así</a></div>
-<header><div class="w nav">
+<header><div class="nav">
 <a class="logo" href="/">Nativa</a>
-<nav class="links" aria-label="Secciones"><a href="#queda">Encuentra tu talla</a><a href="#looks">Looks</a><a href="#catalogo">Catálogo</a><a href="#envios">Envíos</a><a href="#preguntas">Preguntas</a></nav>
-<div class="acts"><button class="bolsa" id="cartBtn" type="button">Bolsa <span id="cartN">0</span></button>
-<button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+<nav class="links" aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#salida">Looks</a><a href="#tallas">Tallas</a><a href="#envios">Envíos</a><a href="#preguntas">Preguntas</a></nav>
+<div class="acts"><button class="bolsa" id="cartBtn" type="button">Bolsa <span id="cartN">0</span></button><button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
 </div></header>
-<nav class="mnav" id="mnav" aria-label="Menú" hidden><a href="#queda">Encuentra tu talla</a><a href="#looks">Looks</a><a href="#catalogo">Catálogo</a><a href="#envios">Envíos</a><a href="#preguntas">Preguntas</a><a href="#tienda">Tienda</a><p>Pides por WhatsApp y te llega a cualquier ciudad del Perú.</p></nav>
-
+<nav class="mnav" id="mnav" aria-label="Menú" hidden><a href="#catalogo">Catálogo</a><a href="#salida">Looks</a><a href="#tallas">Tallas</a><a href="#envios">Envíos</a><a href="#preguntas">Preguntas</a><a href="#tienda">La tienda</a><p>Pides por WhatsApp y te llega a cualquier ciudad del Perú.</p></nav>
 <main>
-<section class="hero" id="perchero" aria-labelledby="t1">
-<div class="puesto">
-<div class="tubo"></div>
-<ul class="perchas" id="perchas" aria-label="Prendas en el perchero"><li><button type="button" data-p="7" aria-pressed="false" "=""><img src="/perchero/nat-007.webp" width="464" height="640" alt="" draggable="false"><span class="sr">Chompas de colores</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="8" aria-pressed="true" "=""><img src="/perchero/nat-008.webp" width="545" height="640" alt="" draggable="false"><span class="sr">Casaca roja con gorro</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="16" aria-pressed="false" "=""><img src="/perchero/nat-016.webp" width="451" height="640" alt="" draggable="false"><span class="sr">Chompa tejida marrón</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="17" aria-pressed="false" "=""><img src="/perchero/nat-017.webp" width="508" height="640" alt="" draggable="false"><span class="sr">Polerón gris con capucha</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="12" class="pant" aria-pressed="false" "=""><img src="/perchero/nat-012.webp" width="334" height="640" alt="" draggable="false"><span class="sr">Jean wide leg celeste</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="6" aria-pressed="false" "=""><img src="/perchero/nat-006.webp" width="509" height="640" loading="lazy" alt="" draggable="false"><span class="sr">Polo oversize</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li class="fuera"><button type="button" data-p="3" aria-pressed="false" "=""><img src="/perchero/nat-003.webp" width="495" height="640" loading="lazy" alt="" draggable="false"><span class="sr">Polo básico blanco</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li class="fuera"><button type="button" data-p="18" class="pant" aria-pressed="false" "=""><img src="/perchero/nat-018.webp" width="253" height="640" loading="lazy" alt="" draggable="false"><span class="sr">Jogger negro</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="15" class="pant" aria-pressed="false" "=""><img src="/perchero/nat-015.webp" width="270" height="640" loading="lazy" alt="" draggable="false"><span class="sr">Jogger básico gris</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="11" aria-pressed="false" "=""><img src="/perchero/nat-011.webp" width="470" height="640" loading="lazy" alt="" draggable="false"><span class="ago">Agotada</span><span class="sr">Camisa celeste</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li></ul>
-<div class="pasa"><button type="button" id="pA" aria-label="Ver prendas anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="pS" aria-label="Ver más prendas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<figure class="modelo" id="modelo"><img src="/perchero/puesta-look2.webp" srcset="/perchero/puesta-look2-s.webp 256w,/perchero/puesta-look2.webp 364w" sizes="(max-width:700px) 130px,240px" width="364" height="1168" fetchpriority="high" alt="Modelo con casaca roja, polo blanco y jogger negro"><figcaption></figcaption></figure>
-<div class="dice"><h1 id="t1">Del <br class="m">perchero <br>a la calle</h1><p>Ropa urbana desde Huánuco, con envíos a todo el Perú. Toca una prenda y mírala puesta.</p></div>
-</div>
+<section class="hero" id="portada" aria-labelledby="t1">
+<h1 id="t1"><span class="i">Así te</span> <span class="d">queda</span></h1>
+<div class="hf"><picture><source type="image/avif" srcset="/ropa/p008-600.avif 600w,/ropa/p008-760.avif 760w" sizes="(max-width:700px) 75vw,46vw"><img src="/ropa/p008.webp" srcset="/ropa/p008-s.webp 380w,/ropa/p008.webp 760w" sizes="(max-width:700px) 105vw,46vw" width="760" height="1469" fetchpriority="high" alt="Modelo con la casaca roja con gorro y jean, de frente"></picture></div>
+<a class="pr" href="#catalogo" data-open="8"><b>Casaca roja con gorro</b><span><span id="hP">S/ 139</span>. <u>Ver tallas</u></span></a>
+<div class="sub"><p>Ropa urbana en Huánuco, con sus medidas en centímetros. Envíos a todo el Perú.</p><a class="btn" href="#salida">Arma tu salida</a></div>
 </section>
-<div class="sardinel pide" id="pide"><div class="w"><div class="q"><b id="hN">Casaca roja con gorro</b><span id="hC" role="status"><a href="#looks" data-ver="2">Ver el look completo</a></span></div><div class="p" id="hP">S/ 139</div><div class="sizes" id="hT" role="group" aria-label="Talla"><button type="button" data-t="S" aria-pressed="false">S</button><button type="button" data-t="M" aria-pressed="false">M</button><button type="button" data-t="L" aria-pressed="false">L</button><button type="button" data-t="XL" aria-pressed="false">XL</button></div><button class="btn" type="button" id="hGo">Pedir<span class="d"> por WhatsApp</span></button></div></div>
 
-<section class="escena" id="escena" aria-labelledby="t2"><div class="fijo">
-<div class="e-txt"><h2 id="t2">¿Me va a quedar?</h2>
-<ol class="pasos"><li><b>La sacas del perchero.</b>Casaca roja con gorro, <span id="eP">S/ 139</span>.</li><li><b>La ves puesta.</b>Es la misma casaca, cerrada y de frente.</li><li><b>Y sabes cuánto mide.</b>La talla M tiene 57 cm de ancho y 70 cm de largo.</li></ol></div>
-<div class="caja">
-<div class="tubo"></div>
-<img class="e-lado i" src="/perchero/nat-016.webp" width="451" height="640" loading="lazy" alt="">
-<img class="e-lado d" src="/perchero/nat-017.webp" width="508" height="640" loading="lazy" alt="">
-<img class="e-puesta" src="/perchero/puesta-008.webp" srcset="/perchero/puesta-008-s.webp 385w,/perchero/puesta-008.webp 475w" sizes="(max-width:700px) 260px,360px" width="475" height="1013" loading="lazy" alt="Modelo con la casaca roja cerrada">
-<img class="e-prenda" src="/perchero/nat-008-g.webp" width="848" height="996" loading="lazy" alt="La misma casaca roja en su gancho">
-<div class="cota c-a"><span>57 cm</span></div><div class="cota c-l"><span>70 cm</span></div>
-</div>
+<section class="calle" id="calle" aria-labelledby="t2"><h2 id="t2">De tu cuarto a la calle</h2>
+<div class="foto"><picture><source media="(max-width:700px)" type="image/avif" srcset="/calle/pareja-cel-480.avif 480w,/calle/pareja-cel-800.avif 800w,/calle/pareja-cel-1200.avif 1200w" sizes="100vw"><source media="(max-width:700px)" srcset="/calle/pareja-cel-800.webp"><source type="image/avif" srcset="/calle/pareja-pc-1280.avif 1280w,/calle/pareja-pc-1920.avif 1920w,/calle/pareja-pc-2560.avif 2560w" sizes="100vw"><img src="/calle/pareja-pc-1920.webp" width="2576" height="1449" loading="lazy" decoding="async" alt="Un joven con polerón gris y una joven con casaca roja caminan por una calle empedrada de casas de colores"></picture>
+<button type="button" class="toca t17" data-open="17"><span><b>Polerón gris</b><i data-precio="17">S/ 99</i></span></button><button type="button" class="toca t8" data-open="8"><span><b>Casaca roja</b><i data-precio="8">S/ 139</i></span></button></div>
+<p class="nota">Toca el polerón o la casaca para ver sus tallas.</p></section>
+
+<section class="escena" id="escena" aria-labelledby="t3"><div class="fijo">
+<div class="e-txt"><h2 id="t3">Del gancho a ti</h2><p>Es la misma casaca, colgada y puesta. En talla M mide esto, con la prenda estirada.</p><button type="button" class="btn bl" data-open="8">Ver la casaca</button></div>
+<div class="esc"><div class="riel-g" aria-hidden="true"></div>
+<div class="lienzo"><img src="/ropa/sc-base.webp" srcset="/ropa/sc-base-s.webp 380w,/ropa/sc-base.webp 760w" sizes="(max-width:700px) 280px,420px" width="760" height="1469" loading="lazy" alt="Modelo con polo blanco y jogger negro que se pone la casaca roja">
+<div class="viaja" aria-hidden="true"><div class="tapa"><img src="/ropa/sc-gancho.webp" width="610" height="716" loading="lazy" alt=""></div></div>
+<img src="/ropa/sc-base.webp" srcset="/ropa/sc-base-s.webp 380w,/ropa/sc-base.webp 760w" sizes="(max-width:700px) 280px,420px" width="760" height="1469" class="cara" loading="lazy" alt="" aria-hidden="true">
+<div class="pone" aria-hidden="true"><img src="/ropa/sc-casaca.webp" srcset="/ropa/sc-casaca-s.webp 380w,/ropa/sc-casaca.webp 760w" sizes="(max-width:700px) 280px,420px" width="760" height="1469" loading="lazy" alt=""></div>
+<i class="raya ra" aria-hidden="true"></i><i class="raya rl" aria-hidden="true"></i></div>
+<dl class="mide"><div><dt>de ancho</dt><dd>57 cm</dd></div><div><dt>de largo</dt><dd>70 cm</dd></div></dl></div>
 </div></section>
 
-<section class="queda" id="queda" aria-labelledby="t3"><div class="w">
-<div class="regla" id="regla"><div><img id="rI" src="/perchero/nat-016-g.webp" width="705" height="1000" loading="lazy" alt="Chompa tejida marrón"><div class="cota c-a"><span id="rA">50 cm</span></div><div class="cota c-l"><span id="rL">60 cm</span></div></div></div>
-<div>
-<h2 id="t3">Encuentra tu talla</h2><p>Elige la prenda y la talla. Las medidas son de la prenda, en centímetros.</p>
-<label class="campo">Prenda<select id="qP"></select></label>
-<div style="margin-top:16px" id="qBox"><div class="sizes" id="qT" role="group" aria-label="Talla para ver medidas"></div></div>
-<dl class="med" id="qM"></dl>
-<div class="compara"><label class="campo" for="qC"><span id="qL">Mide una prenda tuya, de axila a axila</span></label><div class="fila campo"><input id="qC" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="55" aria-describedby="qO"><span>cm</span></div><output id="qO" for="qC">Ponla estirada sobre la mesa. Te decimos qué talla se le parece más.</output></div>
-<button class="btn am" type="button" id="qGo">Pedir por WhatsApp</button>
-</div></div></section>
-
-<section class="looks" id="looks" aria-labelledby="t4"><span id="pruebate"></span><div class="w"><h2 id="t4">Elige con quién sales hoy</h2><p>Toca un look, marca tus tallas y pídelo completo. Llevarlo entero cuesta 10&nbsp;% menos.</p></div>
-<div class="gente" id="gente"></div>
-<div class="look" id="look" role="region" aria-label="Prendas del look" hidden></div>
+<section class="mez" id="salida" aria-labelledby="t4">
+<div class="mz-t"><h2 id="t4">Arma tu salida</h2><p>Desliza la ropa de arriba y la de abajo hasta que te guste cómo sale.</p>
+<div class="quien" role="group" aria-label="Ropa de"><button type="button" data-q="h" aria-pressed="true">Hombre</button><button type="button" data-q="m" aria-pressed="false">Mujer</button></div>
+<div class="arm" id="looks" role="group" aria-labelledby="lkT"><p id="lkT">Looks ya armados, con 10&nbsp;% menos si los llevas completos</p><div id="lks"></div></div></div>
+<div class="mz-e" id="mzE"></div>
+<div class="mz-p" id="mzP"></div>
 </section>
 
-<section class="catalogo" id="catalogo" aria-labelledby="t5"><div class="w">
-<h2 id="t5">Todo el catálogo</h2>
-<div class="filtros"><div id="filters" role="group" aria-label="Tipo de ropa"></div><label>Mi talla<select id="fT"><option value="">Todas</option></select></label></div>
+<section class="catalogo" id="catalogo" aria-labelledby="t5"><h2 id="t5">Todo el catálogo</h2>
+<div class="filtros"><div id="filters" role="group" aria-label="Tipo de ropa"></div>
+<label>Buscar<input id="fB" type="search" placeholder="Casaca, jean, polo" autocomplete="off" maxlength="40"></label>
+<label>Mi talla<select id="fT"><option value="">Todas</option></select></label>
+<label>Ordenar<select id="fO"><option value="">Sugerido</option><option value="a">Menor precio</option><option value="z">Mayor precio</option><option value="n">Nombre</option></select></label></div>
 <p id="cuantas" role="status"></p>
-<div class="grid" id="grid"></div>
-</div></section>
+<div class="grid" id="grid"></div></section>
 
-<section class="envios" id="envios" aria-labelledby="t6"><div class="w">
-<h2 id="t6">Te llega a cualquier ciudad del Perú</h2>
+<section class="chompa" id="chompa" aria-labelledby="t6"><picture><source type="image/avif" srcset="/calle/chompa-480.avif 480w,/calle/chompa-800.avif 800w,/calle/chompa-1200.avif 1200w" sizes="(max-width:700px) 100vw,46vw"><img src="/calle/chompa-800.webp" width="1449" height="2576" loading="lazy" decoding="async" alt="Una joven sentada en la vereda con la chompa tejida marrón y jean"></picture>
+<div><h2 id="t6">Trenzas para el frío</h2><p>La chompa tejida marrón, de punto grueso. <b data-precio="16">S/ 85</b></p><button type="button" class="btn" data-open="16">Ver la chompa</button></div></section>
+
+<section class="tallas" id="tallas" aria-labelledby="t7"><div class="tl-f" id="qF"></div>
+<div class="tl-d"><h2 id="t7">Encuentra tu talla</h2>
+<label class="campo">Prenda<select id="qP"></select></label>
+<div id="qM"></div>
+<fieldset><legend id="qL">Mide una prenda tuya</legend><p id="qE">Elige una que te quede bien y estírala sobre la mesa.</p><div class="dos"><label><span id="qA">Ancho, de axila a axila</span><span class="cm"><input id="qC" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="55" aria-describedby="qO">cm</span></label><label><span>Largo (opcional)</span><span class="cm"><input id="qG" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="70" aria-describedby="qO">cm</span></label></div></fieldset>
+<output id="qO" for="qC qG"></output>
+<button class="btn" type="button" id="qGo">Agregar a la bolsa</button></div></section>
+
+<section class="envios" id="envios" aria-labelledby="t8"><h2 id="t8">Te llega a cualquier ciudad del Perú</h2>
 <dl><div><dt>Otras ciudades</dt><dd>Enviamos por Shalom u Olva. El costo depende de tu ciudad y te lo decimos por WhatsApp antes de que pagues.</dd></div>
 <div><dt>Huánuco</dt><dd>S/ 5 en el centro y S/ 8 en Amarilis y Pillco Marca, el mismo día. Desde S/ 150 no pagas envío.</dd></div>
-<div><dt>Pago</dt><dd>Yape, Plin, transferencia o efectivo. Primero confirmamos que hay stock y después pagas.</dd></div>
-<div><dt>Cambios</dt><dd>Tienes 7 días para cambiar la talla o el color, con la etiqueta puesta.</dd></div></dl>
-</div></section>
+<div><dt>Pagos</dt><dd>Yape, Plin, transferencia o efectivo. Primero confirmamos que hay stock y después pagas.</dd></div>
+<div><dt>Cambios</dt><dd>Tienes 7 días para cambiarla por otra talla u otra prenda, con la etiqueta puesta.</dd></div></dl></section>
 
-<section class="preg" id="preguntas" aria-labelledby="t7"><div class="w"><h2 id="t7">Preguntas frecuentes</h2><details><summary>¿Hacen envíos a todo el Perú?</summary><p>Sí. Enviamos a cualquier ciudad del Perú por Shalom u Olva. Pagas con Yape, Plin o transferencia y te mandamos el código de envío por WhatsApp.</p></details>
-<details><summary>¿Cuánto cuesta el envío?</summary><p>A otras ciudades, el costo depende de tu destino y te lo decimos por WhatsApp antes de que pagues. En Huánuco cuesta S/ 5 en el centro y S/ 8 en Amarilis y Pillco Marca. Desde S/ 150 de compra, el delivery en Huánuco es gratis.</p></details>
-<details><summary>¿Cómo sé qué talla me queda?</summary><p>Mide una prenda tuya que te quede bien, estirada sobre la mesa y de axila a axila. Escribe esa medida en «Encuentra tu talla» y la página te dice qué talla se le parece más. La ficha de cada prenda con guía de tallas muestra sus centímetros.</p></details>
-<details><summary>¿Cómo hago mi pedido?</summary><p>Elige la prenda y tu talla, y toca «Pedir». Si quieres varias, agrégalas a tu bolsa. Se abre WhatsApp con las prendas, las tallas y el total ya escritos, y solo tienes que enviarlo.</p></details>
-<details><summary>¿Puedo pagar con Yape o Plin?</summary><p>Sí. Aceptamos Yape, Plin, transferencia y efectivo. Primero te confirmamos por WhatsApp que hay stock y el total, y recién ahí pagas.</p></details>
-<details><summary>¿Cuánto demora en llegar mi pedido?</summary><p>En Huánuco llega el mismo día. A otras ciudades depende de la agencia; te damos la fecha estimada cuando confirmamos tu pedido.</p></details>
-<details><summary>¿Puedo cambiar la prenda si no me queda?</summary><p>Sí, tienes 7 días para cambiarla por otra talla u otro color. Tiene que tener la etiqueta puesta.</p></details>
-<details><summary>¿Puedo separar una prenda sin pagar?</summary><p>Sí, te la guardamos 24 horas en la tienda de Huánuco. En tu bolsa, en «Entrega», elige «Separar en tienda (24 h)» y envíanos el mensaje.</p></details>
-</div></section>
-
-<section class="tienda" id="tienda" aria-labelledby="t8"><div><h2 id="t8">La tienda</h2>
-<dl><div><dt>Dirección</dt><dd>Jr. Ejemplo 654, Huánuco (dirección de muestra)</dd></div><div><dt>Horario</dt><dd>Lunes a sábado, 10 a. m. a 9 p. m.<br>Domingo, 11 a. m. a 6 p. m.</dd></div><div><dt>WhatsApp</dt><dd>999 999 999 (número de muestra)</dd></div></dl></div>
-<iframe class="map" loading="lazy" title="Mapa de Huánuco" src="https://www.google.com/maps?q=Plaza%20de%20Armas%2C%20Hu%C3%A1nuco%2C%20Per%C3%BA&amp;output=embed"></iframe></section>
+<section class="preg" id="preguntas" aria-labelledby="t9"><h2 id="t9">Preguntas frecuentes</h2><div class="temas"><div class="tema"><h3>Productos</h3><div><details><summary>¿Cómo sé si hay mi talla?</summary><p>En cada prenda, las tallas tachadas están agotadas. En el catálogo puedes elegir «Mi talla» y ver solo lo que hay en la tuya. Igual lo confirmamos por WhatsApp antes de que pagues.</p></details></div></div><div class="tema"><h3>Tallas</h3><div><details><summary>¿Cómo sé qué talla me queda?</summary><p>Mide una prenda tuya que te quede bien, estirada sobre la mesa y de axila a axila. Escribe esa medida en «Encuentra tu talla» y la página te dice qué talla se le parece más y por qué.</p></details></div></div><div class="tema"><h3>Pedidos</h3><div><details><summary>¿Cómo hago mi pedido?</summary><p>Elige tu talla y agrega la prenda a la bolsa. Al tocar «Pedir por WhatsApp» se abre un mensaje con las prendas, las tallas y el total ya escritos. Lo revisas y lo envías.</p></details><details><summary>¿Puedo separar una prenda sin pagar?</summary><p>Sí, te la guardamos 24 horas en la tienda de Huánuco. En tu bolsa, en «Entrega», elige «Separar en tienda (24 h)» y envíanos el mensaje.</p></details></div></div><div class="tema"><h3>Pagos</h3><div><details><summary>¿Puedo pagar con Yape o Plin?</summary><p>Sí. Aceptamos Yape, Plin, transferencia y efectivo. Primero te confirmamos por WhatsApp que hay stock y el total, y recién ahí pagas.</p></details></div></div><div class="tema"><h3>Envíos</h3><div><details><summary>¿Envían a todo el Perú y cuánto cuesta?</summary><p>Sí, por Shalom u Olva. El costo depende de tu ciudad y te lo decimos por WhatsApp antes de que pagues. En Huánuco cuesta S/ 5 en el centro y S/ 8 en Amarilis y Pillco Marca, llega el mismo día y desde S/ 150 de compra es gratis.</p></details></div></div><div class="tema"><h3>Cambios</h3><div><details><summary>¿Puedo cambiar la prenda si no me queda?</summary><p>Sí, tienes 7 días para cambiarla por otra talla u otra prenda. Tiene que tener la etiqueta puesta.</p></details></div></div><div class="tema"><h3>Atención al cliente</h3><div><details><summary>¿En qué horario atienden?</summary><p>De lunes a sábado de 10 a. m. a 9 p. m. y los domingos de 11 a. m. a 6 p. m., en la tienda y por WhatsApp. Fuera de ese horario déjanos tu mensaje y te respondemos al abrir.</p></details></div></div></div></section>
 </main>
 
-<footer><div class="w"><p>Página de demostración de una tienda inventada. Las fotos, medidas y precios son de ejemplo. Hecha por <a href="https://denis-tumbay-web.vercel.app">nuByte</a></p>
-<nav aria-label="Pie de página"><a href="#catalogo">Catálogo</a><a href="#envios">Envíos</a><a href="/privacidad.html">Política de privacidad</a><button type="button" data-lr>Libro de Reclamaciones</button></nav></div></footer>
+<footer id="tienda"><div class="pie"><div><p class="logo">Nativa</p><p>Ropa urbana en Huánuco, con envíos a todo el Perú.</p></div>
+<div><h2>La tienda</h2><p>Jr. Ejemplo 654, Huánuco<br>(dirección de muestra)</p><p>Lunes a sábado, 10 a. m. a 9 p. m.<br>Domingo, 11 a. m. a 6 p. m.</p><p>WhatsApp 999 999 999<br>(número de muestra)</p></div>
+<nav aria-label="Pie de página"><h2>Comprar</h2><a href="#catalogo">Catálogo</a><a href="#salida">Looks</a><a href="#tallas">Tallas</a><a href="#envios">Envíos</a><a href="#preguntas">Preguntas</a></nav>
+<nav aria-label="Información legal"><h2>Tus derechos</h2><a href="/privacidad.html">Política de privacidad</a><button type="button" data-lr>Libro de Reclamaciones</button></nav>
+<iframe loading="lazy" title="Mapa de Huánuco" src="https://www.google.com/maps?q=Plaza%20de%20Armas%2C%20Hu%C3%A1nuco%2C%20Per%C3%BA&amp;output=embed"></iframe></div>
+<p class="fin">© 2026 Nativa. Página de demostración de una tienda inventada. Las fotos, medidas, materiales, estaturas y precios son de ejemplo. Hecha por <a href="https://denis-tumbay-web.vercel.app">nuByte</a>.</p></footer>
 
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dT">
-<div class="dh"><h2 id="dT">Mi bolsa</h2><button class="x" id="close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-<div class="items" id="items"></div>
-<div class="df"><div class="tot"><span>Total de prendas</span><b id="tot">S/ 0</b></div>
+<div class="dh"><h2 id="dT">Tu bolsa</h2><button class="x" id="close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="dd"><div class="items" id="items"></div>
+<div class="df" id="df"><dl class="cta" id="cta"></dl>
 <label>Entrega<select id="ent"><option value="agencia">Envío a mi ciudad (Shalom u Olva)</option><option>Delivery en Huánuco</option><option>Recojo en tienda</option><option>Separar en tienda (24 h)</option></select></label>
 <label id="ciuL">¿A qué ciudad?<input id="ciu" maxlength="60" autocomplete="address-level2" placeholder="Trujillo"></label>
 <label>Tu nombre (opcional)<input id="nom" maxlength="60" autocomplete="given-name" placeholder="Andrea"></label>
-<label class="acepto"><input type="checkbox" id="acepto"><span>Acepto que usen estos datos para atender mi pedido, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
-<button class="btn am" id="send" type="button">Pedir por WhatsApp</button>
-<p>Demo: el pedido llega a nuByte, la agencia que hizo esta página.</p></div>
+<label class="acepto"><input type="checkbox" id="acepto"><span>Acepto que usen estos datos para atender mi pedido, según la <a href="/privacidad.html">política de privacidad</a>.</span></label></div></div>
+<div class="dg" id="dg"><p class="tot"><span>Total</span><b id="tot">S/ 0</b></p><button class="btn" id="send" type="button">Pedir por WhatsApp</button>
+<p>Se abre WhatsApp con tu pedido ya escrito. Lo revisas y lo envías. Aquí no pagas nada. En esta demo el mensaje llega a nuByte.</p></div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="fx" id="fx" role="dialog" aria-modal="true" aria-labelledby="fxN" hidden><div class="fx-bg" id="fxBg"></div><div class="fx-box" id="fxBox">
+<div class="fx" id="fx" role="dialog" aria-modal="true" aria-labelledby="fxN" hidden><div class="fx-box" id="fxBox">
 <button class="x fx-x" id="fxX" type="button" aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-<div class="fx-gal"><div class="fx-slides" id="fxS" aria-label="Fotos de la prenda"></div><span class="fx-hint" aria-hidden="true">Toca para ampliar</span>
-<button class="fx-nav prev" id="fxPrev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fx-nav next" id="fxNext" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fx-dots" id="fxD"></div></div>
-<div class="fx-info" id="fxI"><div><p class="fx-code" id="fxC"></p><h2 id="fxN"></h2><div class="fx-pr" id="fxP"></div></div>
-<div><p class="fx-lb">Color: <b id="fxCn"></b></p><div class="fx-cols" id="fxCo" role="group" aria-label="Color"></div></div>
-<div><p class="fx-lb">Talla: <b id="fxTn"></b></p><div class="sizes" id="fxT" role="group" aria-label="Talla"></div><p class="fx-stock" id="fxSt" aria-live="polite"></p><p class="fx-model" id="fxM"></p></div>
-<div class="fx-guide" id="fxGuide"></div>
+<div class="fx-gal"><div class="fx-slides" id="fxS" aria-label="Fotos de la prenda" tabindex="0"></div>
+<div class="fx-dots" id="fxD" role="group" aria-label="Elegir foto"></div></div>
+<div class="fx-info" id="fxI"><div><h2 id="fxN"></h2><p class="fx-pr" id="fxP"></p><p id="fxDe"></p></div>
+<div id="fxT"></div><p class="fx-st" id="fxSt" role="status"></p>
+<div class="fx-acts"><button class="btn" id="fxAdd" type="button">Agregar a la bolsa</button><button class="btn bl" id="fxWa" type="button">Pedir por WhatsApp</button></div>
 <dl class="fx-det" id="fxDet"></dl>
 <div class="fx-look"><h3>Combina con</h3><div class="fx-lk" id="fxL"></div></div>
-<div class="fx-acts"><button class="btn am" id="fxWa" type="button">Pedir por WhatsApp</button><button class="btn bl" id="fxAdd" type="button">Agregar a mi bolsa</button></div></div>
+<p class="nota">Tienda de demostración: medidas, material y estatura son de ejemplo.</p></div>
 </div></div>
 <dialog class="lr" id="lr" aria-labelledby="lrT"><h3 id="lrT">Libro de Reclamaciones</h3><p>Aquí va el Libro de Reclamaciones virtual de tu negocio. Lo incluimos en tu página real.</p><form method="dialog"><button class="btn">Entendido</button></form></dialog>
-<noscript><p style="padding:20px;text-align:center">Para ver el catálogo activa JavaScript, o <a href="https://wa.me/51900202072">escríbenos por WhatsApp</a>.</p></noscript>
+<noscript><div class="w"><h2>Catálogo de Nativa</h2><ul><li>Polera verde neón: S/ 95. Tallas S, M, L, XL.</li><li>Casaca negra urbana: S/ 149. Tallas S, M, L, XL.</li><li>Polo básico blanco: S/ 35. Tallas S, M, L, XL.</li><li>Conjunto urbano: S/ 129. Tallas S, M, L, XL.</li><li>Camisa blanca clásica: S/ 69. Tallas S, M, L, XL.</li><li>Polo oversize: S/ 39. Tallas S, M, L, XL.</li><li>Chompas de colores: S/ 62. Tallas S, M, L, XL.</li><li>Casaca roja con gorro: S/ 139. Tallas S, M, L, XL.</li><li>Blusa estampada: S/ 59. Tallas S, M, L, XL.</li><li>Pack casual: S/ 99. Tallas S, M, L, XL.</li><li>Camisa celeste: S/ 65. Tallas S, M, L, XL.</li><li>Jean wide leg celeste: S/ 119. Tallas 26, 28, 30, 32.</li><li>Pantalón palazzo verde: S/ 89. Tallas S, M, L, XL.</li><li>Pantalón cargo: S/ 115. Tallas 28, 30, 32, 34.</li><li>Jogger básico gris: S/ 55. Tallas S, M, L, XL.</li><li>Chompa tejida marrón: S/ 85. Tallas S, M, L, XL.</li><li>Polerón gris con capucha: S/ 99. Tallas S, M, L, XL.</li><li>Jogger negro: S/ 59. Tallas S, M, L, XL.</li></ul><p>Para elegir y ver las fotos activa JavaScript, o <a href="https://wa.me/51900202072?text=Hola%20Nativa%2C%20quiero%20ver%20el%20cat%C3%A1logo">escríbenos por WhatsApp</a>.</p></div></noscript>
 <script src="/tienda.js" defer></script>
 </body>
 </html>
