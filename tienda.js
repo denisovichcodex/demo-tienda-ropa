@@ -5,9 +5,8 @@
    - cod: código de la prenda.  p: precio.  o: precio anterior (si tiene descuento).
    - c: categoría del filtro (mujer, hombre, basicos, oferta).
    - colores: [nombre, color en hexadecimal].
-   - fotos: id de la foto en Unsplash o una dirección completa (https://...).
-     v = qué muestra la foto. zoom = [x, y] recorta un detalle de esa foto.
-   - vieja: foto principal que ya se cambió. Si la hoja todavía la tiene, se usan las fotos de esta lista.
+   - fotos: archivo de esta página (looks/...) o una dirección completa (https://...).
+     v = qué muestra la foto. Cada foto de looks/ tiene su copia chica, terminada en -s.
    - tipo: 'sup' (polos, blusas, casacas, chompas: pecho, largo, manga)
            'pant' (pantalones: cintura, cadera, largo).
    - medidas: centímetros por talla, en el orden de la guía.
@@ -21,7 +20,7 @@ var GUIA={sup:['Pecho','Largo','Manga'],pant:['Cintura','Cadera','Largo']};
 var P=[
 {id:1,cod:'NAT-001',n:'Polera verde neón',c:'mujer',p:95,tag:'Nuevo',
  colores:[['Verde neón','#C5DC3A'],['Arena','#D6CDBF']],
- fotos:[{id:'1547069553-12f23c839aaa',v:'Frente'},{id:'1547069553-12f23c839aaa',v:'Detalle',zoom:[.42,.7]}],
+ fotos:[{id:'looks/nat-001-modelo.webp',v:'Puesta'},{id:'looks/nat-001-detalle.webp',v:'Detalle'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[108,64,56],M:[114,66,57],L:[120,68,58],XL:[126,70,59]},stock:{S:3,M:2,L:5,XL:0},
  modelo:'La modelo mide 1.65 m y usa talla M',
  desc:'Polera oversize de frisa gruesa, con cuello redondo y puños elásticos. Abriga en las mañanas frías sin pesar.',
@@ -29,7 +28,7 @@ var P=[
  look:[12,3]},
 {id:2,cod:'NAT-002',n:'Casaca negra urbana',c:'hombre',p:149,
  colores:[['Negro','#1C1917']],
- fotos:[{id:'1586231912972-d0970f9ce787',v:'Frente'},{id:'1586231912972-d0970f9ce787',v:'Detalle',zoom:[.5,.55]}],
+ fotos:[{id:'looks/nat-002-modelo.webp',v:'Puesta'},{id:'looks/nat-002-detalle.webp',v:'Detalle del cierre'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[104,68,63],M:[110,70,64],L:[116,72,65],XL:[122,74,66]},stock:{S:0,M:2,L:4,XL:1},
  modelo:'El modelo mide 1.75 m y usa talla M',
  desc:'Casaca tipo bomber con cierre, bolsillos laterales y forro de franela por dentro. Repele la garúa.',
@@ -37,7 +36,7 @@ var P=[
  look:[3,14]},
 {id:3,cod:'NAT-003',n:'Polo básico blanco',c:'basicos',p:35,
  colores:[['Blanco','#FFFFFF'],['Negro','#1C1917'],['Gris','#9CA3AF']],
- fotos:[{id:'looks/nat-003-modelo.webp',v:'Puesto'},{id:'looks/nat-003-gancho.webp',v:'En gancho'}],vieja:'1467043237213-65f2da53396f',
+ fotos:[{id:'looks/nat-003-modelo.webp',v:'Puesto'},{id:'looks/nat-003-gancho.webp',v:'En gancho'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[94,68,19],M:[100,70,20],L:[106,72,21],XL:[112,74,22]},stock:{S:6,M:3,L:8,XL:2},
  modelo:'El modelo mide 1.75 m y usa talla M',
  desc:'El polo que combina con todo: cuello redondo reforzado y tela suave que no se transparenta.',
@@ -45,7 +44,7 @@ var P=[
  look:[2,12]},
 {id:4,cod:'NAT-004',n:'Conjunto urbano',c:'mujer',p:129,o:159,tag:'-20%',sale:1,
  colores:[['Negro','#1C1917'],['Gris claro','#E7E5E4']],
- fotos:[{id:'1761167474127-1c6e596ecea6',v:'Frente'},{id:'1761167474127-1c6e596ecea6',v:'Detalle',zoom:[.5,.42]}],
+ fotos:[{id:'looks/nat-004-modelo.webp',v:'Puesto'},{id:'looks/nat-004-detalle.webp',v:'Detalle de la polera'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[110,62,55],M:[116,64,56],L:[122,66,57],XL:[128,68,58]},stock:{S:2,M:4,L:3,XL:0},
  modelo:'La modelo mide 1.65 m y usa talla S',
  desc:'Polera con capucha y jean rasgado en un solo pedido. Las medidas de la guía son de la polera.',
@@ -53,7 +52,7 @@ var P=[
  look:[3,15]},
 {id:5,cod:'NAT-005',n:'Camisa blanca clásica',c:'hombre',p:69,
  colores:[['Blanco','#FFFFFF'],['Celeste','#BFDBFE']],
- fotos:[{id:'1612541122840-bf7071c968a2',v:'Puesta'},{id:'1612541122840-bf7071c968a2',v:'Detalle',zoom:[.5,.3]}],
+ fotos:[{id:'looks/nat-005-modelo.webp',v:'Puesta'},{id:'looks/nat-005-detalle.webp',v:'Detalle'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[100,72,62],M:[106,74,63],L:[112,76,64],XL:[118,78,65]},stock:{S:4,M:5,L:2,XL:3},
  modelo:'',
  desc:'Camisa de manga larga con cuello clásico y botones nacarados. Va igual con jean o con terno.',
@@ -69,7 +68,7 @@ var P=[
  look:[15,12]},
 {id:7,cod:'NAT-007',n:'Chompas de colores',c:'oferta',p:62,o:89,tag:'-30%',sale:1,
  colores:[['Mostaza','#F59E0B'],['Rojo','#DC2626'],['Azul','#2563EB']],
- fotos:[{id:'looks/nat-007-modelo.webp',v:'Puesta'},{id:'looks/nat-007-gancho.webp',v:'En gancho'}],vieja:'1636378182489-7ae32027df88',
+ fotos:[{id:'looks/nat-007-modelo.webp',v:'Puesta'},{id:'looks/nat-007-gancho.webp',v:'En gancho'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[100,62,58],M:[106,64,59],L:[112,66,60],XL:[118,68,61]},stock:{S:1,M:0,L:0,XL:0},
  modelo:'La modelo mide 1.65 m y usa talla S',
  desc:'Chompa tejida de punto grueso, ideal para las noches frías. Últimas unidades de la temporada.',
@@ -77,7 +76,7 @@ var P=[
  look:[12,16]},
 {id:8,cod:'NAT-008',n:'Casaca roja con gorro',c:'hombre',p:139,tag:'Nuevo',
  colores:[['Rojo','#B91C1C']],
- fotos:[{id:'looks/nat-008-modelo.webp',v:'Puesta'},{id:'looks/nat-008-gancho.webp',v:'En gancho'}],vieja:'1762743412345-a31d94cd5a88',
+ fotos:[{id:'looks/nat-008-modelo.webp',v:'Puesta'},{id:'looks/nat-008-gancho.webp',v:'En gancho'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[108,68,64],M:[114,70,65],L:[120,72,66],XL:[126,74,67]},stock:{S:2,M:3,L:1,XL:2},
  modelo:'El modelo mide 1.75 m y usa talla M',
  desc:'Casaca acolchada con capucha, cierre doble y puños ajustables. Liviana pero abrigadora.',
@@ -85,7 +84,7 @@ var P=[
  look:[14,3]},
 {id:9,cod:'NAT-009',n:'Blusa estampada',c:'mujer',p:59,
  colores:[['Negro con flores','#1C1917'],['Crema','#F5E1D3']],
- fotos:[{id:'1763719161785-b6716eb6362b',v:'Frente'},{id:'1763719161785-b6716eb6362b',v:'Detalle del estampado',zoom:[.5,.75]}],
+ fotos:[{id:'looks/nat-009-modelo.webp',v:'Puesta'},{id:'looks/nat-009-detalle.webp',v:'Detalle del estampado'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[92,60,42],M:[96,62,43],L:[100,64,44],XL:[106,66,45]},stock:{S:4,M:3,L:2,XL:0},
  modelo:'La modelo mide 1.65 m y usa talla S',
  desc:'Blusa fluida de manga 3/4 con estampado floral. Fresca para el día y elegante para salir.',
@@ -93,7 +92,7 @@ var P=[
  look:[13,12]},
 {id:10,cod:'NAT-010',n:'Pack casual',c:'oferta',p:99,o:139,tag:'-29%',sale:1,
  colores:[['Terracota','#9A3412'],['Gris','#9CA3AF']],
- fotos:[{id:'looks/nat-010-modelo.webp',v:'Puesto'},{id:'looks/nat-010-prendas.webp',v:'Las 2 prendas'}],vieja:'1556905055-8f358a7a47b2',
+ fotos:[{id:'looks/nat-010-modelo.webp',v:'Puesto'},{id:'looks/nat-010-prendas.webp',v:'Las 2 prendas'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[104,62,57],M:[110,64,58],L:[116,66,59],XL:[122,68,60]},stock:{S:3,M:2,L:2,XL:1},
  modelo:'',
  desc:'Chompa de cuello alto y jean celeste corte recto en un pack con precio especial. Las medidas de la guía son de la chompa.',
@@ -101,7 +100,7 @@ var P=[
  look:[3,6]},
 {id:11,cod:'NAT-011',n:'Camisa celeste',c:'hombre',p:65,
  colores:[['Celeste','#B5D0F2']],
- fotos:[{id:'looks/nat-011-modelo.webp',v:'Puesta'},{id:'looks/nat-011-gancho.webp',v:'En gancho'}],vieja:'1532453288672-3a27e9be9efd',
+ fotos:[{id:'looks/nat-011-modelo.webp',v:'Puesta'},{id:'looks/nat-011-gancho.webp',v:'En gancho'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[102,72,62],M:[108,74,63],L:[114,76,64],XL:[120,78,65]},stock:{S:0,M:0,L:0,XL:0},
  modelo:'El modelo mide 1.75 m y usa talla M',
  desc:'Camisa de manga larga, celeste, con cuello clásico y botones blancos.',
@@ -109,7 +108,7 @@ var P=[
  look:[14,3]},
 {id:12,cod:'NAT-012',n:'Jean wide leg celeste',c:'mujer',p:119,tag:'Nuevo',
  colores:[['Celeste','#A9C1DA']],
- fotos:[{id:'looks/nat-012-modelo.webp',v:'Puesto'},{id:'looks/nat-012-gancho.webp',v:'En gancho'}],vieja:'1683126257977-5142e52acc7e',
+ fotos:[{id:'looks/nat-012-modelo.webp',v:'Puesto'},{id:'looks/nat-012-gancho.webp',v:'En gancho'}],
  tipo:'pant',tallas:['26','28','30','32'],medidas:{'26':[66,92,104],'28':[71,97,105],'30':[76,102,106],'32':[81,107,107]},stock:{'26':2,'28':4,'30':3,'32':1},
  modelo:'',
  desc:'Jean de tiro alto y pierna ancha, con lavado claro y sin roturas. Alarga la figura.',
@@ -117,7 +116,7 @@ var P=[
  look:[1,9]},
 {id:13,cod:'NAT-013',n:'Pantalón palazzo verde',c:'mujer',p:89,
  colores:[['Verde oliva','#4D5B3A'],['Negro','#1C1917']],
- fotos:[{id:'1687825515654-23620796760c',v:'Frente'},{id:'1687825512118-5ee2ddded118',v:'Espalda'},{id:'1687825515654-23620796760c',v:'Detalle',zoom:[.5,.45]}],
+ fotos:[{id:'looks/nat-013-modelo.webp',v:'Puesto'},{id:'looks/nat-013-detalle.webp',v:'Detalle de la pretina'}],
  tipo:'pant',tallas:['S','M','L','XL'],medidas:{S:[64,96,102],M:[68,100,103],L:[72,104,104],XL:[78,110,105]},stock:{S:2,M:3,L:0,XL:2},
  modelo:'La modelo mide 1.65 m y usa talla S',
  desc:'Pantalón de pierna amplia con pretina elástica atrás. Fresco y muy cómodo.',
@@ -125,7 +124,7 @@ var P=[
  look:[9,6]},
 {id:14,cod:'NAT-014',n:'Pantalón cargo',c:'hombre',p:115,
  colores:[['Gris oscuro','#3F3F46'],['Verde militar','#5B6142']],
- fotos:[{id:'1548883354-7622d03aca27',v:'Puesto'},{id:'1548883354-7622d03aca27',v:'Bolsillo lateral',zoom:[.35,.45]}],
+ fotos:[{id:'looks/nat-014-modelo.webp',v:'Puesto'},{id:'looks/nat-014-detalle.webp',v:'Bolsillo lateral'}],
  tipo:'pant',tallas:['28','30','32','34'],medidas:{'28':[74,98,102],'30':[79,103,103],'32':[84,108,104],'34':[89,113,105]},stock:{'28':3,'30':2,'32':5,'34':1},
  modelo:'El modelo mide 1.75 m y usa talla 30',
  desc:'Pantalón con bolsillos laterales y basta con jareta para ajustarlo al tobillo.',
@@ -133,7 +132,7 @@ var P=[
  look:[8,2]},
 {id:15,cod:'NAT-015',n:'Jogger básico gris',c:'basicos',p:55,
  colores:[['Gris jaspe','#A8A29E'],['Negro','#1C1917']],
- fotos:[{id:'looks/nat-015-modelo.webp',v:'Puesto'},{id:'looks/nat-015-gancho.webp',v:'En gancho'}],vieja:'1602573991155-21f0143bb45c',
+ fotos:[{id:'looks/nat-015-modelo.webp',v:'Puesto'},{id:'looks/nat-015-gancho.webp',v:'En gancho'}],
  tipo:'pant',tallas:['S','M','L','XL'],medidas:{S:[66,98,98],M:[70,102,99],L:[74,106,100],XL:[80,112,101]},stock:{S:4,M:2,L:3,XL:2},
  modelo:'',
  desc:'Jogger de frisa con pretina elástica, cordón y puños en la basta. Para la casa, el gym o la calle.',
@@ -141,7 +140,7 @@ var P=[
  look:[6,1]},
 {id:16,cod:'NAT-016',n:'Chompa tejida marrón',c:'mujer',p:85,
  colores:[['Marrón','#8B4A3A'],['Crema','#EDE3D1']],
- fotos:[{id:'looks/nat-016-modelo.webp',v:'Puesta'},{id:'looks/nat-016-gancho.webp',v:'En gancho'}],vieja:'1773747310662-e7cc9e681226',
+ fotos:[{id:'looks/nat-016-modelo.webp',v:'Puesta'},{id:'looks/nat-016-gancho.webp',v:'En gancho'}],
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[96,58,56],M:[100,60,57],L:[106,62,58],XL:[112,64,59]},stock:{S:2,M:3,L:2,XL:1},
  modelo:'La modelo mide 1.65 m y usa talla M',
  desc:'Chompa tejida a mano por artesanas de la región, con trenzas y punto grueso.',
@@ -171,10 +170,10 @@ var P=[
    Lo demás (colores, otras fotos, ficha, guía de tallas, looks) sale de la lista P de arriba, unido por id (NAT-001 = prenda 1).
    Si la hoja no carga: último catálogo guardado en el navegador y, si no hay, la lista P. */
 var SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRXjpkOKggMn6F6UtCkuyh0G_SAgSSXmV0-WrEFVqd-FBxr4XNPFACbz58j_RSLCPi0pl1DsbpsHqLH/pub?gid=493965349&single=true&output=csv';
-var U='https://images.unsplash.com/photo-',cart=[],BASE=P,cartAviso='';
+var cart=[],BASE=P,cartAviso='';
 /* prueba local: ?csv=archivo.csv (solo archivos de esta misma página) */
 var csvPrueba=(location.search.match(/[?&]csv=([\w\-\/]+\.csv)(?:&|$)/)||[])[1];
-var CACHE='nativa-catalogo-v2'+(csvPrueba?'-prueba':'');
+var CACHE='nativa-catalogo-v3'+(csvPrueba?'-prueba':'');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function soles(n){n=Math.round(n*100)/100;return 'S/ '+(n%1?n.toFixed(2):n)}
 function byId(id){return P.find(function(p){return p.id==id})}
@@ -205,24 +204,27 @@ if(/^(no|n|0|false|falso|-)$/.test(s))return false;return def}
 function tallasDe(s){s=String(s||'').replace(/^\s*tallas?\s*:?\s*/i,'');var a=s.split(/[,;\/|]+/),out=[];if(a.length===1)a=a[0].trim().split(/\s+/);
 a.forEach(function(t){t=t.trim().toUpperCase();if(!t)return;if(/^(UNICA|ÚNICA|U|STD|ESTANDAR|ESTÁNDAR)$/.test(t))t='Única';if(out.indexOf(t)<0)out.push(t)});return out}
 function catDe(s){s=norm(s);var m={mujer:'mujer',mujeres:'mujer',dama:'mujer',damas:'mujer',hombre:'hombre',hombres:'hombre',caballero:'hombre',caballeros:'hombre',basico:'basicos',basicos:'basicos',oferta:'oferta',ofertas:'oferta'};return m[s]||s.replace(/[^a-z0-9]+/g,'-')}
-/* foto: id de Unsplash, link normal de imagen o link compartido de Google Drive */
+/* foto: archivo de esta página, link normal de imagen o link compartido de Google Drive.
+   Los enlaces de fotos de banco que queden en la hoja no se usan: sale la foto de la lista P. */
 function normFoto(s){s=String(s||'').trim();if(!s)return '';
 var m=s.match(/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=|thumbnail\?(?:.*&)?id=)([\w-]{20,})/)||s.match(/googleusercontent\.com\/d\/([\w-]{20,})/);
 if(m)return 'drive:'+m[1];
 s=s.replace(/^https?:\/\/nativa-demo\.vercel\.app\//i,''); /* fotos guardadas en esta misma página */
-m=s.match(/^https?:\/\/images\.unsplash\.com\/photo-([\w-]+)/i);if(m)return m[1];
-if(/^https?:\/\/\S+$/i.test(s)||/^[\w-]+$/.test(s)||/^[\w\-\/]+\.(jpe?g|png|webp|avif|gif)$/i.test(s))return s;
+if(/^https?:\/\/(images|plus)\.unsplash\.com\//i.test(s))return '';
+if(/^https?:\/\/\S+$/i.test(s)||/^[\w\-\/]+\.(jpe?g|png|webp|avif|gif)$/i.test(s))return s;
 return ''}
 function foto(f,w){var s=f&&f.id||'';if(!s)return '';
 if(s.indexOf('drive:')===0)return 'https://lh3.googleusercontent.com/d/'+s.slice(6)+'=w'+w;
 if(/^looks\/[\w-]+\.webp$/.test(s))return '/'+(w<=440?s.replace('.webp','-s.webp'):s);
 if(/^https?:/.test(s)||/[.\/]/.test(s))return s;
-return U+s+'?w='+w+(f.zoom?'&h='+Math.round(w*4/3)+'&fit=crop&crop=focalpoint&fp-x='+f.zoom[0]+'&fp-y='+f.zoom[1]+'&fp-z=2.4':'')+'&q=62&auto=format'}
+return ''}
 /* foto rota o vacía: cuadro gris con el nombre */
 function noFoto(img){if(img.classList.contains('b')){img.remove();return}
 var d=document.createElement('span'),t=img.getAttribute('data-nf')||img.alt||'';d.className=(img.className+' nofoto').trim();d.textContent=t;
 if(t){d.setAttribute('role','img');d.setAttribute('aria-label',t)}else d.setAttribute('aria-hidden','true');img.replaceWith(d)}
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')noFoto(t)},true);
+/* las dos medidas de una foto propia, para que el celular baje la chica */
+function dosMedidas(f,sz){var s=f&&f.id||'';return /^looks\/[\w-]+\.webp$/.test(s)?'srcset="/'+s.replace('.webp','-s.webp')+' 450w,/'+s+' 900w" sizes="'+sz+'" ':''}
 function imgTag(f,w,attrs,nf){var s=foto(f,w);return s?'<img src="'+esc(s)+'" '+attrs+(nf?' data-nf="'+esc(nf)+'"':'')+'>':'<span class="nofoto" role="img" aria-label="'+esc(nf||'Foto no disponible')+'">'+esc(nf||'')+'</span>'}
 
 var ALIAS={codigo:'id',cod:'id',prenda:'nombre',precio_anterior:'precio_antes',antes:'precio_antes',precio_normal:'precio_antes',categorias:'categoria',talla:'tallas',agotadas:'tallas_agotadas',talla_agotada:'tallas_agotadas',tallas_agotada:'tallas_agotadas',imagen:'foto',fotos:'foto',foto_url:'foto',visible:'disponible',activo:'disponible',etiquetas:'etiqueta',posicion:'orden',looks:'look',gancho:'foto_gancho',puesta:'foto_puesta'};
@@ -255,7 +257,7 @@ var b=baseDe(r.id);if(b&&usados[b.id]){console.warn('Catálogo: '+r.id+' repite 
 var x=b?Object.assign({},b):{id:r.id,cod:r.id,colores:[['Único','#D6CDBF']],look:[],nueva:1};
 x.fg=r.fg||'';x.fp=r.fp||'';x.n=r.n;x.p=r.p;x.o=r.o;x.c=r.c;x.tag=r.e;x.tallas=r.t;x.stock={};x.hidden=!r.d;x.lks=r.lk||(b&&LKBASE[b.id])||[];
 r.t.forEach(function(t){x.stock[t]=r.a.indexOf(t)<0?1:0});
-if(b){usados[b.id]=1;if(r.f&&r.f!==b.fotos[0].id&&r.f!==b.vieja)x.fotos=[{id:r.f,v:'Frente'}]}else x.fotos=[{id:r.f,v:'Frente'}];
+if(b){usados[b.id]=1;if(r.f&&r.f!==b.fotos[0].id)x.fotos=[{id:r.f,v:'Frente'}]}else x.fotos=[{id:r.f,v:'Frente'}];
 lista.push(x)});
 BASE.forEach(function(b){if(!usados[b.id])lista.push(Object.assign({},b,{hidden:true}))});
 return lista}
@@ -284,11 +286,12 @@ if(x.colores&&x.colores.length)o.color=x.colores.map(function(c){return c[0]}).j
 /* ===== PERCHERO =====
    Prendas que cuelgan, en este orden. id: la prenda de la lista P. Su foto en gancho es /perchero/nat-0XX.webp.
    m: foto de una persona que la lleva puesta. lleva: ids de las prendas del catálogo que se ven en esa foto (sus ganchos quedan vacíos).
+   entero: la foto es de cuerpo entero (los looks siempre lo son).
    Sin "m", la página muestra la prenda en su gancho y lo dice: no finge una foto puesta.
    Una prenda nueva también puede colgar desde la hoja, con las columnas foto_gancho y foto_puesta. */
-var PER=[{id:7,m:'007',lleva:[7]},{id:8,m:'look2',lleva:[8,3,18]},{id:16,m:'016',lleva:[16]},{id:17,m:'look1',lleva:[17,12]},{id:12,m:'look1',lleva:[17,12]},{id:6,m:'look3',lleva:[6,18]},{id:3,m:'003',lleva:[3]},{id:18,m:'look3',lleva:[6,18]},{id:15,lleva:[]},{id:11,m:'011',lleva:[11]}];
+var PER=[{id:7,m:'007',lleva:[7]},{id:8,m:'look2',lleva:[8,3,18]},{id:16,m:'016',lleva:[16]},{id:17,m:'look1',lleva:[17,12]},{id:12,m:'look1',lleva:[17,12]},{id:6,m:'look3',lleva:[6,18]},{id:3,m:'003',lleva:[3]},{id:18,m:'look3',lleva:[6,18]},{id:15,m:'015',lleva:[15],entero:1},{id:11,m:'011',lleva:[11]}];
 /* ancho de cada recorte (alto 640 en gancho, 820 puesta) */
-var AN={3:495,6:509,7:464,8:545,11:470,12:334,15:270,16:451,17:508,18:253},AP={'003':366,'007':368,'011':371,'016':368,look1:268,look2:256,look3:286,look4:273};
+var AN={3:495,6:509,7:464,8:545,11:470,12:334,15:270,16:451,17:508,18:253},AP={'003':366,'007':368,'011':371,'015':262,'016':368,look1:268,look2:256,look3:286,look4:273};
 var GANCHO='<svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"/><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"/><path d="M75 43 34 63h82z" fill="#DCE6E8"/></svg>';
 function $f(id){return document.getElementById(id)}
 function reduceM(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
@@ -309,7 +312,7 @@ function marcaPerchas(){var fuera=llevaDe(byId(sel));lisP.querySelectorAll('butt
 function pintaModelo(anima){var x=byId(sel),q=delPer(x),f=$f('modelo'),im=f.querySelector('img'),cap=f.querySelector('figcaption'),n=document.createElement('img');
 f.className='modelo';cap.textContent='';
 if(x.fp){n.src=foto({id:x.fp},800);n.alt='Modelo con '+minus(x.n)}
-else if(q&&q.m){n.srcset='/perchero/puesta-'+q.m+'-s.webp 260w,/perchero/puesta-'+q.m+'.webp 400w';n.sizes='(max-width:700px) 130px,240px';n.src='/perchero/puesta-'+q.m+'.webp';n.width=AP[q.m];n.height=820;n.alt='Modelo con '+q.lleva.map(function(i){return minus(byId(i).n)}).join(', ');if(!/look/.test(q.m))f.classList.add('cerca')}
+else if(q&&q.m){n.srcset='/perchero/puesta-'+q.m+'-s.webp 260w,/perchero/puesta-'+q.m+'.webp 400w';n.sizes='(max-width:700px) 130px,240px';n.src='/perchero/puesta-'+q.m+'.webp';n.width=AP[q.m];n.height=820;n.alt='Modelo con '+q.lleva.map(function(i){return minus(byId(i).n)}).join(', ');if(!/look/.test(q.m)&&!q.entero)f.classList.add('cerca')}
 else{n.src=srcG(x,1);n.alt=x.n+' en su gancho';f.classList.add('colgada');cap.textContent='Así se ve en su gancho. Todavía no hay foto puesta.'}
 if(im&&im.alt===n.alt&&!anima)return;
 function cambia(){if(im)im.replaceWith(n);if(anima){f.classList.remove('entra');void f.offsetWidth;f.classList.add('entra')}}
@@ -365,7 +368,7 @@ var g=$f('grid'),fil='todo',NOM={todo:'Todo',mujer:'Mujer',hombre:'Hombre',basic
 function deFil(x){return fil==='todo'||x.c===fil||(fil==='oferta'&&pct(x)>0)}
 function tallasTxt(x){return x.tallas.map(function(t){return x.stock[t]>0?esc(t):'<s><span class="sr">agotada </span>'+esc(t)+'</s>'}).join('&ensp;')}
 function cardHTML(x){var out=!total(x),d=pct(x);
-return '<button type="button" class="pd'+(out?' sin':'')+'" data-open="'+esc(x.id)+'"><span class="ph">'+imgTag(x.fotos[0],600,'loading="lazy" decoding="async" width="480" height="600" alt="'+esc(x.n)+'"',x.n)+(out?'<em>Agotada</em>':d?'<em class="of">-'+d+' %</em>':x.tag?'<em>'+esc(x.tag)+'</em>':'')+'</span><b>'+esc(x.n)+'</b><span class="pr">'+soles(x.p)+(d?' <s><span class="sr">antes </span>'+soles(x.o)+'</s>':'')+'</span><span class="ts">'+tallasTxt(x)+'</span><span class="ab">'+(out?'Ver y pedir aviso':'Elegir talla')+'</span></button>'}
+return '<button type="button" class="pd'+(out?' sin':'')+'" data-open="'+esc(x.id)+'"><span class="ph">'+imgTag(x.fotos[0],600,dosMedidas(x.fotos[0],'(max-width:700px) 46vw, 23vw')+'loading="lazy" decoding="async" width="480" height="600" alt="'+esc(x.n)+'"',x.n)+(out?'<em>Agotada</em>':d?'<em class="of">-'+d+' %</em>':x.tag?'<em>'+esc(x.tag)+'</em>':'')+'</span><b>'+esc(x.n)+'</b><span class="pr">'+soles(x.p)+(d?' <s><span class="sr">antes </span>'+soles(x.o)+'</s>':'')+'</span><span class="ts">'+tallasTxt(x)+'</span><span class="ab">'+(out?'Ver y pedir aviso':'Elegir talla')+'</span></button>'}
 function drawGrid(){var vs=P.filter(vis),cs=['todo'];['mujer','hombre','basicos','oferta'].forEach(function(c){if(vs.some(function(x){return x.c===c||(c==='oferta'&&pct(x))}))cs.push(c)});
 vs.forEach(function(x){if(x.c&&cs.indexOf(x.c)<0){cs.push(x.c);NOM[x.c]=x.c.charAt(0).toUpperCase()+x.c.slice(1).replace(/-/g,' ')}});if(cs.indexOf(fil)<0)fil='todo';
 $f('filters').innerHTML=cs.map(function(c){return '<button type="button" data-f="'+esc(c)+'" aria-pressed="'+(c===fil)+'">'+esc(NOM[c])+'</button>'}).join('');
