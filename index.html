@@ -324,6 +324,8 @@ footer a{text-decoration:none;display:inline-block;padding:3px 0}footer a:hover{
 .df label{font-size:13px;font-weight:700;display:grid;gap:6px}
 .df input,.df select{width:100%;min-width:0;font:inherit;font-size:16px;padding:11px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .df input:focus,.df select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.df .acepto{grid-template-columns:24px 1fr;gap:10px;align-items:start;min-height:44px;font-size:14px;font-weight:400;line-height:1.45}
+.df .acepto input{width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--ink)}
 .df .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .df .note{font-size:14px;color:var(--mut);margin:0;text-align:center}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:90;transition:transform .4s var(--ease);box-shadow:0 14px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
@@ -879,11 +881,12 @@ body{line-height:1.5}
 <div class="df">
 <div class="tot"><span>Total</span><span id="tot">S/ 0</span></div>
 <div class="row">
-<label>Tu nombre<input id="nom" placeholder="Ej.: Andrea"></label>
+<label>Tu nombre<input id="nom" maxlength="60" placeholder="Ej.: Andrea"></label>
 <label>Entrega<select id="ent"><option>Delivery</option><option>Recojo en tienda</option><option>Separar en tienda (24 h)</option></select></label>
 </div>
+<label class="acepto"><input type="checkbox" id="acepto"><span>Acepto que usen estos datos para atender mi pedido, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
 <button class="btn btn-wa" id="send"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3z"/></svg>Pedir por WhatsApp</button>
-<p class="note">Demo: el pedido llega a nuByte, la agencia que creó esta página. Mira cómo usamos tus datos en la <a href="/privacidad.html">política de privacidad</a>.</p>
+<p class="note">Demo: el pedido llega a nuByte, la agencia que creó esta página.</p>
 </div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite">Agregado a tu bolsa</div>
@@ -1283,6 +1286,11 @@ function pbDraw(){PB.forEach(function(L,i){pbFila.children[i].querySelector('sma
 pbDraw();
 addEventListener('resize',function(){if(pbCur){pbFila.querySelectorAll('.pb-m').forEach(function(m){m.lastChild.style.opacity=m.dataset.k!=pbCur.k&&innerWidth>960?0:''});pbMide()}});
 pbFila.addEventListener('click',function(e){var m=e.target.closest('.pb-m');if(!m)return;var L=PB.find(function(y){return y.k==m.dataset.k});pbElige(L===pbCur?null:L)});
+/* abre WhatsApp una sola vez aunque toquen dos veces; si la app bloquea ventanas nuevas, lo abre en la misma */
+var waFin=0;
+function abreWA(msg){if(Date.now()<waFin)return;waFin=Date.now()+2500;
+var u='https://wa.me/51900202072?text='+encodeURIComponent(msg),w=window.open(u,'_blank');
+if(w)w.opener=null;else location.href=u}
 function pbPide(lis){lis.forEach(function(l){l.classList.add('need');l.querySelector('small').textContent='Elige tu talla'});
 pbPanel.querySelector('.pb-msg').textContent='Falta elegir la talla de: '+lis.map(function(l){return byId(l.dataset.id).n}).join(', ')+'.';
 var b=lis[0].querySelector('.sizes button:not(:disabled)');if(b)b.focus()}
@@ -1296,7 +1304,7 @@ if(!t.closest('[data-pbgo]'))return;
 var lis=[].slice.call(pbPanel.querySelectorAll('.pb-it')),sin=lis.filter(function(l){return !l.querySelector('.sizes .on')});
 if(sin.length){pbPide(sin);return}
 var d=pbDatos(pbCur),l=lis.map(function(l){var x=byId(l.dataset.id);return '• 1 x '+x.n+' ('+x.cod+'), color '+l.dataset.col.toLowerCase()+', talla '+l.querySelector('.sizes .on').textContent+' — '+soles(x.p)}).join('\n');
-window.open('https://wa.me/51900202072?text='+encodeURIComponent('Hola Nativa, quiero llevar el look *'+pbCur.n+'*:\n'+l+(d.ah?'\n*Look completo (-10%):* − '+soles(d.ah):'')+'\n*Total:* '+soles(d.tot)+'\n\n(Pedido enviado desde la demo de nuByte)'),'_blank')});
+abreWA('Hola Nativa, quiero llevar el look *'+pbCur.n+'*:\n'+l+(d.ah?'\n*Look completo (-10%):* − '+soles(d.ah):'')+'\n*Total:* '+soles(d.tot)+'\n\n(Pedido enviado desde la demo de nuByte)')});
 
 /* galería de temporada: mismas prendas del catálogo */
 var tr=document.getElementById('track');
@@ -1352,6 +1360,7 @@ cartAviso=[fuera.length?'Ya no está disponible: '+fuera.join(', ')+'. La quitam
 render();if(cartAviso)aviso(cartAviso,4500)}
 document.getElementById('items').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;cartAviso='';var c=cart[b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.i,1);render()});
 
+document.getElementById('acepto').addEventListener('change',function(){this.setCustomValidity('')});
 var dr=document.getElementById('drawer'),ov=document.getElementById('ov');
 function openCart(v){dr.classList.toggle('on',v);ov.classList.toggle('on',v);document.body.classList.toggle('lock',v);if(v)setTimeout(function(){document.getElementById('close').focus()},50)}
 document.getElementById('cartBtn').onclick=function(){openCart(true)};
@@ -1359,10 +1368,11 @@ document.getElementById('close').onclick=ov.onclick=function(){openCart(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))openCart(false)});
 document.getElementById('send').onclick=function(){
 if(!cart.length){alert('Agrega al menos una prenda a tu bolsa');return}
+var ok=document.getElementById('acepto');ok.setCustomValidity(ok.checked?'':'Marca esta casilla para enviar tu pedido');if(!ok.reportValidity())return;
 var tot=0,l=cart.map(function(c){tot+=c.p*c.q;return '• '+c.q+' x '+c.n+' ('+c.cod+'), color '+c.col.toLowerCase()+', talla '+c.t+' — '+soles(c.p*c.q)}).join('\n');
 var nom=document.getElementById('nom').value.trim();
-var msg='Hola Nativa, quiero hacer este pedido:\n'+l+'\n*Total:* '+soles(tot)+'\n*Entrega:* '+document.getElementById('ent').value+(nom?'\n*Nombre:* '+nom:'')+'\n\n(Pedido enviado desde la demo de nuByte)';
-window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank')};
+var msg='Hola Nativa, quiero hacer este pedido:\n'+l+'\n*Total:* '+soles(tot)+'\n*Entrega:* '+document.getElementById('ent').value+(nom?'\n*Nombre:* '+nom:'')+'\n\nAcepté la política de privacidad.\n(Pedido enviado desde la demo de nuByte)';
+abreWA(msg)};
 render();
 
 /* ===== ficha de producto ===== */
@@ -1423,7 +1433,7 @@ fxAdd.onclick=function(){if(!curT||!vis(cur)||!(cur.stock[curT]>0))return;addToC
 fxWa.onclick=function(){var x=cur,col=x.colores[curCol][0],msg;
 if(!total(x))msg='Hola Nativa, quiero que me avisen cuando llegue esta prenda:\n• '+x.n+' ('+x.cod+'), color '+col.toLowerCase()+'\n\n(Mensaje enviado desde la demo de nuByte)';
 else msg='Hola Nativa, quiero pedir esta prenda:\n• '+x.n+' ('+x.cod+')\n*Color:* '+col+'\n*Talla:* '+curT+'\n*Precio:* '+soles(x.p)+'\n\n(Pedido enviado desde la demo de nuByte)';
-window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank')};
+abreWA(msg)};
 $f('fxL').addEventListener('click',function(e){var b=e.target.closest('[data-look]');if(!b)return;fillFx(byId(b.dataset.look));fundido(fxBox);$f('fxX').focus()});
 function openFx(id,from){var x=byId(id);if(!vis(x))return;fillFx(x);
 if(fx.hidden){fxFrom=from||document.activeElement;fx.hidden=false;document.body.classList.add('lock');requestAnimationFrame(function(){fx.classList.add('on');fundido(fx)});
