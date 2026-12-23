@@ -5,39 +5,37 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1C1917">
-<title>Política de privacidad — Nativa, tienda de ropa en Huánuco (demo)</title>
+<meta name="theme-color" content="#DCE6E8">
+<title>Política de privacidad de Nativa, tienda de ropa en Huánuco (demo)</title>
 <meta name="description" content="Qué datos recibe Nativa cuando haces un pedido por WhatsApp, para qué se usan, quién los recibe y cómo pedir que se corrijan o se borren. Página de demostración.">
 <link rel="canonical" href="https://nativa-demo.vercel.app/privacidad.html">
-<link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/bodoni-moda.woff2) format('woff2')}
-@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/bodoni-moda-italic.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/manrope.woff2) format('woff2')}
-:root{--ink:#1C1917;--mut:#6B635D;--bg:#FBF8F3;--sand:#F1EADF;--line:#E7DFD2;--acc2:#93421F}
+@font-face{font-family:Anybody;font-weight:800;font-stretch:125%;font-display:swap;src:url(/fonts/anybody.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/hanken-grotesk.woff2) format('woff2')}
 *{box-sizing:border-box}
-body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body{margin:0;font:17px/1.6 'Hanken Grotesk',system-ui,sans-serif;color:#0D2B2E;background:#fff;-webkit-font-smoothing:antialiased}
+::selection{background:#F7C600;color:#0D2B2E}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.logo{font-family:'Bodoni Moda',serif;font-style:italic;font-size:30px;line-height:1;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.logo b{color:#B4532A;font-style:normal}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;text-decoration:none}
-a{color:var(--acc2)}
-main.wrap{padding-top:48px;padding-bottom:64px}
-h1,h2{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(38px,8vw,56px);line-height:1.05;margin:0 0 10px}
-h2{font-size:26px;line-height:1.2;margin:40px 0 8px}
-.date{color:var(--mut);font-size:15px;margin:0 0 28px}
+header{background:#DCE6E8}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo,h1{font-family:Anybody,'Arial Black',sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.03em}
+.logo{font-size:25px;line-height:44px;text-decoration:none}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #0D2B2E;outline-offset:3px}
+main.wrap{padding-top:44px;padding-bottom:64px}
+h1{font-size:clamp(33px,8vw,54px);line-height:1;margin:0 0 12px;text-wrap:balance}
+h2{font-size:23px;line-height:1.25;margin:38px 0 8px}
+.date{color:#47646A;font-size:16px;margin:0 0 26px}
 p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
-.demo{background:var(--sand);border-radius:18px;padding:18px 20px;margin:0}
-footer{background:var(--ink);color:#D6D3D1;font-size:15px;padding:24px 0}
-footer a{color:#F4C9A8;display:inline-flex;align-items:center;min-height:44px;margin-right:22px}
+.demo{background:#DCE6E8;border-radius:6px;padding:18px 20px;margin:0}
+footer{background:#0D2B2E;color:#fff;padding:20px 0}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/" aria-label="Nativa, inicio">nativa<b>.</b></a><a class="back" href="/">Volver a la tienda</a></div></header>
+<header><div class="wrap"><a class="logo" href="/" aria-label="Nativa, inicio">Nativa</a><a class="back" href="/">Volver a la tienda</a></div></header>
 <main class="wrap">
 <h1>Política de privacidad</h1>
 <p class="date">Última actualización: 22 de diciembre de 2026</p>
@@ -50,11 +48,12 @@ footer a{color:#F4C9A8;display:inline-flex;align-items:center;min-height:44px;ma
 <p>Cuando haces un pedido, la página escribe un mensaje de WhatsApp con:</p>
 <ul>
 <li>Las prendas, el color, la talla, la cantidad y el precio.</li>
-<li>La forma de entrega que elegiste.</li>
+<li>La forma de entrega que elegiste y, si pides un envío, tu ciudad.</li>
 <li>Tu nombre, solo si lo escribes. Es opcional: puedes pedir sin ponerlo.</li>
 </ul>
 <p><b>Nada nos llega hasta que tú envías el mensaje</b>, y antes puedes cambiarlo o borrarlo. Al enviarlo también vemos tu número y el nombre de tu perfil de WhatsApp. Lo mismo pasa si pides que te avisemos cuando llegue una prenda agotada.</p>
-<p>Para enviar tu bolsa marcas una casilla con la que aceptas esta política, y el mensaje lo dice. Si pides una sola prenda o un look, el mensaje no lleva tu nombre.</p>
+<p>Para enviar tu bolsa marcas una casilla con la que aceptas esta política, y el mensaje lo dice. Si pides una sola prenda o un look, el mensaje no lleva tu nombre ni tu ciudad.</p>
+<p>La medida que escribes en «¿Te queda?» se usa solo en tu pantalla: no se guarda ni se envía.</p>
 <p>La página no te pide dirección, correo, DNI ni datos de tus tarjetas.</p>
 
 <h2>3. Para qué los usamos</h2>
@@ -69,13 +68,13 @@ footer a{color:#F4C9A8;display:inline-flex;align-items:center;min-height:44px;ma
 <li><b>WhatsApp (Meta):</b> recibe el mensaje que envías.</li>
 <li><b>Shalom u Olva:</b> si pides un envío a otra ciudad, reciben los datos que hagan falta para entregarte el paquete. Te los pedimos por WhatsApp.</li>
 <li><b>Vercel:</b> aloja la página.</li>
-<li><b>Google:</b> muestra el mapa de la tienda y guarda la hoja de donde salen las prendas y los precios. Tu pedido no se guarda en esa hoja.</li>
+<li><b>Google:</b> muestra el mapa de la tienda y guarda la hoja de donde salen las prendas, los precios y, si hay un live, sus letras. Tu pedido no se guarda en esa hoja.</li>
 <li><b>Unsplash:</b> muestra parte de las fotos.</li>
 </ul>
 <p>Al cargar la página, Vercel, Google y Unsplash reciben datos técnicos, como tu dirección IP y el tipo de navegador. Estas empresas pueden guardar datos fuera del Perú y tienen sus propias políticas de privacidad.</p>
 
 <h2>5. Qué se guarda en tu celular o computadora</h2>
-<p>La página guarda una copia del catálogo para mostrarlo más rápido la próxima vez. No contiene datos tuyos. Tu bolsa se borra cuando cierras o recargas la página.</p>
+<p>La página guarda una copia del catálogo y de las letras del último live para mostrarlos si falla la conexión. No contiene datos tuyos. Tu bolsa se borra cuando cierras o recargas la página.</p>
 <p>No usamos cookies propias, de publicidad ni de estadísticas. El mapa de Google puede usar las suyas.</p>
 
 <h2>6. Cuánto tiempo guardamos tus datos</h2>
