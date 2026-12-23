@@ -62,7 +62,7 @@ header{position:sticky;top:0;z-index:50;height:var(--barra);background:var(--par
 .mnav[hidden]{display:none}.mnav.on{opacity:1}.mnav a{font:800 29px/1.1 var(--tit);font-stretch:125%;letter-spacing:-.03em;text-decoration:none;padding:15px 0;border-bottom:2px solid var(--tinta)}.mnav p{margin:22px 0 0}
 /* 1. el perchero */
 .hero{--h:clamp(250px,42svh,430px)}
-.puesto{position:relative;height:calc(100svh - 108px - 104px);min-height:560px;max-height:860px;overflow:clip;background:linear-gradient(var(--pared) 0 47%,var(--zoc) 47%)}
+.puesto{position:relative;height:calc(100svh - 108px - 104px);min-height:400px;max-height:860px;overflow:clip;background:linear-gradient(var(--pared) 0 47%,var(--zoc) 47%)}
 .tubo{position:absolute;left:0;right:0;top:12px;height:12px;background:linear-gradient(#F4F8F9,#8FA0A4 45%,#5E7074);box-shadow:0 10px 12px -8px rgba(13,43,46,.35)}
 .perchas{position:absolute;inset:0 0 auto;margin:0;padding:3px 420px 40px 24px;list-style:none;display:flex;align-items:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 .perchas::-webkit-scrollbar{display:none}
@@ -86,7 +86,7 @@ header{position:sticky;top:0;z-index:50;height:var(--barra);background:var(--par
 .modelo.entra img{animation:entra .5s var(--ease)}
 @keyframes entra{from{opacity:0;transform:translateX(calc(-50% - 70px))}}
 .dice{position:absolute;left:32px;bottom:26px;color:#fff;pointer-events:none}
-.dice h1{font-size:clamp(56px,min(7.6vw,12.5svh),116px);line-height:.94}
+.dice h1{font-size:clamp(56px,min(7.6vw,11.4svh),116px);line-height:.94}
 .dice p{margin:16px 0 0;font-size:19px;max-width:44ch}
 .sardinel{background:var(--sard);border-bottom:14px solid var(--vereda)}
 .pide{position:sticky;bottom:0;z-index:20}
@@ -95,6 +95,12 @@ header{position:sticky;top:0;z-index:50;height:var(--barra);background:var(--par
 .pide .p{font:800 32px/1 var(--tit);font-stretch:125%;letter-spacing:-.03em;white-space:nowrap}
 .pide .sizes button{background:none}.pide .sizes [aria-pressed=true]{background:var(--tinta)}
 .pide .btn{min-width:210px;gap:0}.d{white-space:pre}
+/* pantallas anchas y bajas (laptop): el título va en una línea y las prendas se achican para que quepa todo */
+@media(min-width:701px) and (max-height:760px){.hero{--h:clamp(190px,37svh,280px)}.dice{bottom:20px}.dice h1{font-size:clamp(28px,3.7vw,52px)}.dice br{display:none}.dice p{margin-top:10px;max-width:none}}
+@media(min-width:701px) and (max-width:1020px){.dice h1{font-size:clamp(28px,min(5.9vw,9svh),60px)}.dice p{max-width:32ch}.pasa{right:262px}}
+@media(max-width:380px),(min-width:701px) and (max-width:1020px){.vacio{font-size:0}}
+@media(max-height:480px){.pide{position:relative}}
+@media(min-width:701px) and (max-width:1180px) and (max-height:760px){.pasa{display:none}.dice p{max-width:46ch}.dice h1{font-size:clamp(28px,3.4vw,40px)}}
 /* 2. la escena: sin soporte o con menos movimiento se ve quieta y completa */
 .escena{background:var(--pared)}
 .fijo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 60px;align-items:end;max-width:1240px;margin:auto;padding:72px 32px 0}
@@ -110,32 +116,34 @@ header{position:sticky;top:0;z-index:50;height:var(--barra);background:var(--par
 .cota span{position:absolute;background:#fff;padding:2px 9px;border-radius:4px;white-space:nowrap;box-shadow:0 0 0 1px var(--tinta)}
 .c-a{left:17%;right:17%;top:47%;height:4px}.c-a:before{inset:0}.c-a span{left:50%;top:50%;transform:translate(-50%,-50%)}
 .c-l{left:104%;top:19%;height:56%;width:4px}.c-l:before{inset:0}.c-l span{left:50%;top:50%;transform:translate(-50%,-50%)}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
-.escena{height:340vh;view-timeline:--e block;background:none}
-.fijo{position:sticky;top:var(--barra);height:calc(100svh - var(--barra));max-width:none;padding:0;display:block;overflow:clip;background:linear-gradient(var(--pared) 0 58%,var(--zoc) 58%)}
+@media(min-width:701px) and (max-width:1180px){.caja{height:min(460px,56vw);margin:0 70px 0 0}.e-prenda{display:none}}
+@media (prefers-reduced-motion:no-preference) and (min-height:481px){@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
+.escena{height:280vh;view-timeline:--e block;background:none}
+.fijo{position:sticky;top:var(--barra);height:calc(100svh - var(--barra));max-width:none;padding:0;display:block;overflow:clip;background:linear-gradient(var(--pared) 0 88%,var(--zoc) 88%)}
 .escena .tubo{display:block;top:2.4%;left:50%;right:auto;width:200vw;transform:translateX(-50%)}
-.e-txt{position:absolute;left:max(32px,calc((100vw - 1312px)/2));top:20%;width:min(430px,34vw);z-index:2}
-.pasos{position:relative;height:190px;padding:0}.pasos li{position:absolute;inset:0;margin:0}
-.caja{position:absolute;left:61%;bottom:0;height:min(100svh - var(--barra) - 14px,880px);margin:0;transform:translateX(-50%)}
-.e-prenda{right:auto;left:-4%;width:108%;top:12%;transform-origin:50% 0}
+.e-txt{position:absolute;left:max(32px,calc(50vw - 600px));top:8%;bottom:14%;width:min(560px,44vw);z-index:2;align-content:center;gap:clamp(10px,2.5svh,28px)}.e-txt h2{font-size:clamp(34px,min(5.6vw,11svh),88px)}
+.pasos{padding:0;font-size:clamp(17px,2.6svh,21px)}.pasos b{font-size:clamp(20px,3.2svh,27px)}.pasos li{margin-top:clamp(8px,2svh,20px);max-width:34ch}
+.caja{position:absolute;left:min(73%,calc(50% + 330px));bottom:0;height:min(100svh - var(--barra) - 14px,880px,82vw);margin:0;transform:translateX(-50%)}
+.e-prenda{display:block;right:auto;left:-4%;width:108%;top:12%;transform-origin:50% 0}
 .e-lado{display:block;top:1.6%;width:100%;height:auto;transform-origin:50% 0}
 .e-prenda,.e-puesta,.e-lado,.cota,.pasos li{animation:linear both;animation-timeline:--e}
 .e-prenda{animation-name:baja;animation-range:contain 0% contain 62%}
 .e-lado.i{left:186%;animation-name:sed;animation-range:contain 4% contain 40%}.e-lado.d{left:96%;animation-name:sed;animation-range:contain 4% contain 40%}
-.e-puesta{animation-name:viene;animation-range:contain 40% contain 54%}
+.e-puesta{animation-name:viene;animation-range:contain 0% contain 62%}
 .c-a{animation-name:abre;animation-range:contain 66% contain 80%;transform-origin:50% 50%}
 .c-l{animation-name:crece;animation-range:contain 72% contain 86%;transform-origin:50% 0}
-.pasos li:nth-child(1){animation-name:pri;animation-range:contain 0% contain 30%}
-.pasos li:nth-child(2){animation-name:med;animation-range:contain 31% contain 65%}
+.pasos li:nth-child(1){animation:none}
+.pasos li:nth-child(2){animation-name:ult;animation-range:contain 38% contain 45%}
 .pasos li:nth-child(3){animation-name:ult;animation-range:contain 66% contain 74%}
 }}
-@keyframes baja{0%,12%{opacity:1;transform:translateY(-15.5%) scale(1.12)}72%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
+@keyframes baja{0%,12%{opacity:1;transform:translateY(-15.5%) scale(1.12)}72%{opacity:1;transform:none}72.01%,100%{opacity:0;transform:none}}
 @keyframes sei{to{transform:translateX(-160%);opacity:0}}@keyframes sed{to{transform:translateX(160%);opacity:0}}
-@keyframes viene{from{opacity:0;transform:translateY(3%)}60%,to{opacity:1;transform:none}}
+/* cambio en seco: la prenda colgada y la puesta nunca se ven a la vez */
+@keyframes viene{0%,72%{opacity:0}72.01%,to{opacity:1}}
 @keyframes abre{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}
 @keyframes crece{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
-@keyframes pri{0%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
-@keyframes med{0%{opacity:0;transform:translateY(16px)}25%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes pri{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes med{0%{opacity:0;transform:translateY(16px)}25%,75%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 @keyframes ult{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
 /* 3. encuentra tu talla */
 .queda{padding:104px 0 112px}
@@ -278,8 +286,9 @@ body{font-size:16px}.w{padding:0 18px}:root{--barra:58px}
 .tienda>div{padding:56px 18px 32px}
 .fx{padding:0}.fx-box{height:100%;border-radius:0;display:block;overflow-y:auto}.fx-x{position:fixed}.fx-gal{height:min(118vw,60vh)}.fx-info{overflow:visible;padding:20px 18px 0}.fx-info h2{font-size:28px;margin-right:0}.fx-acts{margin:0 -18px;padding:10px 18px max(12px,env(safe-area-inset-bottom))}
 }
-@media(max-width:700px) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
-.fijo{padding:0}.e-txt{left:18px;right:18px;top:26px;width:auto;gap:8px;z-index:2}.e-txt h2{font-size:31px}.pasos{height:84px;font-size:17px;line-height:1.35}.pasos li{max-width:none}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference) and (min-height:481px){@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
+.fijo{padding:0;background:linear-gradient(var(--pared) 0 58%,var(--zoc) 58%)}.e-txt{left:18px;right:18px;top:26px;bottom:auto;width:auto;gap:8px;z-index:2}.e-txt h2{font-size:31px}.pasos{position:relative;height:84px;font-size:17px;line-height:1.35}.pasos li{position:absolute;inset:0;margin:0;max-width:none}
+.pasos li:nth-child(1){animation:pri linear both;animation-timeline:--e;animation-range:contain 0% contain 30%}.pasos li:nth-child(2){animation-name:med;animation-range:contain 31% contain 65%}
 .caja{left:46%;margin:0;height:min(100svh - var(--barra) - 190px,560px)}.caja .e-lado{width:84%}.caja .e-lado.i{left:auto;right:92%;animation-name:sei}
 }}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-property:opacity,background-color!important}.drawer{opacity:0;transform:none}.drawer.on{opacity:1}.toast{opacity:0;transform:translate(-50%,0);pointer-events:none}.toast.on{opacity:1}.fx-box,.perchas [aria-pressed=true] img,.perchas .fuera img{transform:none}}
@@ -303,7 +312,7 @@ body{font-size:16px}.w{padding:0 18px}:root{--barra:58px}
 <ul class="perchas" id="perchas" aria-label="Prendas en el perchero"><li><button type="button" data-p="7" aria-pressed="false" "=""><img src="/perchero/nat-007.webp" width="464" height="640" alt="" draggable="false"><span class="sr">Chompas de colores</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="8" aria-pressed="true" "=""><img src="/perchero/nat-008.webp" width="545" height="640" alt="" draggable="false"><span class="sr">Casaca roja con gorro</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="16" aria-pressed="false" "=""><img src="/perchero/nat-016.webp" width="451" height="640" alt="" draggable="false"><span class="sr">Chompa tejida marrón</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="17" aria-pressed="false" "=""><img src="/perchero/nat-017.webp" width="508" height="640" alt="" draggable="false"><span class="sr">Polerón gris con capucha</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="12" class="pant" aria-pressed="false" "=""><img src="/perchero/nat-012.webp" width="334" height="640" alt="" draggable="false"><span class="sr">Jean wide leg celeste</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="6" aria-pressed="false" "=""><img src="/perchero/nat-006.webp" width="509" height="640" loading="lazy" alt="" draggable="false"><span class="sr">Polo oversize</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li class="fuera"><button type="button" data-p="3" aria-pressed="false" "=""><img src="/perchero/nat-003.webp" width="495" height="640" loading="lazy" alt="" draggable="false"><span class="sr">Polo básico blanco</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li class="fuera"><button type="button" data-p="18" class="pant" aria-pressed="false" "=""><img src="/perchero/nat-018.webp" width="253" height="640" loading="lazy" alt="" draggable="false"><span class="sr">Jogger negro</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="15" class="pant" aria-pressed="false" "=""><img src="/perchero/nat-015.webp" width="270" height="640" loading="lazy" alt="" draggable="false"><span class="sr">Jogger básico gris</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li><li><button type="button" data-p="11" aria-pressed="false" "=""><img src="/perchero/nat-011.webp" width="470" height="640" loading="lazy" alt="" draggable="false"><span class="ago">Agotada</span><span class="sr">Camisa celeste</span><span class="vacio" aria-hidden="true"><svg viewBox="0 0 150 72" fill="none" aria-hidden="true"><path d="M75 34V24c9-2 10-15 0-17-6-1-10 3-10 8" stroke="#7F8E92" stroke-width="3" stroke-linecap="round"></path><path d="M75 32 12 62q-6 4 1 7h124q7-3 1-7z" fill="#D9A565"></path><path d="M75 43 34 63h82z" fill="#DCE6E8"></path></svg>La lleva puesta</span></button></li></ul>
 <div class="pasa"><button type="button" id="pA" aria-label="Ver prendas anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="pS" aria-label="Ver más prendas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <figure class="modelo" id="modelo"><img src="/perchero/puesta-look2.webp" srcset="/perchero/puesta-look2-s.webp 256w,/perchero/puesta-look2.webp 364w" sizes="(max-width:700px) 130px,240px" width="364" height="1168" fetchpriority="high" alt="Modelo con casaca roja, polo blanco y jogger negro"><figcaption></figcaption></figure>
-<div class="dice"><h1 id="t1">Del <br class="m">perchero<br>a la calle</h1><p>Ropa urbana desde Huánuco, con envíos a todo el Perú. Toca una prenda y mírala puesta.</p></div>
+<div class="dice"><h1 id="t1">Del <br class="m">perchero <br>a la calle</h1><p>Ropa urbana desde Huánuco, con envíos a todo el Perú. Toca una prenda y mírala puesta.</p></div>
 </div>
 </section>
 <div class="sardinel pide" id="pide"><div class="w"><div class="q"><b id="hN">Casaca roja con gorro</b><span id="hC" role="status"><a href="#looks" data-ver="2">Ver el look completo</a></span></div><div class="p" id="hP">S/ 139</div><div class="sizes" id="hT" role="group" aria-label="Talla"><button type="button" data-t="S" aria-pressed="false">S</button><button type="button" data-t="M" aria-pressed="false">M</button><button type="button" data-t="L" aria-pressed="false">L</button><button type="button" data-t="XL" aria-pressed="false">XL</button></div><button class="btn" type="button" id="hGo">Pedir<span class="d"> por WhatsApp</span></button></div></div>
