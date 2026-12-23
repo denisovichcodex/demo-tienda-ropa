@@ -35,7 +35,7 @@ var P=[
  desc:'Casaca tipo bomber con cierre, bolsillos laterales y forro de franela por dentro. Repele la garúa.',
  material:'100 % poliéster por fuera, forro de franela',calce:'Regular',cuidado:'Lavar a mano en agua fría. No usar secadora ni lejía.',
  look:[3,14]},
-{id:3,cod:'NAT-003',n:'Polo básico blanco',c:'basicos',p:35,tag:'Top ventas',
+{id:3,cod:'NAT-003',n:'Polo básico blanco',c:'basicos',p:35,
  colores:[['Blanco','#FFFFFF'],['Negro','#1C1917'],['Gris','#9CA3AF']],
  fotos:[{id:'looks/nat-003-modelo.webp',v:'Puesto'},{id:'looks/nat-003-gancho.webp',v:'En gancho'}],vieja:'1467043237213-65f2da53396f',
  tipo:'sup',tallas:['S','M','L','XL'],medidas:{S:[94,68,19],M:[100,70,20],L:[106,72,21],XL:[112,74,22]},stock:{S:6,M:3,L:8,XL:2},
@@ -241,6 +241,8 @@ if(vistos[id]){console.warn('Catálogo: el id '+id+' está repetido (fila '+fila
 var o=num(g('precio_antes')),ts=tallasDe(g('tallas'));if(!ts.length)ts=['Única'];
 var ag=tallasDe(g('tallas_agotadas')).filter(function(t){return ts.indexOf(t)>-1}),ord=num(g('orden'));
 var et=g('etiqueta').replace(/\s+/g,' ').slice(0,24);if(/^-?\s*\d+\s*%$/.test(et))et='';
+/* demo sin ventas reales: no se muestran etiquetas que digan lo contrario. En una tienda real, quita esta línea. */
+if(/vendid|ventas/i.test(et))et='';
 out.push({id:id,n:n,p:Math.round(p*100)/100,o:o>p?Math.round(o*100)/100:0,c:catDe(g('categoria')),t:ts,a:ag,f:normFoto(g('foto')),fg:normFoto(g('foto_gancho')),fp:normFoto(g('foto_puesta')),d:siNo(g('disponible'),true),e:et,ord:isFinite(ord)?ord:1e9,i:i,lk:col('look')<0?null:(g('look').match(/\d+/g)||[]).map(Number)})});
 return out.length?out:null}
 function baseDe(id){var b=BASE.find(function(x){return x.cod===id}),m;if(b)return b;m=id.match(/^(?:NAT-?)?0*(\d+)$/);return m?BASE.find(function(x){return x.id==+m[1]}):null}
@@ -318,25 +320,26 @@ function pintaPide(){var x=byId(sel),ago=!total(x),L=lookDe(x);if(talla&&!(x.sto
 $f('hN').textContent=x.n;$f('hP').textContent=soles(x.p);$f('hT').innerHTML=botones(x,talla);
 $f('hC').innerHTML=ago?'Agotada. Te avisamos cuando llegue.':L?'<a href="#looks" data-ver="'+L.k+'">Ver el look completo</a>':'Elige tu talla y pídela.';
 $f('hGo').innerHTML=ago?'Avísame':talla?'Pedir talla '+esc(talla):'Pedir<span class="d"> por WhatsApp</span>';if(byId(8))$f('eP').textContent=soles(byId(8).p);$f('pide').classList.remove('falta')}
-function elige(id,anima){sel=id;talla=null;marcaPerchas();pintaModelo(anima);pintaPide();pintaQueda()}
+function elige(id,anima){sel=id;qIni=0;talla=null;marcaPerchas();pintaModelo(anima);pintaPide();pintaQueda()}
 lisP.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=byId(b.dataset.p);if(!x)return;elige(x.id,true)});
 function flechas(){var m=lisP.scrollWidth-lisP.clientWidth;$f('pA').disabled=lisP.scrollLeft<6;$f('pS').disabled=lisP.scrollLeft>m-6}
 function corre(d){lisP.scrollBy({left:d*lisP.clientWidth*.5,behavior:reduceM()?'auto':'smooth'})}
 $f('pA').onclick=function(){corre(-1)};$f('pS').onclick=function(){corre(1)};
 lisP.addEventListener('scroll',function(){requestAnimationFrame(flechas)},{passive:true});
-$f('hT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;talla=b.dataset.t;pintaPide();pintaQueda();$f('hT').querySelector('[data-t="'+talla+'"]').focus({preventScroll:true})});
+$f('hT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;talla=b.dataset.t;qIni=0;pintaPide();pintaQueda();$f('hT').querySelector('[data-t="'+talla+'"]').focus({preventScroll:true})});
 function pideUna(x,t,col){abreWA('Hola Nativa, quiero pedir esta prenda:\n• '+x.n+' ('+x.cod+')\n*Color:* '+(col||x.colores[0][0])+'\n*Talla:* '+t+'\n*Total:* '+soles(x.p)+'\n\n'+PIE)}
 function avisa(x,col){abreWA('Hola Nativa, quiero que me avisen cuando llegue esta prenda:\n• '+x.n+' ('+x.cod+'), color '+(col||x.colores[0][0]).toLowerCase()+'\n\n'+PIE)}
 var PIE='(Mensaje enviado desde la demo de nuByte)';
 $f('hGo').onclick=function(){var x=byId(sel);if(!total(x)){avisa(x);return}
 if(!talla){$f('pide').classList.add('falta');$f('hC').textContent='Falta tu talla: tócala aquí.';var b=$f('hT').querySelector('button:not(:disabled)');if(b)b.focus();return}pideUna(x,talla)};
 
-/* ===== ¿TE QUEDA? ===== */
-var qT=null;
+/* ===== ENCUENTRA TU TALLA ===== */
+/* qIni: prenda con la que empieza la sección, distinta de la casaca de la escena. Al elegir una prenda en el perchero, la sigue. */
+var qT=null,qIni=16;
 function cm(n){return String(Math.round(n*10)/10).replace('.',',')+' cm'}
 function conMedidas(x){return cuelga(x)&&x.medidas&&x.tallas.some(function(t){return x.medidas[t]})}
-function pintaQueda(){var xs=enPer().filter(conMedidas),x=byId(sel),s=$f('qP');if(!xs.length){$f('queda').hidden=true;return}
-if(!conMedidas(x))x=xs[0];
+function pintaQueda(){var xs=enPer().filter(conMedidas),x=qIni?xs.find(function(y){return y.id===qIni})||xs.find(function(y){return y.id!==sel}):byId(sel),s=$f('qP');if(!xs.length){$f('queda').hidden=true;return}
+if(!x||!conMedidas(x))x=xs[0];
 s.innerHTML=xs.map(function(y){return '<option value="'+esc(y.id)+'"'+(y===x?' selected':'')+'>'+esc(y.n)+'</option>'}).join('');
 var ts=x.tallas.filter(function(t){return x.medidas[t]});if(talla&&x.id===sel&&ts.indexOf(talla)>-1)qT=talla;if(ts.indexOf(qT)<0)qT=ts.find(function(t){return t==='M'||t==='28'})||ts[0];
 $f('qT').innerHTML=ts.map(function(t){return '<button type="button" data-t="'+esc(t)+'" aria-pressed="'+(t===qT)+'">'+esc(t)+'</button>'}).join('');
@@ -354,7 +357,7 @@ var ts=x.tallas.filter(function(t){return x.medidas[t]}),best=ts[0],a=function(t
 var d=Math.round((a(best)-v)*10)/10,lejos=Math.abs(d)>5,dif=Math.abs(d)<.5?'tiene casi el mismo ancho que la tuya':'tiene '+cm(Math.abs(d))+(d>0?' más':' menos')+' de ancho que la tuya';
 o.innerHTML=(lejos?'Ninguna talla se parece mucho. La más cercana es la ':'La que más se parece es la ')+'<b>'+esc(best)+'</b>: '+dif+'.'+(x.stock[best]>0?'':' Ahora está agotada.')}
 $f('qP').onchange=function(){var x=byId(this.value);if(x)elige(x.id,false)};
-$f('qT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;qT=b.dataset.t;var x=qX();talla=x.id===sel&&x.stock[qT]>0?qT:null;pintaPide();var k=qT;pintaQueda();$f('qT').querySelector('[data-t="'+k+'"]').focus({preventScroll:true})});
+$f('qT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;qT=b.dataset.t;var x=qX();if(x.id===sel){talla=x.stock[qT]>0?qT:null;pintaPide()}var k=qT;pintaQueda();$f('qT').querySelector('[data-t="'+k+'"]').focus({preventScroll:true})});
 $f('qC').addEventListener('input',compara);
 $f('qGo').onclick=function(){var x=qX();if(x.stock[qT]>0)pideUna(x,qT);else abreWA('Hola Nativa, quiero que me avisen cuando llegue esta prenda:\n• '+x.n+' ('+x.cod+'), talla '+qT+'\n\n'+PIE)};
 /* ===== CATÁLOGO ===== */
