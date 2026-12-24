@@ -9,7 +9,10 @@
 <meta property="og:image" content="https://nativa-demo.vercel.app/og-estudio.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo de Nativa y un joven con casaca negra, polo blanco y pantalón cargo junto a una pared blanca">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fuentes/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* pide primero la foto que se ve al abrir el inicio: campaña en celular, puerta Mujer en laptop */
+var INI=/^(#(inicio|wa|ayuda)?)?$/.test(location.hash);if(INI){var an=innerWidth,l=document.createElement('link'),c=an<561?['c2',[480,720,1080,1449],'100vw']:an<801?['c1',[1280,1920,2576],'max(100vw,854px)']:['c5',[480,720,1080,1752],'50vw'];l.rel='preload';l.as='image';l.type='image/avif';l.fetchPriority='high';l.imageSrcset=c[1].map(function(w){return '/fotos/'+c[0]+'-'+w+'.avif '+w+'w'}).join(',');l.imageSizes=c[2];document.head.appendChild(l)}</script>
 <style>
+@font-face{font-family:"Bodoni Moda";src:url(/fuentes/bodoni-titular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Hanken;src:url(/fuentes/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--n:#111;--g:#62625f;--g2:#4a4a47;--f:#f1f1ef;--l:#dcdcd8;--b:#bdbdb8;--li:#e9eae2;--ll:#c9cabf;--o:#4c4f36;--m:32px;--t:clamp(26px,2.4vw,34px)}
 *{box-sizing:border-box;margin:0;min-width:0}html{background:#fff;scroll-padding-top:84px}
@@ -25,11 +28,18 @@ picture{display:contents}source{display:none}h1,h2,h3{font-weight:400;font-size:
 header{position:sticky;top:0;z-index:20;min-height:68px;padding:0 var(--m);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff;border-bottom:1px solid var(--l)}
 .nv{display:flex;gap:26px}.nv a,.hr button{min-height:44px;display:inline-flex;align-items:center}.nv a:hover,.hr button:hover{color:var(--o)}.nv [aria-current]{box-shadow:inset 0 -2px var(--n)}.hr{display:contents}.hr button{justify-self:end}
 .lo{display:flex;align-items:center;min-height:44px}.lo svg{width:128px;height:auto;display:block;overflow:hidden}
-/* portada */
-.ho{position:relative;height:calc(100svh - 64px);min-height:520px;max-height:980px;overflow:hidden;background:#cfc8bd}.ho picture,.ho img{height:100%;object-fit:cover;object-position:72% 30%}.ho picture{display:block}
-.ho .tx{position:absolute;left:var(--m);bottom:clamp(28px,5vh,56px)}
-.pu li a{display:flex;gap:14px;min-height:44px;align-items:center}.pu li a:hover span:first-child{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.ho .pu{font-size:clamp(22px,2.1vw,32px);line-height:1.2;letter-spacing:-.01em}.ho .pu p{font-size:15px;letter-spacing:0;margin-bottom:8px}.ho .pu ul{display:grid;grid-template-columns:auto auto;gap:0 1em}.ho .pu li,.ho .pu li a{display:grid;grid-template-columns:subgrid;grid-column:span 2}
+/* inicio */
+.ho{display:flex;flex-direction:column}
+.pu{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pd{position:relative}.pd img{height:clamp(360px,calc(100svh - 170px),max(560px,38.9vw));object-fit:cover;background:var(--f)}.pd:first-child img{object-position:50% 42%}.pd+.pd img{object-position:50% 57%}
+.pl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:12px 24px}.pl h2 a{display:flex;align-items:center;min-height:48px}.pl h2 a::after{content:"";position:absolute;inset:0}.pd:hover h2 a{color:var(--o)}.pl nav{display:flex;flex-wrap:wrap;gap:0 20px;position:relative;z-index:1}.pl nav a{display:flex;align-items:center;min-height:44px}.pl nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#F:empty{min-height:calc(33vw + 170px)}#F .se{padding-top:40px}
+.cam{margin-top:96px}.cf{position:relative;height:min(54.2vw,calc(100svh - 68px));min-height:480px;overflow:hidden;background:#c9c2b8;display:flex;align-items:flex-end}.cf img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:78% 20%}
+.cf h2{position:relative;padding:0 var(--m) 40px;max-width:min(760px,58vw);font:400 clamp(56px,9.2vw,132px)/.93 "Bodoni Moda",Didot,serif;letter-spacing:-.035em}
+/* luz sobre la sombra de la pared: el titular llega a contraste 4,5 */
+.cf::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 66vw 100% at 0 100%,rgb(255 247 235/.36),rgb(255 247 235/.32) 40%,rgb(255 247 235/.22) 62%,rgb(255 247 235/.08) 84%,rgb(255 247 235/0))}.cf picture+h2{z-index:2}
+.ck{background:var(--li);padding:10px var(--m) 22px}.ck .lk li:first-child{border-top:0}
+@media(min-width:1200px){#K{padding:22px var(--m) 24px}#K .lk{display:flex;align-items:flex-start;gap:28px}#K ul{flex:1;display:flex;gap:28px}#K li{flex:1;border:0}#K .lb{flex:0 0 268px;padding-top:25px}#K .bt{margin:0}}
+.do{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;padding-top:96px}.do figure>picture>img{aspect-ratio:4/5;object-fit:cover;background:var(--f)}.fc{padding:8px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px}.fc button{min-height:44px}.do .ck{padding:4px 24px 20px}
 /* catálogo */
 .se{padding:clamp(56px,7vw,104px) 0 0}.ti{padding:0 var(--m) 22px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.ti h1{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.015em}
 .sw{display:flex;gap:4px;background:var(--f);padding:4px}.sw button{min-height:44px;padding:0 16px}.sw [aria-pressed=true]{background:#fff}
@@ -41,9 +51,6 @@ header{position:sticky;top:0;z-index:20;min-height:68px;padding:0 var(--m);displ
 .ca .ma{position:absolute;right:0;bottom:0;z-index:2;width:48px;height:48px;font-size:22px;font-weight:300;line-height:1}.ca .ma:hover{background:#fff}
 .ta{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;box-shadow:inset 0 0 0 1px var(--b);display:flex;flex-wrap:wrap;align-items:center}.ta button{flex:1;min-width:44px;min-height:50px}.ta button:hover:not(:disabled){background:var(--n);color:#fff}:disabled{color:var(--g);cursor:default}.ta :disabled{text-decoration:line-through}
 .ot{padding-top:clamp(48px,6.1vw,88px)}.ot+*{margin-top:0}main{padding-bottom:96px}
-/* foto con lo que lleva puesto */
-.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 8px}.do figure img{aspect-ratio:3/4;object-fit:cover}figure figcaption{padding:12px 8px 0}figcaption .pu li a{justify-content:space-between;border-bottom:1px solid var(--l)}figcaption .pu p{color:var(--g);padding-bottom:6px}
-.an img{aspect-ratio:16/10;max-height:92svh;object-fit:cover;object-position:50% 40%}.an figcaption{padding:12px var(--m) 0;display:grid;grid-template-columns:1fr 1fr}.an .pu{grid-column:2}
 /* filtros */
 .fi{display:flex;gap:4px 22px;align-items:center;padding:0 var(--m) 18px;flex-wrap:wrap}.fi button,.fi select{min-height:44px;color:var(--g)}.fi button:hover,.fi [aria-pressed=true]{color:var(--n)}.fi .cs [aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.fi .r{margin-left:auto;display:flex;gap:18px;align-items:center}.fi select{color:var(--n);cursor:pointer}.no{padding:40px var(--m)}
 .ab{display:none}
@@ -61,21 +68,19 @@ table{width:100%;border-collapse:collapse}td,th{font-weight:400;text-align:left;
 .lk label,.bl label{display:flex;align-items:center;gap:6px;min-height:44px}select{min-height:44px;border:1px solid #8a8a86;background:#fff;padding:0 8px;cursor:pointer}[aria-invalid=true]{outline:2px solid var(--n);outline-offset:1px}
 .lk .bt{margin-top:8px}.lk .er{margin-top:10px}
 /* preguntas y pie */
-.fq{padding:clamp(56px,6.1vw,88px) var(--m)}.fq h2{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.015em;line-height:1.15;margin-bottom:22px;outline:0}.fq>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:26px 48px}.fq>div>div{border-top:1px solid var(--n);padding-top:14px}.fq h3{font-size:18px;font-weight:500;margin-bottom:6px}.fq p{font-size:16px;color:#4a4a47;max-width:44ch}
+.fq{padding:clamp(56px,6.1vw,88px) var(--m) 0}.fq h2{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.015em;line-height:1.15;margin-bottom:22px;outline:0}.fq>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:26px 48px}.fq>div>div{border-top:1px solid var(--n);padding-top:14px}.fq h3{font-size:18px;font-weight:500;margin-bottom:6px}.fq p{font-size:16px;color:#4a4a47;max-width:44ch}
 .ci{display:flex;justify-content:space-between}.ci span{color:var(--g)}#ci{display:block;width:100%;height:46px;border:1px solid var(--n);padding:0 12px;font-size:16px;margin:6px 0 14px}.pv{display:inline-flex;min-height:44px;align-items:center}
 footer{border-top:1px solid var(--l);padding:24px var(--m) 34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 40px}footer a,footer button{display:flex;min-height:44px;align-items:center}footer a:hover,footer button:hover{color:var(--o)}footer p{color:var(--g);padding:10px 0;flex:0 1 auto;max-width:42ch}
 /* bolsa */
 dialog{border:0;padding:0;color:inherit;background:#fff;position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(440px,100vw);max-width:none}dialog[open]{display:flex;flex-direction:column;animation:en .32s cubic-bezier(.2,.8,.2,1)}@keyframes en{from{transform:translateX(100%)}}dialog::backdrop{background:#1118}
 .bc{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-size:18px}.bc button{min-height:44px;font-size:16px}.bl{flex:1;overflow:auto;padding:0 20px}.bl li{display:grid;grid-template-columns:88px 1fr auto;gap:14px;padding:14px 0;border-top:1px solid var(--l)}.bl img{aspect-ratio:3/4;object-fit:cover;background:var(--f)}.bl button{min-height:44px;color:var(--g2)}.bp{padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--n)}.bp p{display:flex;justify-content:space-between;font-size:18px;margin-bottom:12px}.bp small{display:block;font-size:14px;color:var(--g);margin-top:10px}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
-@media(min-width:801px){.solo-m{display:none!important}
-/* luz sobre la pared, detrás de "Lleva puesto": el texto llega a contraste 4,5 */
-.ho::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse clamp(640px,74vw,1420px) clamp(600px,100svh,980px) at 0 100%,rgb(255 247 235/.36),rgb(255 247 235/.35) 22%,rgb(255 247 235/.31) 38%,rgb(255 247 235/.22) 54%,rgb(255 247 235/.11) 70%,rgb(255 247 235/.03) 86%,rgb(255 247 235/0))}}
 @media(max-width:800px){:root{--m:16px;--t:26px}html{scroll-padding-top:62px}.solo-d{display:none!important}
 /* en celular la fila del logo y la bolsa se queda arriba; el menú baja con la página */
 body{display:flex;flex-direction:column;min-height:100vh}header{display:contents}.hr{order:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:54px;padding:0 var(--m);background:#fff;position:sticky;top:0;z-index:20}.hr .lo{grid-column:2}.nv{order:2;padding:0 var(--m);border-bottom:1px solid var(--l)}.nv a{min-height:46px}main,noscript{order:3}footer{order:4}.lo svg{width:96px}
-.ho{height:auto;max-height:none;min-height:0;background:none}.ho picture{height:auto}.ho img{height:76svh;object-position:50% 62%}.ho .tx{position:static;padding:12px var(--m) 0}.ho .pu{font-size:16px;letter-spacing:0}.ho .pu p{color:var(--g);margin:0 0 4px;font-size:15px}.ho .pu ul,.ho .pu li{display:block}.ho .pu li a{display:flex;justify-content:space-between;border-bottom:1px solid var(--l)}
-.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 4px;padding:0 4px}.ca .da{grid-template-columns:1fr}main{padding-bottom:56px}.ti{align-items:center}.do{grid-template-columns:1fr;gap:44px;padding:0}figure figcaption{padding:12px var(--m) 0}.an img{aspect-ratio:4/5;object-position:58% 50%}.an figcaption{display:block}
+#F .se{padding-top:26px}.pu{gap:4px;padding-top:4px}.pd img{height:auto;aspect-ratio:193/230;object-position:50% 20%!important}.pd+.pd img{object-position:40% 10%!important}.pl{padding:0 16px}.pl h2{font-size:22px}.pl h2 a{min-height:52px}.pl nav{display:none}
+.cam{order:-1;margin:0}.cf{height:65vw}#K:empty{min-height:371px}.ck{padding:6px var(--m) 20px}.do .ck{padding:0 var(--m) 20px}.lk li img{width:52px}
+.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 4px;padding:0 4px}.ca .da{grid-template-columns:1fr}main{padding-bottom:56px}.ti{align-items:center}.do{grid-template-columns:1fr;gap:20px;padding-top:56px}.fc{padding:8px var(--m)}
 .fi{padding-bottom:12px}.fi .r{margin:0;width:100%;justify-content:space-between}.fi .cs{display:none!important}
 .ab{display:flex;position:fixed;inset:auto 0 0;z-index:19;background:#fff;border-top:1px solid var(--l);overflow-x:auto;scrollbar-width:none;padding:0 6px env(safe-area-inset-bottom,0px)}.ab button{flex:none;min-height:52px;padding:0 13px;color:var(--g)}.ab [aria-pressed=true]{color:var(--n);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .pr{display:block;padding:0}.ga{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ga img,.ga .an2 img{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:390/400;object-position:50% 22%}.ga .so img{object-fit:contain;object-position:50% 50%}
@@ -85,24 +90,34 @@ body{display:flex;flex-direction:column;min-height:100vh}header{display:contents
 footer{flex-direction:column;padding:16px var(--m) 28px}}
 /* ===== agregado al diseño: estados que la tienda real necesita ===== */
 @font-face{font-family:HankenFall;src:local("Arial");size-adjust:99.8%;ascent-override:100.2%;descent-override:30.1%;line-gap-override:0%}
-.do img,.an img,.ho img{background:var(--f)}#V:empty,#R:empty{min-height:100vh}
+#V:empty,#R:empty{min-height:100vh}
 .salta{position:absolute;left:var(--m);top:-70px;z-index:30;background:var(--n);color:#fff;min-height:44px;padding:0 18px;display:flex;align-items:center}.salta:focus{top:10px}
 @media(hover:none){body:not(.pt) .fo picture+picture{display:none}}
-.nf{display:grid;place-items:center;text-align:center;padding:12px;width:100%;aspect-ratio:3/4;background:var(--f);color:var(--g)}.fo .nf{position:absolute;inset:0;height:100%;aspect-ratio:auto}.ho .nf{height:100%;aspect-ratio:auto}.an .nf{aspect-ratio:16/10;max-height:92svh}
+.nf{display:grid;place-items:center;text-align:center;padding:12px;width:100%;aspect-ratio:3/4;background:var(--f);color:var(--g)}.fo .nf{position:absolute;inset:0;height:100%;aspect-ratio:auto}.cf .nf{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .nt{color:var(--g);margin-top:4px}
 @media(min-width:801px) and (max-width:1099px){.ga{grid-template-columns:1fr}}
 @media(min-width:801px){.solo-m{display:none!important}}
 .bl{overscroll-behavior:contain}.bl li.uno{display:block}.bl .er{padding:0 0 10px}.ct{display:flex;align-items:center;margin-left:-14px}.ct button{min-width:44px}.ct span{min-width:22px;text-align:center}.ct .u{margin-left:14px;min-width:0}
 
 #lr p{padding:0 20px}
-@media(max-width:800px){.ho .nf{height:76svh}}
+/* celular: el titular va arriba, siempre por encima de la cabeza. Todo se mide con el ancho, así no se tocan entre 360 y 430 */
+@media(max-width:560px){.cf{min-height:0;height:162.5vw;align-items:flex-start}.cf::before{background:linear-gradient(rgb(255 247 235/.12),rgb(255 247 235/0) 46%)}.cf img{object-position:50% 100%}.cf h2{max-width:none;padding:4.2vw var(--m) 0;font-size:12.6vw;line-height:.95}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 </style>
 </head><body>
 <a class="salta" href="#V" id="sa">Ir al contenido</a>
 <header><nav class="nv" aria-label="Tienda"><a href="#mujer">Mujer</a><a href="#hombre">Hombre</a><a href="#looks">Looks</a><a href="#ayuda">Ayuda</a></nav><div class="hr"><a class="lo" href="#inicio" aria-label="Nativa, inicio"><svg viewBox="0 0 424 100" fill="none" stroke="currentColor" stroke-width="9" stroke-miterlimit="10" aria-hidden="true"><path d="M4.8 101V-1M4.8 0 61 100M61 101V-1M84 103 126 -4 168 103M157 4.8H225M191 0V101M249 -1V101M276 -3 318 104 360 -3M340 103 382 -4 424 103"/></svg></a><button type="button" id="bb" aria-haspopup="dialog">Bolsa (0)</button></div></header>
-<main id="V"><h1 class="sr" tabindex="-1">Nativa, ropa para mujer y hombre</h1><section class="ho"><picture><source media="(max-width:800px)" type="image/avif" srcset="/fotos/c2-480.avif 480w,/fotos/c2-720.avif 720w,/fotos/c2-1080.avif 1080w,/fotos/c2-1449.avif 1449w" sizes="max(100vw,43vh)"><source media="(max-width:800px)" type="image/webp" srcset="/fotos/c2-1080.webp"><source type="image/avif" srcset="/fotos/c1-1280.avif 1280w,/fotos/c1-1920.avif 1920w,/fotos/c1-2576.avif 2576w" sizes="max(100vw,170vh)"><img src="/fotos/c1-1920.webp" width="2576" height="1449" alt="Joven con casaca negra, polo blanco y pantalón cargo camina junto a una pared blanca" fetchpriority="high"></picture><div class="tx"><div class="pu"><p>Lleva puesto</p><ul><li><a href="#p-negra"><span>Casaca negra urbana</span><span>S/ 149</span></a></li><li><a href="#p-polo"><span>Polo básico blanco</span><span>S/ 35</span></a></li><li><a href="#p-cargo"><span>Pantalón cargo</span><span>S/ 115</span></a></li></ul></div></div></section><div id="R"></div></main>
-<script>/* si el enlace es de otra vista, la portada no se muestra */if(!/^(#(inicio|wa|ayuda)?)?$/.test(location.hash))document.getElementById('V').textContent=''</script>
+<main id="V"><h1 class="sr" tabindex="-1">Nativa, ropa para mujer y hombre</h1>
+<div class="ho">
+<section class="pu" aria-label="Mujer y hombre">
+<div class="pd"><picture><source media="(max-width:800px)" type="image/avif" srcset="/fotos/camisa-p-420.avif 420w,/fotos/camisa-p-640.avif 640w,/fotos/camisa-p-696.avif 696w" sizes="50vw"><source media="(max-width:800px)" type="image/webp" srcset="/fotos/camisa-p-696.webp"><source type="image/avif" srcset="/fotos/c5-480.avif 480w,/fotos/c5-720.avif 720w,/fotos/c5-1080.avif 1080w,/fotos/c5-1752.avif 1752w" sizes="50vw"><img src="/fotos/c5-1080.webp" width="1752" height="2336" alt="Joven con camisa blanca y pantalón verde camina junto a un olivo"></picture><div class="pl"><h2 class="t"><a href="#mujer">Mujer</a></h2><nav aria-label="Ropa de mujer"><a href="#mujer/chompas">Chompas</a><a href="#mujer/camisas-y-polos">Camisas y polos</a><a href="#mujer/pantalones">Pantalones</a></nav></div></div>
+<div class="pd"><picture><source media="(max-width:800px)" type="image/avif" srcset="/fotos/poleron-p-420.avif 420w,/fotos/poleron-p-640.avif 640w,/fotos/poleron-p-897.avif 897w" sizes="50vw"><source media="(max-width:800px)" type="image/webp" srcset="/fotos/poleron-p-897.webp"><source type="image/avif" srcset="/fotos/c2-480.avif 480w,/fotos/c2-720.avif 720w,/fotos/c2-1080.avif 1080w,/fotos/c2-1449.avif 1449w" sizes="50vw"><img src="/fotos/c2-1080.webp" width="1449" height="2576" alt="Joven con casaca negra y polo blanco junto a una pared clara"></picture><div class="pl"><h2 class="t"><a href="#hombre">Hombre</a></h2><nav aria-label="Ropa de hombre"><a href="#hombre/casacas">Casacas</a><a href="#hombre/chompas">Chompas</a><a href="#hombre/pantalones">Pantalones</a></nav></div></div>
+</section>
+<div id="F"></div>
+<section class="cam" aria-labelledby="tc"><div class="cf"><picture><source media="(max-width:560px)" type="image/avif" srcset="/fotos/c2-480.avif 480w,/fotos/c2-720.avif 720w,/fotos/c2-1080.avif 1080w,/fotos/c2-1449.avif 1449w" sizes="100vw"><source media="(max-width:560px)" type="image/webp" srcset="/fotos/c2-1080.webp"><source type="image/avif" srcset="/fotos/c1-1280.avif 1280w,/fotos/c1-1920.avif 1920w,/fotos/c1-2576.avif 2576w" sizes="max(100vw,854px)"><img src="/fotos/c1-1920.webp" width="2576" height="1449" alt="Joven con casaca negra, polo blanco y pantalón cargo camina junto a una pared clara"></picture><h2 id="tc">Ropa para caminar la ciudad</h2></div><div class="ck" id="K"></div></section>
+<div id="R"></div>
+</div></main>
+<script>/* se guarda el inicio para volver a él; si el enlace es de otra vista, no se muestra */var CASA=document.getElementById('V').innerHTML;if(!INI)document.getElementById('V').textContent=''</script>
 <noscript><section class="se"><div class="ti"><h2>La ropa de Nativa</h2></div><ul style="padding:0 var(--m)"><li>Casaca negra urbana, S/ 149</li><li>Polo básico blanco, S/ 35</li><li>Conjunto urbano, S/ 129</li><li>Camisa blanca clásica, S/ 69</li><li>Polo oversize negro, S/ 39</li><li>Chompa mostaza, S/ 62</li><li>Casaca roja con gorro, S/ 139</li><li>Blusa estampada, S/ 59</li><li>Chompa de cuello alto, S/ 79</li><li>Camisa celeste, S/ 65</li><li>Jean wide leg celeste, S/ 119</li><li>Pantalón palazzo verde, S/ 89</li><li>Pantalón cargo, S/ 115</li><li>Jogger básico gris, S/ 55</li><li>Chompa tejida marrón, S/ 85</li><li>Polerón gris con capucha, S/ 99</li><li>Jogger negro, S/ 59</li></ul><p style="padding:12px var(--m)">Para ver las fotos y elegir tu talla, activa JavaScript. También puedes escribirnos por WhatsApp desde el pie de la página.</p></section></noscript>
 <footer>
 <!-- NÚMERO DE WHATSAPP: se cambia solo aquí. tienda.js y la política de privacidad usan este enlace. -->

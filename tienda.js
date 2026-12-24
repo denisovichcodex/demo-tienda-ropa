@@ -32,10 +32,12 @@ var OCULTA_SI={10:/pack/};
 /* estas dos salen siempre en Mujer y en Hombre, diga lo que diga la hoja */
 var EN_LAS_DOS=[5,8];
 
-/* ===== 2. INICIO: filas de prendas y lo que lleva puesto cada foto ===== */
-var FILAS={nuevo:[2,16,12,5],frio:[8,17,10,7],diario:[14,3,13,9],comodo:[4,15,6,18]};
+/* ===== 2. INICIO Y LOOKS: filas de prendas y qué lleva cada look ===== */
+var FILAS={frio:[2,8,16,10],diario:[12,5,3,15]};
 /* cada look es la ropa de UNA persona. El polerón gris (17) y la casaca roja (8) salen en la misma foto, pero son de dos personas: no van juntos */
 var LOOKS=[[2,3,14],[16,12],[9,12],[5,13],[7,12]];
+/* foto de cada look, en el mismo orden: [foto de campaña, descripción, posición] */
+var FOTO_LOOK=[['c2','Joven con casaca negra, polo blanco y pantalón cargo junto a una pared clara','50% 78%'],['c3','Joven con chompa marrón de trenzas y jean, sentada en unas gradas de piedra'],['c8','Joven con blusa de flores y jean apoya un brazo en la baranda de una terraza'],['c5','Joven con camisa blanca y pantalón verde camina junto a un olivo'],['c7','Joven con chompa mostaza y jean sonríe junto a una pared blanca']];
 /* foto de cuerpo entero que cierra la página de cada prenda: [foto de campaña, descripción, posición] */
 var ENTERA={2:['c2','Joven con casaca negra y pantalón cargo','50% 90%'],3:['c2','Joven con polo blanco, casaca negra y pantalón cargo','50% 90%'],14:['c2','Joven con pantalón cargo y casaca negra','50% 100%'],16:['c3b','Joven ríe sentada con la chompa marrón'],12:['c3','Joven con chompa marrón y jean sentada en unas gradas'],5:['c5','Joven con camisa blanca y pantalón verde'],13:['c5','Joven con pantalón verde y camisa blanca'],7:['c7','Joven con chompa mostaza y jean'],9:['c8','Joven con blusa de flores y jean']};
 /* la foto puesta del polo muestra sobre todo la casaca: no va primero ni aparece al pasar el mouse */
@@ -233,7 +235,8 @@ function pic(n,ws,we,alto,sz,alt,ex,mas){var w=ws[ws.length-1];return '<picture>
 function sola(x,sz,alt,ex){return x.k?pic(x.k,sz==='88px'?[270]:[270,420,640,960,1280,x.an],640,4/3,sz,alt,ex):'<picture><img src="'+esc(fotoHoja(x.foto,sz==='88px'?300:1200))+'" width="3" height="4" alt="'+esc(alt||'')+'" '+(ex||'loading="lazy" decoding="async"')+'></picture>'}
 function puesta(x,sz,alt,ex){return pic(x.k+'-p',[420,640].filter(function(w){return w<x.pu}).concat(x.pu),x.pu,4/3,sz,alt,ex)}
 function cerca(x){return pic(x.k+'-d',[960,1400],1400,933/1400,S_DET,x.n+', detalle de cerca','','<source media="(max-width:800px)" type="image/avif" srcset="/fotos/'+x.k+'-dm-700.avif"><source media="(max-width:800px)" type="image/webp" srcset="/fotos/'+x.k+'-dm-700.webp">')}
-function campana(n,sz,alt,ex){return pic(n,[480,720,1080,1752],1080,4/3,sz,alt,ex)}
+/* c2 es más alta y más angosta que las otras */
+function campana(n,sz,alt,ex){return n==='c2'?pic(n,[480,720,1080,1449],1080,2576/1449,sz,alt,ex):pic(n,[480,720,1080,1752],1080,4/3,sz,alt,ex)}
 function fotoHoja(s,w){return String(s).indexOf('drive:')===0?'https://lh3.googleusercontent.com/d/'+s.slice(6)+'=w'+w:/^https?:/.test(s)?s:'/'+String(s).replace(/^\//,'')}
 /* foto que no carga: primero prueba la copia WebP; si tampoco, queda un cuadro gris con el nombre */
 function sinFoto(i){var p=i.parentNode,ss=p&&p.tagName==='PICTURE'?p.querySelectorAll('source'):[];
@@ -257,13 +260,11 @@ function tallasTxt(x){var a=quedan(x);return !a.length?'Agotada':x.tallas.length
 /* pp: la foto puesta va primero (solo en el catálogo y solo las de PUESTA_1) */
 function card(x,sz,pp){var n=esc(x.n),z=typeof sz==='string'?sz:S_CARD,s=sola(x,z),p=x.pu&&PUESTA_NO.indexOf(x.id)<0?puesta(x,z):'';
 return '<article class="ca"><div class="fw"><span class="fo" data-n="'+n+'">'+(p&&pp&&PUESTA_1.indexOf(x.id)>-1?p+s:s+p)+'</span>'+(total(x)?'<button type="button" class="ma" data-ab="'+esc(x.id)+'" aria-label="Elegir talla de '+n+'">+</button>':'')+'</div><div class="da"><h3><a href="'+esc(x.url)+'">'+n+'</a></h3><span class="pc">'+precio(x)+'</span><span class="ts">'+tallasTxt(x)+'</span></div></article>'}
-/* si una prenda se agota o se oculta, sale de la lista; si no queda ninguna, la lista no aparece */
-function lleva(i){var a=LOOKS[i].map(byId).filter(hay);return a.length?'<div class="pu"><p>Lleva puesto</p><ul>'+a.map(function(x){return '<li><a href="'+x.url+'"><span>'+esc(x.n)+'</span><span>'+soles(x.p)+'</span></a></li>'}).join('')+'</ul></div>':''}
 /* si falta una prenda de la fila, entra otra del mismo tipo para que no quede un hueco */
 function enFila(ids){var r=ids.filter(function(i){return hay(byId(i))});
 return ids.map(function(i){var x=byId(i);if(hay(x))return x;var tt=(FOTOS[i]||[])[3],ts=ids.map(function(j){return (FOTOS[j]||[])[3]}),l=P.filter(function(y){return hay(y)&&r.indexOf(y.id)<0}),
 y=l.find(function(z){return z.tt===tt})||l.find(function(z){return ts.indexOf(z.tt)>-1})||l[0];if(y){r.push(y.id);return y}return vis(x)?x:null}).filter(Boolean)}
-function fila(t,ids,s){var a=enFila(ids);return a.length?'<section class="se"><div class="ti"><h2>'+t+'</h2>'+(s?interruptor():'')+'</div><div class="gr">'+a.map(card).join('')+'</div></section>':''}
+function fila(t,ids,v,url){var a=enFila(ids);return a.length?'<section class="se"><div class="ti"><h2 class="t">'+t+'</h2><a class="u" href="'+url+'">'+v+'</a></div><div class="gr">'+a.map(function(x){return card(x)}).join('')+'</div></section>':''}
 var PREGUNTAS=[
 ['¿Cómo pago?','Yape, Plin o efectivo, después de confirmar el stock por WhatsApp.'],
 ['¿Cuánto cuesta el envío?','Depende de tu ciudad. Te damos el costo antes de que pagues. Enviamos por Shalom u Olva.'],
@@ -276,15 +277,17 @@ function di(t){$('av').textContent='';setTimeout(function(){$('av').textContent=
 
 /* ===== 7. VISTAS =====
    E guarda lo que la persona dejó puesto en cada vista: altura, tipo, talla, medida. Vuelve igual con el botón atrás. */
-var E={},PORTADA=V.querySelector('.ho')&&V.querySelector('.ho').outerHTML;
-function inicio(){var figs=function(){return '<section class="se"><div class="do">'+[].map.call(arguments,function(a){return '<figure>'+campana(a[1],'(max-width:800px) 100vw,50vw',a[2])+'<figcaption>'+lleva(a[0])+'</figcaption></figure>'}).join('')+'</div></section>'};
-if(!$('R'))V.innerHTML='<h1 class="sr" tabindex="-1">Nativa, ropa para mujer y hombre</h1>'+(PORTADA||portada())+'<div id="R"></div>';
-V.querySelector('.ho .tx').innerHTML=lleva(0);
-$('R').innerHTML=fila('Lo nuevo',FILAS.nuevo,1)+figs([1,'c3','Joven con chompa marrón de trenzas sentada en unas gradas de piedra'],[3,'c5','Joven con camisa blanca y pantalón verde camina junto a un olivo'])+fila('Para el frío',FILAS.frio)+
-'<section class="se"><figure class="an">'+pic('c4',[1280,1920,2336],1920,.75,'100vw','Dos amigos conversan en una terraza, él con polerón gris y ella con casaca roja','','<source media="(max-width:800px)" type="image/avif" srcset="'+juego('c4m',[480,720,1080,1402])+'" sizes="100vw"><source media="(max-width:800px)" type="image/webp" srcset="/fotos/c4m-1080.webp">')+'<figcaption>'+lleva(2)+'</figcaption></figure></section>'+
-fila('Para todos los días',FILAS.diario)+figs([5,'c8','Joven con blusa de flores y jean apoya un brazo en la baranda de una terraza'],[4,'c7','Joven con chompa mostaza y jean sonríe junto a una pared blanca'])+fila('Para estar cómodo',FILAS.comodo)+'<div style="display:flex;justify-content:center;padding:44px var(--m) 0"><a class="bt c" href="#tienda" style="max-width:300px">Ver toda la ropa</a></div>'+SERV}
-/* solo cuando se entró por otra vista: arma la misma portada de index.html */
-function portada(){return '<section class="ho">'+pic('c1',[1280,1920,2576],1920,1449/2576,'max(100vw,170vh)','Joven con casaca negra, polo blanco y pantalón cargo camina junto a una pared blanca','fetchpriority="high"','<source media="(max-width:800px)" type="image/avif" srcset="'+juego('c2',[480,720,1080,1449])+'" sizes="max(100vw,43vh)"><source media="(max-width:800px)" type="image/webp" srcset="/fotos/c2-1080.webp">')+'<div class="tx"></div></section>'}
+var E={};
+function minus(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function nombres(a){return a.map(function(x,i){return i?minus(x.n):x.n}).join(', ').replace(/, ([^,]*)$/,' y $1')}
+function fotoLook(i,sz){var f=FOTO_LOOK[i];return campana(f[0],sz,f[1],'loading="lazy" decoding="async"'+(f[2]?' style="object-position:'+f[2]+'"':''))}
+/* foto de un look en el inicio: el botón abre sus tallas ahí mismo */
+function par(i){var a=LOOKS[i].map(byId).filter(hay),ab=!!(E.o&&E.o[i]);if(!a.length)return '';
+return '<figure>'+fotoLook(i,'(max-width:800px) 100vw,50vw')+'<figcaption><div class="fc"><span>'+esc(nombres(a))+'</span><button type="button" class="u" data-ab2="'+i+'" aria-expanded="'+ab+'" aria-controls="par'+i+'">'+(a.length===1?'Elegir talla':'Llevar los '+(a.length===2?'dos':a.length)+', '+soles(sumaDe(a)))+'</button></div><div class="ck" id="par'+i+'"'+(ab?'':' hidden')+'>'+lote(LOOKS[i])+'</div></figcaption></figure>'}
+function inicio(){if(!$('R'))V.innerHTML=CASA;
+$('F').innerHTML=fila('Para el frío',FILAS.frio,'Ver casacas y chompas','#tienda/casacas-y-chompas');
+$('K').innerHTML=lote(LOOKS[0]);$('K').hidden=!$('K').innerHTML;
+$('R').innerHTML=fila('Para todos los días',FILAS.diario,'Ver toda la ropa','#tienda')+'<section class="do" aria-label="Looks">'+par(1)+par(2)+'</section>'+SERV}
 
 function tienda(s,falta){var n={M:'Mujer',H:'Hombre'}[s]||'Toda la ropa',xs=P.filter(function(x){return vis(x)&&(!s||x.s.indexOf(s)>-1)}),zs=[];
 xs.forEach(function(x){x.tallas.forEach(function(t){if(zs.indexOf(t)<0)zs.push(t)})});ordenaT(zs);if(zs.indexOf(E.z)<0)E.z='';
@@ -357,7 +360,7 @@ pinta()}
 var MEM={},vid='',leida=false;try{MEM=JSON.parse(sessionStorage.getItem('nativa-vistas-2'))||{}}catch(e){}
 try{history.scrollRestoration='manual'}catch(e){}
 function ruta(){var h='';try{h=decodeURIComponent(location.hash.slice(1)).trim()}catch(e){}var l=h.toLowerCase();
-if(l==='mujer')return ['tienda','M'];if(l==='hombre')return ['tienda','H'];if(l==='tienda'||l==='catalogo')return ['tienda',''];
+var d=l.match(/^(mujer|hombre|tienda|catalogo)(?:\/(.*))?$/);if(d)return ['tienda',{mujer:'M',hombre:'H'}[d[1]]||'',0,d[2]||''];
 var m=l.match(/^p-(.+)$/)||l.match(/^(nat-?\d+)$/);if(!m)return ['inicio',l];
 var x=P.find(function(y){return y.k===m[1]||String(y.cod).toLowerCase()===m[1]||(y.id<19&&m[1]===String(y.id))});return vis(x)?['prenda',x]:['tienda','',leida]}
 function dibuja(){var r=ruta(),t='Nativa, ropa para mujer y hombre en Huánuco (demo)';
@@ -424,6 +427,7 @@ $('sa').onclick=function(e){e.preventDefault();V.querySelector('h1').focus()};
 function cierraT(f){document.querySelectorAll('.ta').forEach(function(t){var m=t.parentNode.querySelector('.ma');t.remove();if(f&&m)m.focus()})}
 document.addEventListener('click',function(e){var b,c=function(s){return e.target.closest(s)};
 if(b=c('[data-lleva]'))llevaLote(b);
+if(b=c('[data-ab2]')){var ab=b.getAttribute('aria-expanded')!=='true',q=$(b.getAttribute('aria-controls'));b.setAttribute('aria-expanded',ab);q.hidden=!ab;(E.o=E.o||{})[b.dataset.ab2]=ab;adelanta(q)}
 if(b=c('main a[href^="#"]'))E.f=b.getAttribute('href');
 if(b=c('[data-pt]')){pt=b.dataset.pt==='1';document.body.classList.toggle('pt',pt);document.querySelectorAll('[data-pt]').forEach(function(x){x.setAttribute('aria-pressed',(x.dataset.pt==='1')===pt)})}
 if(b=c('[data-t]')){var y=P.find(function(z){return String(z.id)===b.dataset.k});if(vis(y)&&y.stock[b.dataset.t]>0)mete(y,b.dataset.t)}
