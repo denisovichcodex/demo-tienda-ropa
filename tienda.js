@@ -232,7 +232,7 @@ function cosa(x){var m=norm(x.n).split(' ')[0],F=['casaca','chompa','polera','ca
 function reduceM(){return matchMedia('(prefers-reduced-motion:reduce)').matches}
 
 /* ===== 5. FOTOS ===== */
-var S_CARD='(max-width:800px) 50vw,25vw',S_GAL='(max-width:800px) 100vw,33vw',S_DET='(max-width:800px) 100vw,66vw',S_MINI='88px';
+var S_CARD='(max-width:800px) 50vw,25vw',S_GAL='(max-width:800px) 100vw,33vw',S_DET='(max-width:800px) 100vw,66vw',S_MINI='88px',S_1='(max-width:800px) 62vw,33vw' /* primera foto de la prenda: un tamaño menos en celular, para que salga antes */;
 function juego(n,ws){return ws.map(function(w){return '/fotos/'+n+'-'+w+'.avif '+w+'w'}).join(',')}
 function pic(n,ws,we,alto,sz,alt,ex,mas){var w=ws[ws.length-1];return '<picture>'+(mas||'')+'<source type="image/avif" srcset="'+juego(n,ws)+'" sizes="'+sz+'"><img src="/fotos/'+n+'-'+we+'.webp" width="'+w+'" height="'+Math.round(w*alto)+'" alt="'+esc(alt||'')+'" '+(ex||'loading="lazy" decoding="async"')+'></picture>'}
 function sola(x,sz,alt,ex){return x.k?pic(x.k,sz==='88px'?[270]:[270,420,640,960,1280,x.an],640,4/3,sz,alt,ex):'<picture><img src="'+esc(fotoHoja(x.foto,sz==='88px'?300:1200))+'" width="3" height="4" alt="'+esc(alt||'')+'" '+(ex||'loading="lazy" decoding="async"')+'></picture>'}
@@ -251,7 +251,8 @@ document.querySelectorAll('img').forEach(function(i){if(i.complete&&i.currentSrc
 
 /* las fotos se piden dos pantallas antes de llegar a ellas, para que nadie vea cuadros vacíos */
 var CERCA=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.loading='eager';CERCA.unobserve(e.target)}})},{rootMargin:'200% 0px'});
-function adelanta(c){if(CERCA)c.querySelectorAll('img[loading=lazy]').forEach(function(i){CERCA.observe(i)});var g=c.querySelector('.ga img');if(g){var va=function(){c.querySelectorAll('.ga img').forEach(function(i){i.loading='eager'})};if(g.complete)va();else g.addEventListener('load',va)}}
+function adelanta(c){if(CERCA){var mira=function(){c.querySelectorAll('img[loading=lazy]').forEach(function(i){CERCA.observe(i)})};if(document.readyState==='complete')mira();else addEventListener('load',mira)} /* primero la foto que se ve */
+var g=c.querySelector('.ga img');if(g){var va=function(){c.querySelectorAll('.ga img').forEach(function(i){i.loading='eager'})};if(g.complete)va();else g.addEventListener('load',va)}}
 
 /* ===== 6. PIEZAS ===== */
 var V=$('V');
@@ -353,7 +354,7 @@ P.forEach(function(y){if(va(y)&&r.indexOf(y)<0&&y.tt!==x.tt&&y.tt!=='Conjuntos'&
 for(var k=Object.keys(g),i=0;r.length<4&&k.some(function(j){return g[j].length});i++){var y=g[k[i%k.length]].shift();if(y)r.push(y)}return r.slice(0,4)}
 
 function prenda(x){var n=esc(x.n),pa=esPant(x),out=!total(x),ms=x.tallas.filter(function(t){return med(x,t)}),co=combina(x),cs=cosa(x),en=ENTERA[x.id];
-var im=[],pri='fetchpriority="high"',fs=function(ex){return '<span class="so" style="display:contents">'+sola(x,S_GAL,x.n+', de frente',ex)+'</span>'},fp=function(ex){return puesta(x,S_GAL,x.n+', con la prenda puesta',ex)};
+var im=[],pri='fetchpriority="high"',fs=function(ex){return '<span class="so" style="display:contents">'+sola(x,ex?S_1:S_GAL,x.n+', de frente',ex)+'</span>'},fp=function(ex){return puesta(x,ex?S_1:S_GAL,x.n+', con la prenda puesta',ex)};
 if(x.pu&&PUESTA_NO.indexOf(x.id)<0)im.push(fp(pri),fs());else{im.push(fs(pri));if(x.pu)im.push(fp())}
 if(x.k)im.push(im.length===2&&!en?'<span class="an2" style="display:contents">'+cerca(x)+'</span>':'<picture><source type="image/avif" srcset="/fotos/'+x.k+'-dm-700.avif"><img src="/fotos/'+x.k+'-dm-700.webp" width="700" height="933" alt="'+n+', detalle de cerca" loading="lazy" decoding="async"></picture>');
 if(en)im.push(campana(en[0],S_GAL,en[1],'loading="lazy" decoding="async"'+(en[2]?' style="object-position:'+en[2]+'"':'')));
