@@ -260,9 +260,10 @@ function precio(x){return (x.o>x.p?'<s><span class="sr">Antes </span>'+soles(x.o
 /* tallas que quedan, tal como están en la hoja */
 function quedan(x){return x.tallas.filter(function(t){return x.stock[t]>0})}
 function tallasTxt(x){var a=quedan(x);return !a.length?'Agotada':x.tallas.length===1?(a[0]==='Única'?'Talla única':'Talla '+a[0]):a.length===1?'Solo queda '+a[0]:'Tallas '+a.join(', ')}
-/* pp: la foto puesta va primero (solo en el catálogo y solo las de PUESTA_1) */
-function card(x,sz,pp){var n=esc(x.n),z=typeof sz==='string'?sz:S_CARD,s=sola(x,z),p=x.pu&&PUESTA_NO.indexOf(x.id)<0?puesta(x,z):'';
-return '<article class="ca"><div class="fw"><span class="fo" data-n="'+n+'">'+(p&&pp&&PUESTA_1.indexOf(x.id)>-1?p+s:s+p)+'</span>'+(total(x)?'<button type="button" class="ma" data-ab="'+esc(x.id)+'" aria-label="Elegir talla de '+n+'">+</button>':'')+'</div><div class="da"><h3><a href="'+esc(x.url)+'">'+n+'</a></h3><span class="pc">'+precio(x)+'</span><span class="ts">'+tallasTxt(x)+'</span></div></article>'}
+/* pp: la foto puesta va primero (solo en el catálogo y solo las de PUESTA_1).
+   mo: el + lleva cuadro blanco, porque se ve la foto con modelo o una foto de la hoja, de fondo desconocido */
+function card(x,sz,pp){var n=esc(x.n),z=typeof sz==='string'?sz:S_CARD,s=sola(x,z),p=x.pu&&PUESTA_NO.indexOf(x.id)<0?puesta(x,z):'',m=p&&pp&&PUESTA_1.indexOf(x.id)>-1;
+return '<article class="ca"><div class="fw"><span class="fo'+(m||!x.k?' mo':'')+'" data-n="'+n+'">'+(m?p+s:s+p)+'</span>'+(total(x)?'<button type="button" class="ma" data-ab="'+esc(x.id)+'" aria-label="Elegir talla de '+n+'">+</button>':'')+'</div><div class="da"><h3><a href="'+esc(x.url)+'">'+n+'</a></h3><span class="pc">'+precio(x)+'</span><span class="ts">'+tallasTxt(x)+'</span></div></article>'}
 /* si falta una prenda de la fila, entra otra del mismo tipo para que no quede un hueco */
 function enFila(ids){var r=ids.filter(function(i){return hay(byId(i))});
 return ids.map(function(i){var x=byId(i);if(hay(x))return x;var tt=(FOTOS[i]||[])[3],ts=ids.map(function(j){return (FOTOS[j]||[])[3]}),l=P.filter(function(y){return hay(y)&&r.indexOf(y.id)<0}),

@@ -48,7 +48,9 @@ header{position:sticky;top:0;z-index:20;min-height:68px;padding:0 var(--m);displ
 .ca{position:relative}.ca .fw{position:relative}.ca .fo{display:block;position:relative;aspect-ratio:3/4;background:var(--f);overflow:hidden}.ca .fo img{position:absolute;inset:0;height:100%;object-fit:cover;transition:opacity .4s}.ca .fo picture+picture img{opacity:0}
 @media(hover:hover){.ca:hover .fo picture+picture img{opacity:1}}
 .ca .da{padding:10px 6px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.ca h3{line-height:inherit}.ca h3 a::after{content:"";position:absolute;inset:0;z-index:1}.ca:hover h3 a{color:var(--o)}.ca .pc{white-space:nowrap}.ca .ts{grid-column:1/-1;color:var(--g)}.ca h3 a:focus-visible{outline:0}.ca:has(h3 a:focus-visible){outline:2px solid var(--n);outline-offset:3px}
-.ca .ma{position:absolute;right:0;bottom:0;z-index:2;width:44px;height:44px;background:#fff;font-size:22px;font-weight:300;line-height:1}.ca .ma:hover{background:var(--n);color:#fff}
+/* el + mide 44 px para el dedo, pero se dibuja pegado a la esquina para no tocar la tela; el cuadro blanco sale solo sobre la foto con modelo */
+.ca .ma{position:absolute;right:0;bottom:0;z-index:2;width:44px;height:44px;padding:16px 0 0 16px;font-size:22px;font-weight:300;line-height:28px}.ca .ma::before{content:"";position:absolute;right:0;bottom:0;z-index:-1;width:28px;height:28px;background:#fff;opacity:0;transition:opacity .4s}.ca .fo.mo+.ma::before{opacity:1}
+@media(hover:hover){.ca:hover .fo:has(picture+picture)+.ma::before{opacity:1}.ca:hover .fo.mo:has(picture+picture)+.ma::before{opacity:0}.ca .fo+.ma.ma:hover::before{opacity:1!important;background:var(--n);transition:none}.ca .ma:hover{color:#fff}}
 .ta{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;box-shadow:inset 0 0 0 1px var(--b);display:flex;flex-wrap:wrap;align-items:center}.ta button{flex:1;min-width:44px;min-height:50px}.ta button:hover:not(:disabled){background:var(--n);color:#fff}:disabled{color:var(--g);cursor:default}.ta :disabled{text-decoration:line-through}
 .ot{padding-top:clamp(48px,6.1vw,88px)}.ot+*{margin-top:0}main{padding-bottom:96px}
 /* catálogo con filtros */
