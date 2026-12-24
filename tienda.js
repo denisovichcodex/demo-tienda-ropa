@@ -48,7 +48,10 @@ var PUESTA_1=[16,9];
 var COMBINA={8:[14],17:[14],10:[14,2],4:[3,2],6:[15],15:[6,17],18:[3,17],11:[14]};
 /* «También van con»: solo si quieres elegirlas tú; las demás se eligen solas */
 var TAMBIEN={2:[17,6,18,10]};
-var TIPOS=['Todo','Casacas','Chompas','Camisas y polos','Pantalones','Conjuntos'];
+var TIPOS=['Casacas','Chompas','Camisas y polos','Pantalones','Conjuntos'];
+/* colores del filtro: nombre, muestra y qué palabras del color de la prenda entran ahí */
+var COLORES=[['Negro','#1e1d1c',/negr/],['Blanco','#fff',/blanc/],['Gris','#8d8f90',/gris/],['Celeste','#9dbad3',/celeste/],['Marrón','#6e4a36',/marron/],['Terracota','#9e5540',/terracota/],['Mostaza','#b47e1e',/mostaza/],['Rojo','#b72c32',/roj/],['Verde','#656751',/verde/],['Beige','#baaa92',/beige|crema/]];
+var PAGINA=12; /* prendas que se ven antes de «Ver las que faltan» */
 
 /* =====================================================================
    3. DATOS DE RESPALDO
@@ -251,9 +254,8 @@ var CERCA=window.IntersectionObserver&&new IntersectionObserver(function(es){es.
 function adelanta(c){if(CERCA)c.querySelectorAll('img[loading=lazy]').forEach(function(i){CERCA.observe(i)});var g=c.querySelector('.ga img');if(g){var va=function(){c.querySelectorAll('.ga img').forEach(function(i){i.loading='eager'})};if(g.complete)va();else g.addEventListener('load',va)}}
 
 /* ===== 6. PIEZAS ===== */
-var V=$('V'),pt=false;
+var V=$('V');
 function precio(x){return (x.o>x.p?'<s><span class="sr">Antes </span>'+soles(x.o)+'</s>':'')+soles(x.p)}
-function interruptor(){return '<div class="sw" role="group" aria-label="Cómo ver las fotos"><button type="button" data-pt="0" aria-pressed="'+!pt+'">Prenda</button><button type="button" data-pt="1" aria-pressed="'+pt+'">Puesta</button></div>'}
 /* tallas que quedan, tal como están en la hoja */
 function quedan(x){return x.tallas.filter(function(t){return x.stock[t]>0})}
 function tallasTxt(x){var a=quedan(x);return !a.length?'Agotada':x.tallas.length===1?(a[0]==='Única'?'Talla única':'Talla '+a[0]):a.length===1?'Solo queda '+a[0]:'Tallas '+a.join(', ')}
@@ -289,16 +291,44 @@ $('F').innerHTML=fila('Para el frío',FILAS.frio,'Ver casacas y chompas','#tiend
 $('K').innerHTML=lote(LOOKS[0]);$('K').hidden=!$('K').innerHTML;
 $('R').innerHTML=fila('Para todos los días',FILAS.diario,'Ver toda la ropa','#tienda')+'<section class="do" aria-label="Looks">'+par(1)+par(2)+'</section>'+SERV}
 
-function tienda(s,falta){var n={M:'Mujer',H:'Hombre'}[s]||'Toda la ropa',xs=P.filter(function(x){return vis(x)&&(!s||x.s.indexOf(s)>-1)}),zs=[];
-xs.forEach(function(x){x.tallas.forEach(function(t){if(zs.indexOf(t)<0)zs.push(t)})});ordenaT(zs);if(zs.indexOf(E.z)<0)E.z='';
-var ts=TIPOS.filter(function(t){return t==='Todo'||xs.some(function(x){return x.tt===t})});if(ts.indexOf(E.t)<0)E.t='Todo';
-var bs=ts.map(function(t){return '<button type="button" data-ti="'+t+'">'+t+'</button>'}).join('');
-V.innerHTML='<section style="padding-top:28px"><div class="ti" style="padding-bottom:6px"><h1 tabindex="-1">'+n+'</h1>'+(falta?'<p class="nt" style="width:100%">Esa prenda no está disponible ahora. Mira las demás.</p>':'')+'</div><div class="fi"><span class="cs" style="display:contents" role="group" aria-label="Tipo de prenda">'+bs+'</span><div class="r"><label>Talla <select id="tz"><option value="">todas</option>'+zs.map(function(z){return '<option'+(z===E.z?' selected':'')+'>'+esc(z)+'</option>'}).join('')+'</select></label>'+interruptor()+'</div></div><h2 class="sr">Prendas</h2><div class="gr" id="G"></div></section>'+SERV+'<nav class="ab" aria-label="Tipo de prenda">'+bs+'</nav>';
-function u(avisa){var r=xs.filter(function(x){return (E.t==='Todo'||x.tt===E.t)&&(!E.z||x.stock[E.z]>0)});
-$('G').innerHTML=r.map(card).join('')||'<p class="no" style="grid-column:1/-1">'+(E.z?'No queda ninguna en talla '+esc(E.z)+'. Prueba con otra talla o mira todas las prendas.':'Estamos renovando el catálogo. Escríbenos por WhatsApp y te contamos qué hay.')+'</p>';
-adelanta($('G'));V.querySelectorAll('[data-ti]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ti===E.t)});if(avisa)di(r.length===1?'1 prenda':r.length+' prendas')}
-V.querySelectorAll('[data-ti]').forEach(function(b){b.onclick=function(){E.t=b.dataset.ti;u(1);if(b.closest('.ab'))scrollTo(0,0)}});
-$('tz').onchange=function(){E.z=this.value;u(1)};u()}
+function slug(s){return norm(s).replace(/ /g,'-')}
+function lista(a,u){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+u+' '+a[a.length-1]}
+/* s: sección. falta: se llegó por una prenda que ya no está. tipo: lo que va después de la barra en #mujer/chompas */
+function tienda(s,falta,tipo){var n={M:'Mujer',H:'Hombre'}[s]||'Toda la ropa',xs=P.filter(function(x){return vis(x)&&(!s||x.s.indexOf(s)>-1)}),zs=[];
+xs.forEach(function(x){x.tallas.forEach(function(t){if(zs.indexOf(t)<0)zs.push(t)})});ordenaT(zs);
+/* un tipo con una sola prenda no se ofrece */
+var ts=TIPOS.filter(function(t){return xs.filter(function(x){return x.tt===t}).length>1}),cs=COLORES.filter(function(c){return xs.some(function(x){return esColor(x,c)})});
+if(!E.t)E.t=TIPOS.filter(function(t){return (tipo||'').split('-y-').indexOf(slug(t))>-1||slug(t)===tipo});
+E.t=E.t.filter(function(t){return ts.indexOf(t)>-1});E.z=(E.z||[]).filter(function(z){return zs.indexOf(z)>-1});E.c=(E.c||[]).filter(function(c){return cs.some(function(d){return d[0]===c})});E.or=E.or||'';
+var bz=function(id,t,c,l){return l.length?'<div role="group" aria-labelledby="'+id+'"><h2 id="'+id+'"><span class="solo-d">'+t+'</span><span class="solo-m">'+c+'</span></h2><div class="kb">'+l.map(function(z){return '<button type="button" data-z="'+esc(z)+'">'+esc(z)+'</button>'}).join('')+'</div></div>':''},nu=function(z){return /^\d/.test(z)};
+V.innerHTML='<section class="kt'+(E.ab?' abre':'')+'"><div class="ka"><h1 class="th" tabindex="-1">'+n+'</h1>'+(falta?'<p class="nt">Esa prenda no está disponible ahora. Mira las demás.</p>':'')+
+'<div class="ky" role="group" aria-label="Tipo de prenda"><button type="button" data-ti="">Todo</button>'+ts.map(function(t){return '<button type="button" data-ti="'+t+'">'+t+'</button>'}).join('')+'</div>'+
+'<div class="kz">'+bz('zl','Talla en letra','Letra',zs.filter(function(z){return !nu(z)}))+bz('zn','Talla en número','Número',zs.filter(nu))+'</div>'+
+'<div class="kc" id="kc" role="group" aria-labelledby="zc"><h2 id="zc">Color</h2><div>'+cs.map(function(c){return '<label><input type="checkbox" data-co="'+c[0]+'"'+(E.c.indexOf(c[0])>-1?' checked':'')+'><i style="background:'+c[1]+'"></i><span>'+c[0]+'</span></label>'}).join('')+'</div></div></div>'+
+'<div class="km"><div class="kh"><p id="kn" role="status"></p><button type="button" class="u solo-m" id="ko" aria-expanded="'+!!E.ab+'" aria-controls="kc"></button><label class="kr">Ordenar <select id="or">'+[['','Orden de la tienda'],['a','Precio, de menor a mayor'],['b','Precio, de mayor a menor']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===E.or?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label></div><h2 class="sr">Prendas</h2><div class="gr" id="G"></div><div class="kv" id="kv"></div></div></section>';
+function u(){var r=xs.filter(function(x){return (!E.t.length||E.t.indexOf(x.tt)>-1)&&(!E.z.length||E.z.some(function(z){return x.stock[z]>0}))&&(!E.c.length||cs.some(function(c){return E.c.indexOf(c[0])>-1&&esColor(x,c)}))});
+if(E.or)r=r.slice().sort(function(a,b){return E.or==='a'?a.p-b.p:b.p-a.p});
+var hf=E.t.length||E.z.length||E.c.length,q=E.mas?0:Math.max(0,r.length-PAGINA),k=E.c.length+(E.or?1:0);
+$('G').innerHTML=(q?r.slice(0,PAGINA):r).map(function(x){return card(x,'(max-width:800px) 50vw,21vw',1)}).join('')||'<div class="no"><p>'+(xs.length&&hf?'No queda ninguna prenda con esos filtros.':'Estamos renovando el catálogo. Escríbenos por WhatsApp y te contamos qué hay.')+'</p>'+(hf?'<button type="button" class="bt c" id="lim">Quitar los filtros</button>':'')+'</div>';
+$('kv').innerHTML=q?'<button type="button" class="bt c" id="mas">'+(q===1?'Ver la que falta':'Ver las '+q+' que faltan')+'</button>':'';
+$('kn').textContent=r.length+(r.length===1?' prenda':' prendas')+(E.z.length?' en '+lista(ordenaT(E.z.slice()),'o'):'')+(E.c.length?(E.z.length?', ':' ')+'de color '+lista(E.c.map(minus),'o'):'');
+$('ko').textContent='Color y orden'+(k?' ('+k+')':'');adelanta($('G'));
+V.querySelectorAll('[data-ti]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ti?E.t.indexOf(b.dataset.ti)>-1:!E.t.length)});V.querySelectorAll('[data-z]').forEach(function(b){b.setAttribute('aria-pressed',E.z.indexOf(b.dataset.z)>-1)});
+if($('lim'))$('lim').onclick=function(){E.t=[];E.z=[];E.c=[];V.querySelectorAll('[data-co]').forEach(function(i){i.checked=false});dir();u();V.querySelector('h1').focus({preventScroll:true})};
+if($('mas'))$('mas').onclick=function(){E.mas=1;u();V.querySelectorAll('#G h3 a')[PAGINA].focus({preventScroll:true})}}
+/* el enlace de arriba sigue al tipo elegido, para poder compartirlo */
+function dir(){try{history.replaceState(history.state,'','#'+({M:'mujer',H:'hombre'}[s]||'tienda')+(E.t.length?'/'+E.t.map(slug).join('-y-'):''))}catch(e){}}
+function pon(a,v){var i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1)}
+V.querySelectorAll('[data-ti]').forEach(function(b){b.onclick=function(){E.t=b.dataset.ti?[b.dataset.ti]:[];dir();u()}});
+V.querySelectorAll('[data-z]').forEach(function(b){b.onclick=function(){pon(E.z,b.dataset.z);u()}});
+V.querySelectorAll('[data-co]').forEach(function(i){i.onchange=function(){pon(E.c,i.dataset.co);u()}});
+$('or').onchange=function(){E.or=this.value;u()};
+$('ko').onclick=function(){E.ab=!E.ab;this.setAttribute('aria-expanded',E.ab);V.querySelector('.kt').classList.toggle('abre',E.ab)};u();
+var ky=V.querySelector('.ky'),el=ky.querySelector('[aria-pressed=true]');if(el)ky.scrollLeft=el.offsetLeft-ky.offsetLeft-16}
+function esColor(x,c){return c[2].test(norm(x.color||x.n))}
+
+/* todos los looks con el mismo formato: foto, prendas, tallas y un botón. Si a un look le queda una sola prenda, no sale */
+function looks(){V.innerHTML='<section class="vl"><h1 class="th" tabindex="-1">Looks</h1><div class="lg">'+LOOKS.map(function(l,i){var a=l.map(byId).filter(hay);return a.length>1?'<figure>'+fotoLook(i,'(max-width:800px) 100vw,33vw')+'<figcaption class="ck"><h2 class="sr">'+esc(nombres(a))+'</h2>'+lote(l)+'</figcaption></figure>':''}).join('')+'</div></section>'}
 
 /* ----- varias prendas con su talla y un solo botón ----- */
 function sumaDe(a){return a.reduce(function(s,x){return s+x.p},0)}
@@ -360,11 +390,11 @@ pinta()}
 var MEM={},vid='',leida=false;try{MEM=JSON.parse(sessionStorage.getItem('nativa-vistas-2'))||{}}catch(e){}
 try{history.scrollRestoration='manual'}catch(e){}
 function ruta(){var h='';try{h=decodeURIComponent(location.hash.slice(1)).trim()}catch(e){}var l=h.toLowerCase();
-var d=l.match(/^(mujer|hombre|tienda|catalogo)(?:\/(.*))?$/);if(d)return ['tienda',{mujer:'M',hombre:'H'}[d[1]]||'',0,d[2]||''];
+var d=l.match(/^(mujer|hombre|tienda|catalogo)(?:\/(.*))?$/);if(l==='looks')return ['looks'];if(d)return ['tienda',{mujer:'M',hombre:'H'}[d[1]]||'',0,d[2]||''];
 var m=l.match(/^p-(.+)$/)||l.match(/^(nat-?\d+)$/);if(!m)return ['inicio',l];
 var x=P.find(function(y){return y.k===m[1]||String(y.cod).toLowerCase()===m[1]||(y.id<19&&m[1]===String(y.id))});return vis(x)?['prenda',x]:['tienda','',leida]}
 function dibuja(){var r=ruta(),t='Nativa, ropa para mujer y hombre en Huánuco (demo)';
-if(r[0]==='prenda'){prenda(r[1]);t=r[1].n+' en Nativa'}else if(r[0]==='tienda'){tienda(r[1],r[2]);t=({M:'Ropa de mujer',H:'Ropa de hombre'}[r[1]]||'Toda la ropa')+' en Nativa'}else inicio();adelanta(V);document.title=t;
+if(r[0]==='prenda'){prenda(r[1]);t=r[1].n+' en Nativa'}else if(r[0]==='tienda'){tienda(r[1],r[2],r[3]);t=({M:'Ropa de mujer',H:'Ropa de hombre'}[r[1]]||'Toda la ropa')+' en Nativa'}else if(r[0]==='looks'){looks();t='Looks en Nativa'}else inicio();adelanta(V);document.title=t;
 var nv=r[0]==='tienda'?{M:'#mujer',H:'#hombre'}[r[1]]:r[0]==='looks'?'#looks':'';document.querySelectorAll('.nv a').forEach(function(a){if(a.getAttribute('href')===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});return r}
 /* cada página del historial tiene su número, y con él se recuerda dónde estaba la persona */
 function entra(primera){var s=history.state,vuelve=!!(s&&s.v&&MEM[s.v]);vid=s&&s.v||Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(!(s&&s.v))try{history.replaceState({v:vid},'')}catch(e){}
@@ -429,7 +459,6 @@ document.addEventListener('click',function(e){var b,c=function(s){return e.targe
 if(b=c('[data-lleva]'))llevaLote(b);
 if(b=c('[data-ab2]')){var ab=b.getAttribute('aria-expanded')!=='true',q=$(b.getAttribute('aria-controls'));b.setAttribute('aria-expanded',ab);q.hidden=!ab;(E.o=E.o||{})[b.dataset.ab2]=ab;adelanta(q)}
 if(b=c('main a[href^="#"]'))E.f=b.getAttribute('href');
-if(b=c('[data-pt]')){pt=b.dataset.pt==='1';document.body.classList.toggle('pt',pt);document.querySelectorAll('[data-pt]').forEach(function(x){x.setAttribute('aria-pressed',(x.dataset.pt==='1')===pt)})}
 if(b=c('[data-t]')){var y=P.find(function(z){return String(z.id)===b.dataset.k});if(vis(y)&&y.stock[b.dataset.t]>0)mete(y,b.dataset.t)}
 cierraT();
 if(b=c('[data-ab]')){var x=P.find(function(z){return String(z.id)===b.dataset.ab});b.insertAdjacentHTML('afterend','<div class="ta" role="group" aria-label="Talla de '+esc(x.n)+'">'+x.tallas.map(function(t){var o=!(x.stock[t]>0);return '<button type="button" data-k="'+esc(x.id)+'" data-t="'+esc(t)+'"'+(o?' disabled aria-label="Talla '+esc(t)+', agotada"':' aria-label="Agregar talla '+esc(t)+'"')+'>'+esc(t)+'</button>'}).join('')+'</div>');b.nextSibling.querySelector('button:not(:disabled)').focus({preventScroll:true})}
