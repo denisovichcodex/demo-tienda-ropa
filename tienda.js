@@ -244,7 +244,13 @@ function enFila(ids){var r=ids.filter(function(i){return hay(byId(i))});
 return ids.map(function(i){var x=byId(i);if(hay(x))return x;var tt=(FOTOS[i]||[])[3],ts=ids.map(function(j){return (FOTOS[j]||[])[3]}),l=P.filter(function(y){return hay(y)&&r.indexOf(y.id)<0}),
 y=l.find(function(z){return z.tt===tt})||l.find(function(z){return ts.indexOf(z.tt)>-1})||l[0];if(y){r.push(y.id);return y}return vis(x)?x:null}).filter(Boolean)}
 function fila(t,ids,s){var a=enFila(ids);return a.length?'<section class="se"><div class="ti"><h2>'+t+'</h2>'+(s?interruptor():'')+'</div><div class="gr">'+a.map(card).join('')+'</div></section>':''}
-var SERV='<section class="sv"><div><h2>Envíos a todo el Perú</h2><p>Por Shalom u Olva. Te pasamos el costo antes de que pagues.</p></div><div><h2>Siete días para cambiar</h2><p>Si la talla no te queda, la cambias.</p></div><div><h2>Pides por WhatsApp</h2><p>Confirmamos el stock y pagas con Yape, Plin o efectivo.</p></div></section>';
+var PREGUNTAS=[
+['¿Cómo pago?','Yape, Plin o efectivo, después de confirmar el stock por WhatsApp.'],
+['¿Cuánto cuesta el envío?','Depende de tu ciudad. Te damos el costo antes de que pagues. Enviamos por Shalom u Olva.'],
+['¿Cuándo llega?','Depende de tu ciudad. Te decimos el plazo por WhatsApp, antes de que pagues.'],
+['¿Y si no me queda?','Tienes siete días para cambiar la talla.'],
+['¿Dónde están?','Nativa es una demostración y no tiene local. En tu página van tu dirección, tu mapa y tu horario.']];
+var SERV='<section class="fq" id="ayuda"><h2 tabindex="-1">Antes de pedir</h2><div>'+PREGUNTAS.map(function(q){return '<div><h3>'+q[0]+'</h3><p>'+q[1]+'</p></div>'}).join('')+'</div></section>';
 function ordenaT(ts){var O=['XS','S','M','L','XL','XXL'];return ts.sort(function(a,b){var i=O.indexOf(a),j=O.indexOf(b);return (i<0?99:i)-(j<0?99:j)||String(a).localeCompare(b,'es',{numeric:true})})}
 function di(t){$('av').textContent='';setTimeout(function(){$('av').textContent=t},50)}
 
@@ -264,7 +270,7 @@ function tienda(s,falta){var n={M:'Mujer',H:'Hombre'}[s]||'Toda la ropa',xs=P.fi
 xs.forEach(function(x){x.tallas.forEach(function(t){if(zs.indexOf(t)<0)zs.push(t)})});ordenaT(zs);if(zs.indexOf(E.z)<0)E.z='';
 var ts=TIPOS.filter(function(t){return t==='Todo'||xs.some(function(x){return x.tt===t})});if(ts.indexOf(E.t)<0)E.t='Todo';
 var bs=ts.map(function(t){return '<button type="button" data-ti="'+t+'">'+t+'</button>'}).join('');
-V.innerHTML='<section style="padding-top:28px"><div class="ti" style="padding-bottom:6px"><h1 tabindex="-1">'+n+'</h1>'+(falta?'<p class="nt" style="width:100%">Esa prenda no está disponible ahora. Mira las demás.</p>':'')+'</div><div class="fi"><span class="cs" style="display:contents" role="group" aria-label="Tipo de prenda">'+bs+'</span><div class="r"><label>Talla <select id="tz"><option value="">todas</option>'+zs.map(function(z){return '<option'+(z===E.z?' selected':'')+'>'+esc(z)+'</option>'}).join('')+'</select></label>'+interruptor()+'</div></div><div class="gr" id="G"></div></section>'+SERV+'<nav class="ab" aria-label="Tipo de prenda">'+bs+'</nav>';
+V.innerHTML='<section style="padding-top:28px"><div class="ti" style="padding-bottom:6px"><h1 tabindex="-1">'+n+'</h1>'+(falta?'<p class="nt" style="width:100%">Esa prenda no está disponible ahora. Mira las demás.</p>':'')+'</div><div class="fi"><span class="cs" style="display:contents" role="group" aria-label="Tipo de prenda">'+bs+'</span><div class="r"><label>Talla <select id="tz"><option value="">todas</option>'+zs.map(function(z){return '<option'+(z===E.z?' selected':'')+'>'+esc(z)+'</option>'}).join('')+'</select></label>'+interruptor()+'</div></div><h2 class="sr">Prendas</h2><div class="gr" id="G"></div></section>'+SERV+'<nav class="ab" aria-label="Tipo de prenda">'+bs+'</nav>';
 function u(avisa){var r=xs.filter(function(x){return (E.t==='Todo'||x.tt===E.t)&&(!E.z||x.stock[E.z]>0)});
 $('G').innerHTML=r.map(card).join('')||'<p class="no" style="grid-column:1/-1">'+(E.z?'No queda ninguna en talla '+esc(E.z)+'. Prueba con otra talla o mira todas las prendas.':'Estamos renovando el catálogo. Escríbenos por WhatsApp y te contamos qué hay.')+'</p>';
 adelanta($('G'));V.querySelectorAll('[data-ti]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ti===E.t)});if(avisa)di(r.length===1?'1 prenda':r.length+' prendas')}
@@ -287,12 +293,18 @@ V.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){el(b.dat
 if($('ag'))$('ag').onclick=function(){if(!E.s){$('er').textContent='Falta elegir la talla.';V.querySelector('[data-s]:not(:disabled)').focus();return}mete(x,E.s)};
 if($('dt'))$('dt').ontoggle=function(){E.d=this.open};
 /* comparador: dice qué talla se parece más a la prenda que la persona midió */
+var tarda=0;
 function compara(marca){var i=$('mi'),mr=$('mr'),v=lee(i.value);E.m=i.value;
-if(!i.value.trim()){mr.textContent='';return}if(!(v>=20&&v<=90)){mr.textContent=isNaN(v)?'Escribe solo el número, por ejemplo '+i.placeholder+'.':'';return}
+if(!i.value.trim()){mr.textContent='';return}clearTimeout(tarda);
+if(isNaN(v)){mr.textContent='Escribe solo el número, por ejemplo '+i.placeholder+'.';return}
+/* con el primer dígito de «56» todavía no se avisa: se espera a que la persona termine de escribir */
+if(v<20){var corta=function(){mr.textContent='Esa medida es muy corta. Revísala: va en centímetros y de lado a lado.'};mr.textContent='';if(marca===1)tarda=setTimeout(corta,900);else corta();return}
+var an=ms.map(function(t){return med(x,t)[0]}),mx=Math.max.apply(0,an),mn=Math.min.apply(0,an);
+if(v>90||v>mx+4&&v/2>=mn-4&&v/2<=mx+4){mr.textContent='Parece el contorno completo. Estira la prenda y mídela de lado a lado: sale más o menos la mitad.';return}
 var c=ms.map(function(t){return [t,med(x,t)[0]-v]}).sort(function(a,b){return Math.abs(a[1])-Math.abs(b[1])})[0],d=c[1],k=Math.abs(d);
 if(k>4){mr.textContent=(d>0?'Tu prenda es más angosta que nuestra talla más chica':'Tu prenda es más ancha que nuestra talla más grande')+'. Escríbenos antes de pedir.';return}
 var hy=x.stock[c[0]]>0;mr.innerHTML='La que más se parece es la <b style="font-weight:600">talla '+esc(c[0])+'</b>'+(k<.3?', casi igual a la tuya':', '+cm(k)+' cm más '+(d>0?'ancha':'angosta')+' que la tuya')+'.'+(hy?'':' Ahora está agotada.');if(marca&&hy)el(c[0])}
-if(ms.length){$('mi').value=E.m||'';if(E.m)compara();$('mi').oninput=function(){compara(1)}}
+if(ms.length){$('mi').value=E.m||'';if(E.m)compara();$('mi').oninput=function(){compara(1)};$('mi').onchange=function(){compara(2)}}
 if(E.s)el(E.s)}
 
 /* ===== 8. ENLACES, BOTÓN ATRÁS Y TÍTULO =====
@@ -322,15 +334,16 @@ function traeBolsa(){try{var r=JSON.parse(localStorage.getItem(BOL));cart=(Array
 var MAX='Para más de 20 unidades, escríbenos por WhatsApp.';
 function mete(x,t){cartAviso='';var c=cart.find(function(d){return d.id===x.id&&d.t===t});if(c){if(c.q<20)c.q++;else cartAviso=MAX}else cart.push({id:x.id,n:x.n,cod:x.cod,p:x.p,t:t,q:1});render();abre();$('bv').textContent=cartAviso||x.n+', talla '+t+', en tu bolsa'}
 /* el número sale del enlace de WhatsApp del pie de index.html: se cambia solo ahí */
+var ciudad=''; /* solo vive en la memoria de esta página: va en el mensaje y no se guarda */
 var WA=($('wa').href.match(/wa\.me\/(\d{9,15})/)||[])[1],PIE='(Mensaje enviado desde la demo de nuByte)',waFin=0;
 function enlaceWA(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
 function suma(){return cart.reduce(function(a,c){return a+c.p*c.q},0)}
-function mensaje(){return 'Hola, quiero pedir en Nativa:\n'+cart.map(function(c){return '- '+(c.q>1?c.q+' x ':'')+c.n+' ('+c.cod+'), talla '+c.t+', '+soles(c.p*c.q)}).join('\n')+'\nTotal sin envío: '+soles(suma())+'\n¿Hay stock?\n\n'+PIE}
+function mensaje(){return 'Hola, quiero pedir en Nativa:\n'+cart.map(function(c){return '- '+(c.q>1?c.q+' x ':'')+c.n+' ('+c.cod+'), talla '+c.t+', '+soles(c.p*c.q)}).join('\n')+'\nTotal sin envío: '+soles(suma())+(ciudad.trim()?'\nCiudad de envío: '+ciudad.trim().replace(/\s+/g,' '):'')+'\n¿Hay stock?\n\n'+PIE}
 function render(nog){if(!nog)guardaBolsa();$('bb').textContent='Bolsa ('+cart.reduce(function(a,c){return a+c.q},0)+')';
 var av=cartAviso?'<li class="uno er">'+esc(cartAviso)+'</li>':'';
 $('bl').innerHTML=av+(cart.length?cart.map(function(c,i){var n=esc(c.n),x=byId(c.id),ts=x?x.tallas.filter(function(t){return x.stock[t]>0||t===c.t}):[c.t];
 return '<li>'+(vis(x)?sola(x,'88px'):'<span class="nf"></span>')+'<div>'+n+'<br>'+(ts.length>1?'<label>Talla <select data-ta="'+i+'">'+ts.map(function(t){return '<option'+(t===c.t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></label>':'Talla '+esc(c.t))+'<div class="ct"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Quitar uno de '+n+'">−</button><span><span class="sr">Cantidad: </span>'+c.q+'</span><button type="button" data-i="'+i+'" data-d="1" aria-label="Agregar uno de '+n+'">+</button><button type="button" class="u" data-i="'+i+'" data-d="0" aria-label="Quitar '+n+', talla '+esc(c.t)+'">Quitar</button></div></div><span>'+soles(c.p*c.q)+'</span></li>'}).join(''):'<li class="uno">Todavía no agregas nada.</li>');
-$('bp').innerHTML=cart.length?'<p><span>Total sin envío</span><span>'+soles(suma())+'</span></p><a class="bt" id="send" target="_blank" rel="noopener" href="'+esc(enlaceWA(mensaje()))+'">Pedir por WhatsApp</a><small>'+(sinHoja?'No pudimos comprobar los precios de hoy. Te los confirmamos por WhatsApp. ':'')+'Se abre WhatsApp con el pedido ya escrito. <a href="/privacidad.html">Privacidad</a></small>':'<a class="bt" href="#tienda">Ver la ropa</a>'}
+$('bp').innerHTML=cart.length?'<label class="ci" for="ci">¿A qué ciudad enviamos? <span>Opcional</span></label><input id="ci" maxlength="60" autocomplete="off" value="'+esc(ciudad)+'"><p><span>Total sin envío</span><span>'+soles(suma())+'</span></p><a class="bt" id="send" target="_blank" rel="noopener" href="'+esc(enlaceWA(mensaje()))+'">Pedir por WhatsApp</a><small>'+(sinHoja?'No pudimos comprobar los precios de hoy. Te los confirmamos por WhatsApp. ':'')+'Se abre WhatsApp con el pedido ya escrito.</small><a class="u pv" href="/privacidad.html">Privacidad</a>':'<a class="bt" href="#tienda">Ver la ropa</a>'}
 /* si la hoja cambió: precio nuevo en la bolsa y fuera lo que ya no está disponible. Devuelve true si algo cambió */
 function syncCart(){var fuera=[],cambio=[],a=JSON.stringify(cart);
 cart=cart.filter(function(c){var x=byId(c.id);if(!vis(x)||!(x.stock[c.t]>0)){fuera.push(c.n+' (talla '+c.t+')');return false}
@@ -347,6 +360,7 @@ render();$('bv').textContent=cartAviso||'Talla '+t;var f=$('bl').querySelector('
 $('bl').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;cartAviso='';var i=+b.dataset.i,d=+b.dataset.d,c=cart[i];if(!c)return;
 if(!d)c.q=0;else if(d>0&&c.q>=20)cartAviso=MAX;else c.q+=d;if(c.q<1)cart.splice(i,1);render();$('bv').textContent=cartAviso||(c.q<1?c.n+' ya no está en tu bolsa':'Cantidad: '+c.q);
 var n=c.q<1?null:$('bl').querySelector('[data-i="'+i+'"][data-d="'+d+'"]');(n||$('bx')).focus()});
+$('bp').addEventListener('input',function(e){if(e.target.id!=='ci')return;ciudad=e.target.value;$('send').href=enlaceWA(mensaje())});
 /* último control: si un precio o una talla cambió, se avisa antes de abrir WhatsApp */
 $('bp').addEventListener('click',function(e){if(!e.target.closest('#send'))return;if(Date.now()<waFin){e.preventDefault();return}
 if(syncCart()){e.preventDefault();$('bl').scrollTop=0;($('send')||$('bx')).focus();return}waFin=Date.now()+2500});
@@ -369,16 +383,11 @@ if(b=c('[data-ab]')){var x=P.find(function(z){return String(z.id)===b.dataset.ab
 if(c('dialog a[href^="#"]')){volverA=null;$('B').close()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('B').open)cierraT(1)});
 
-/* ===== 11. DATOS PARA GOOGLE: un Product por prenda visible, con el precio y el stock de la hoja ===== */
-function datosPrendas(){var W='https://nativa-demo.vercel.app/',el=$('ldPrendas');if(!el){el=document.createElement('script');el.type='application/ld+json';el.id='ldPrendas';document.head.appendChild(el)}
-el.textContent=JSON.stringify({'@context':'https://schema.org','@graph':P.filter(vis).map(function(x){var o={'@type':'Product','@id':W+x.url,name:x.n,sku:x.cod,description:x.desc||x.n+' de Nativa, con envíos a todo el Perú.',category:x.tt||'Ropa',image:x.k?W+'fotos/'+x.k+'-1280.webp':new URL(fotoHoja(x.foto,1200),W).href,brand:{'@type':'Brand',name:'Nativa'},
-offers:{'@type':'Offer',url:W+x.url,price:x.p.toFixed(2),priceCurrency:'PEN',availability:'https://schema.org/'+(total(x)?'InStock':'OutOfStock'),itemCondition:'https://schema.org/NewCondition',seller:{'@id':W+'#tienda'}}};if(x.color)o.color=x.color;if(x.mat)o.material=x.mat;return o})}).replace(/</g,'\\u003c')}
-
-/* ===== 12. ARRANQUE Y ACTUALIZACIÓN DE LA HOJA ===== */
+/* ===== 11. ARRANQUE Y ACTUALIZACIÓN DE LA HOJA ===== */
 var ultimaCarga=0,sinHoja=false;
 function firma(x){return [x.id,x.n,x.p,x.o,x.s,x.hidden,x.tallas.join(),x.tallas.map(function(t){return x.stock[t]}).join(),x.foto].join('|')}
 function aplicar(rows){var antes=P.map(firma).join('~'),n=armar(rows),pend=!leida&&ruta()[0]==='tienda'&&/^#(p-|nat)/i.test(location.hash);leida=true;
-if(n.map(firma).join('~')!==antes){P=n;repinta();datosPrendas()}else if(pend)repinta();syncCart()}
+if(n.map(firma).join('~')!==antes){P=n;repinta()}else if(pend)repinta();syncCart()}
 function cargarHoja(){ultimaCarga=Date.now();var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},8000),av=sinHoja;
 fetch(csvPrueba||SHEET,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw Error('respuesta '+r.status);return r.text()}).then(function(t){
 clearTimeout(tm);var rows=leerHoja(t);if(!rows)throw Error('la hoja no tiene filas válidas');try{localStorage.setItem(CACHE,JSON.stringify({t:Date.now(),rows:rows}))}catch(e){}
@@ -386,5 +395,5 @@ sinHoja=false;aplicar(rows);if(av)render(1)}).catch(function(e){clearTimeout(tm)
 console.warn('Catálogo: no se pudo leer la hoja ('+(e&&e.message)+'). Se muestra el último catálogo guardado.')})}
 traeBolsa();render(1);entra(1);
 /* la hoja se lee cuando la portada ya cargó, para no quitarle internet */
-(function(){var ya=false;function va(){if(!ya){ya=true;datosPrendas();cargarHoja()}}if(document.readyState==='complete')va();else{addEventListener('load',va);setTimeout(va,3000)}})();
+(function(){var ya=false;function va(){if(!ya){ya=true;cargarHoja()}}if(document.readyState==='complete')va();else{addEventListener('load',va);setTimeout(va,3000)}})();
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-ultimaCarga>3e5)cargarHoja()});
